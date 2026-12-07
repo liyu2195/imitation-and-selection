@@ -188,7 +188,7 @@ def tab_budget():
     s = ("\\begin{table}[!htbp]\n  \\caption{\\textbf{The audits at other budgets, read off stored runs.} Each audit inspects 5\\%, 10\\% or 20\\% of a file's rows. "
          "No learner is retrained: a wrong label counts as kept when the student trained on the unaudited file gives it on its training row, and an audit is credited with the kept labels in the rows it restores. "
          "Reach.: reachable-first; Dis.: disagreement-first; Rand.: random; Adm.: random among the rows the student's first round of rejection sampling admitted. "
-         "Each file has 1,062 wrong labels in 7,473 rows. Files in parentheses; sums over files; means over 20 tie orders. GSM8K.}\n  \\label{tab:budget}\n  \\centering\\small\n"
+         "Each file has 1,062 wrong labels in 7,473 rows. Files in parentheses; found per file is the mean, and shares are over all files; means over 20 tie orders. GSM8K.}\n  \\label{tab:budget}\n  \\centering\\small\n"
          "  \\setlength{\\tabcolsep}{4pt}\n  \\begin{tabular}{lcccccccccc}\n    \\toprule\n"
          "     & \\multicolumn{3}{c}{5\\% of rows} & \\multicolumn{4}{c}{10\\% of rows} & \\multicolumn{3}{c}{20\\% of rows} \\\\\n"
          "    \\cmidrule(lr){2-4}\\cmidrule(lr){5-8}\\cmidrule(lr){9-11}\n"
@@ -270,7 +270,7 @@ def tab_body():
     """Body table: transfer on GSM8K for the four learners, with the selection learners at each dose (the values behind fig_front)."""
     d = j("gsm_main.json")["learners"]
     G = [("Imitation", [("dsft", "Distillation"), ("sft", "SFT")]),
-         ("Selection: rejection sampling", [("rs1", "1 round"), ("rs3", "3 rounds")]),
+         ("Selection: RS", [("rs1", "1 round"), ("rs3", "3 rounds")]),
          ("Selection: RL", [("rl_default_150", "low rate, 150 steps"), ("rl_strong_150_4seed", "high rate, 150 steps"), ("rl_strong_450_s1", "high rate, 450 steps")])]
     rows = []
     for g, L in G:
@@ -280,34 +280,11 @@ def tab_body():
             rows.append(f"\\hspace{{0.8em}}{name} & {ci(d[k]['shared']['difference'])} & {ci(d[k]['alien']['difference'])} & {npos}/{d[k]['n_pairs']} \\\\")
     s = ("\\begin{table}[t]\n  \\caption{\\textbf{Transfer by learner and dose.} Transfer of the teacher's wrong answers to new problems, for reachable and alien "
          "mistakes (points; 95\\% intervals over training problems). GSM8K, pooled over student--teacher pairs. Distillation imitates the teacher's reasoning, SFT an "
-         "external model's. Pairs: those with reachable transfer above zero, of those run.}\n"
+         "external model's. RS: rejection sampling. Pairs: those with reachable transfer above zero, of those run.}\n"
          "  \\label{tab:body}\n  \\centering\\footnotesize\\setlength{\\tabcolsep}{2.6pt}\n  \\begin{tabular}{@{}lccc@{}}\n    \\toprule\n    Learner and dose & Reachable & Alien & Pairs \\\\\n    \\midrule\n    "
          + "\n    ".join(rows) + "\n    \\bottomrule\n  \\end{tabular}\n\\end{table}\n")
     open(os.path.join(HERE, "tab_body.tex"), "w").write(s)
 
-def tab_teacher():
-    """Body table: distillation by teacher strength. Transfer to new problems of alien and reachable mistakes, for weaker teachers (LoRA, and full
-    fine-tuning on one pair) and for stronger teachers with full fine-tuning (GSM8K, four pairs pooled; MATH, two teachers)."""
-    m = j("gsm_main.json")["learners"]["dsft"]; full = j("gsm_full.json")["learners"]["q15tQ_dsftfull"]; gs = j("gsm_strong.json")["learners"]["strong_dsft"]
-    assert m["n_pairs"] == 8 and gs["n_pairs"] == 4
-    def row(name, a, s): return f"\\hspace{{0.8em}}{name} & {ci(a)} & {ci(s)} \\\\"
-    rows = ["\\multicolumn{3}{@{}l}{\\emph{Weaker than the student}} \\\\",
-            row("GSM8K, LoRA", m["alien"]["difference"], m["shared"]["difference"]),
-            row("GSM8K, full fine-tuning", full["alien"]["difference"], full["shared"]["difference"]),
-            "\\multicolumn{3}{@{}l}{\\emph{Stronger than the student, full fine-tuning}} \\\\",
-            row("GSM8K", gs["alien"]["difference"], gs["shared"]["difference"])]
-    f = os.path.join(RES, "math_strong.json"); math = ""
-    if os.path.exists(f):
-        T = json.load(open(f))["transfer"].get("dsftfull") or {}
-        for pk, pn in (("q15:t7", "MATH, Qwen2.5-7B"), ("q15:tF", "MATH, Phi-4-mini")):
-            if f"{pk}|alien" in T: rows.append(row(pn, T[f"{pk}|alien"]["transfer"], T[f"{pk}|reachable"]["transfer"]))
-        math = "; on MATH, the teacher named, into Qwen2.5-1.5B"
-    s = ("\\begin{table}[t]\n  \\caption{\\textbf{Distillation by teacher strength.} Transfer of a teacher's wrong answers to new problems under distillation "
-         "(points; 95\\% intervals). Weaker teachers: the eight pairs of \\cref{tab:body} with LoRA, and Qwen2.5-0.5B into Qwen2.5-1.5B with full fine-tuning. "
-         "Stronger teachers: on GSM8K, Phi-4-mini and Granite-3.1-8B into Qwen2.5-0.5B and SmolLM2-1.7B, four pairs pooled" + math + ".}\n"
-         "  \\label{tab:teacher}\n  \\centering\\footnotesize\\setlength{\\tabcolsep}{3pt}\n  \\begin{tabular}{@{}lcc@{}}\n    \\toprule\n    Teacher & Alien & Reachable \\\\\n    \\midrule\n    "
-         + "\n    ".join(rows) + "\n    \\bottomrule\n  \\end{tabular}\n\\end{table}\n")
-    open(os.path.join(HERE, "tab_teacher.tex"), "w").write(s)
 
 def tab_testacc():
     """Appendix table: test accuracy of the main runs against the untrained student, by benchmark and learner, for the all-true file, the
@@ -357,51 +334,7 @@ def tab_testacc():
          + "\n    ".join(rows) + "\n    \\bottomrule\n  \\end{tabular}\n\\end{table}\n")
     open(os.path.join(HERE, "tab_testacc.tex"), "w").write(s)
 
-def tab_strong_math():
-    """MATH, stronger teachers: every distillation configuration with its gate value, and the sampling learners pooled over pairs
-    (code/paper_strong_math.py). Written only once the study's runs are in (paper/res/math_strong.json)."""
-    f = os.path.join(RES, "math_strong.json")
-    if not os.path.exists(f): return
-    d = json.load(open(f)); T = d["transfer"]; O = d["on_row"]; GT = d["gate_tried"]
-    PAIR = {"q15:t7": "Qwen2.5-1.5B $\\leftarrow$ Qwen2.5-7B", "q3:t7": "Qwen2.5-3B $\\leftarrow$ Qwen2.5-7B", "q15:tF": "Qwen2.5-1.5B $\\leftarrow$ Phi-4-mini"}
-    FILED = {"dsft": "filed LoRA setting", "dsftfull": "_full1lr2e-5epochs3cosine1"}
-    def g(x): return ci(dict(d=x["gain"], ci=x["ci"])) if x else "--"
-    rows = []
-    for Lr, name in (("dsft", "Distillation, LoRA"), ("dsftfull", "Distillation, full fine-tuning")):
-        t = T.get(Lr) or {}; first = True
-        for pk, pn in PAIR.items():
-            if f"{pk}|alien" not in t: continue
-            if first: rows.append(f"\\multicolumn{{5}}{{l}}{{\\emph{{{name}}}}} \\\\"); first = False
-            rows.append(f"\\quad {pn} & {g((GT.get(pk + ':' + Lr) or {}).get(FILED[Lr]))} & {ci(t[pk + '|reachable']['transfer'])} & {ci(t[pk + '|alien']['transfer'])} & {ci(O.get(Lr + '|' + pk + '|alien'))} \\\\")
-    rows.append("\\midrule")
-    for Lr, name in (("rs1", "Rejection sampling, 1 round"), ("rl150", "RL, high rate, 150 steps")):
-        t = T.get(Lr) or {}
-        if "pooled|alien" not in t: continue
-        rows.append(f"{name}, {len(t['pooled|alien']['pairs'])} pairs & & {ci(t['pooled|reachable']['transfer'])} & {ci(t['pooled|alien']['transfer'])} & {ci(O.get(Lr + '|alien'))} \\\\")
-    t = T.get("rs1") or {}
-    if "pooled|alien" in t:
-        rows.append(f"\\quad items (parents), 3 pairs & & {t['pooled|reachable']['n']:,} ({t['pooled|reachable']['parents']:,}) & {t['pooled|alien']['n']:,} ({t['pooled|alien']['parents']:,}) & {O['rs1|alien']['n']:,} rows \\\\")
-    s = ("\\begin{table}[!htbp]\n  \\caption{\\textbf{Stronger teachers on MATH.} Qwen2.5-7B teaches Qwen2.5-1.5B and Qwen2.5-3B, and Phi-4-mini teaches Qwen2.5-1.5B, "
-         "with distillation, one round of rejection sampling and 150 RL steps at the high rate (LoRA; settings in \\cref{app:learners}); Qwen2.5-1.5B is also distilled with full fine-tuning (learning rate $2\\times10^{-5}$, three epochs). "
-         "Gate: test accuracy gained by distilling the teacher's all-true file at the same setting. New problems: transfer of the teacher's wrong answer to "
-         "teacher-error siblings, exposed minus unexposed (95\\% intervals over parents). Own row: the alien label on its own training problem, exposed minus unexposed "
-         "(95\\% intervals over rows). Points.}\n"
-         "  \\label{tab:strongmath}\n  \\centering\\small\n  \\begin{tabular}{lcccc}\n    \\toprule\n"
-         "    & Gate & Reachable, new problems & Alien, new problems & Alien, own row \\\\\n    \\midrule\n    "
-         + "\n    ".join(rows) + "\n    \\bottomrule\n  \\end{tabular}\n\\end{table}\n")
-    open(os.path.join(HERE, "tab_strong_math.tex"), "w").write(s)
-    # every distillation setting tried on the all-true file, with its test gain
-    SET = [("dsft", "filed LoRA setting", "LoRA, 2 epochs"), ("dsft", "_epochs1", "LoRA, 1 epoch"),
-           ("dsftfull", "_full1lr5e-6epochs2cosine1", "Full, $5\\times10^{-6}$, 2 epochs"), ("dsftfull", "_full1lr1e-5epochs1cosine1", "Full, $10^{-5}$, 1 epoch"),
-           ("dsftfull", "_full1lr2e-5epochs1cosine1", "Full, $2\\times10^{-5}$, 1 epoch"), ("dsftfull", "_full1lr2e-5epochs3cosine1", "Full, $2\\times10^{-5}$, 3 epochs")]
-    rows = [f"{name} & {g((GT.get('q15:t7:' + Lr) or {}).get(x))} & {g((GT.get('q15:tF:' + Lr) or {}).get(x))} \\\\" for Lr, x, name in SET]
-    s = ("\\begin{table}[!htbp]\n  \\caption{\\textbf{Distillation settings on the all-true files, MATH.} Test accuracy of Qwen2.5-1.5B after distilling a teacher's all-true file, "
-         "minus the untrained student's (" + f"{100 * d['test']['q15:untrained']:.1f}" + "\\%; points; 95\\% intervals over test problems). LoRA at two epochs is the setting of \\cref{app:learners}; "
-         "full fine-tuning uses a cosine schedule. The runs on files $a$ and $b$ use LoRA at two epochs and full fine-tuning at $2\\times10^{-5}$ for three epochs.}\n"
-         "  \\label{tab:stronggate}\n  \\centering\\small\n  \\begin{tabular}{lcc}\n    \\toprule\n    Setting & Qwen2.5-7B's file & Phi-4-mini's file \\\\\n    \\midrule\n    "
-         + "\n    ".join(rows) + "\n    \\bottomrule\n  \\end{tabular}\n\\end{table}\n")
-    open(os.path.join(HERE, "tab_strong_gate.tex"), "w").write(s)
 
 if __name__ == "__main__":
     tab_pairs()
-    tab_math_pairs(); tab_seeds(); tab_math_teachers(); tab_math_main(); tab_code(); tab_dropped(); tab_budget(); tab_strong(); tab_strong_math(); tab_body(); tab_teacher(); tab_testacc(); tab_checks(); print("tables written")
+    tab_math_pairs(); tab_seeds(); tab_math_teachers(); tab_math_main(); tab_code(); tab_dropped(); tab_budget(); tab_strong(); tab_body(); tab_testacc(); tab_checks(); print("tables written")

@@ -247,7 +247,7 @@ def fig_banner():
     t(cx, 0.52, "(forgets that a set", fontsize=5.5, color=INK2); t(cx, 0.41, "is two earrings)", fontsize=5.5, color=INK2)
     # 2: file a carries the wrong label, file b the truth
     x1, w1 = cols[1]; cx1 = x1 + w1 / 2
-    for (yb, nm, lab, sub) in ((MID + 0.04, "File a", "12  (wrong)", "parent exposed"), (BOT, "File b", "24  (true)", "parent unexposed")):
+    for (yb, nm, lab, sub) in ((MID + 0.04, "File $a$", "12  (wrong)", "parent exposed"), (BOT, "File $b$", "24  (true)", "parent unexposed")):
         box(x1, yb, w1, TOP - MID - 0.04 if yb > BOT else MID - BOT - 0.04)
         hh = (TOP - MID - 0.04) if yb > BOT else (MID - BOT - 0.04); yc = yb + hh / 2
         t(cx1, yc + 0.17, nm, fontweight="bold"); t(cx1, yc, lab, fontsize=6.8); t(cx1, yc - 0.17, sub, fontsize=5.6, color=INK2)
@@ -266,7 +266,7 @@ def fig_banner():
     arrow(x1 + w1 + 0.01, 1.33, x2 - 0.02, 1.12); arrow(x1 + w1 + 0.01, 0.63, x2 - 0.02, 0.86)
     # 4: train once on each file, test on a sibling with new numbers
     x3, w3 = cols[3]; cx3 = x3 + w3 / 2
-    for (yb, nm, ans, sub) in ((MID + 0.04, "Trained on a", "30", "the teacher's slip"), (BOT, "Trained on b", "60", "correct")):
+    for (yb, nm, ans, sub) in ((MID + 0.04, "Trained on $a$", "30", "the teacher's slip"), (BOT, "Trained on $b$", "60", "correct")):
         hh = (TOP - MID - 0.04) if yb > BOT else (MID - BOT - 0.04); box(x3, yb, w3, hh); yc = yb + hh / 2
         t(cx3, yc + 0.17, nm, fontweight="bold"); t(cx3, yc, ans, fontsize=7.4, fontweight="bold"); t(cx3, yc - 0.17, sub, fontsize=5.6, color=INK2)
     arrow(x2 + w2 + 0.01, 1.12, x3 - 0.02, 1.33); arrow(x2 + w2 + 0.01, 0.86, x3 - 0.02, 0.63)
@@ -318,14 +318,14 @@ def fig_audit():
     ax.set_xticks([]); ax.set_ylim(0, 820); ax.set_yticks([0, 200, 400, 600])
     ax.set_title("(a) Found", fontsize=FS, color=INK, pad=3, loc="left")
     ax = axs[1]; ax.axhline(0, color=INK2, lw=0.6)
-    L = [("rs1", "Rej. samp.\n1 round"), ("rs3", "Rej. samp.\n3 rounds"), ("grpo2_lr1e-4b0", "RL, high rate\n150 steps"), ("dsft", "Distillation")]
-    w = 0.27
+    L = [("rs1", "RS\n1"), ("rs3", "RS\n3"), ("grpo2_lr1e-4b0", "RL\n150"), ("grpo2_lr1e-4b0steps450", "RL\n450"), ("dsft", "Distill.")]
+    w = 0.25
     for g, (lr, nm) in enumerate(L):
         for k, (pol, pn, col) in enumerate(POL):
-            v = A[lr][pol]["share"]; x = g + (k - 1) * (w + 0.035)
+            v = A[lr][pol]["share"]; x = g + (k - 1) * (w + 0.03)
             ax.bar(x, v, width=w, color=col, label=pn if g == 0 else None)
-            ax.text(x, (v + 2.5) if v >= 0 else (v - 2.5), f"{v:.0f}".replace("-", "\u2212"), ha="center", va="bottom" if v >= 0 else "top", fontsize=6.2, color=INK)
-    ax.set_xticks(range(len(L))); ax.set_xticklabels([n for _, n in L], fontsize=6.6, linespacing=0.95)
+            ax.text(x, (v + 2.5) if v >= 0 else (v - 2.5), f"{v:.0f}".replace("-", "\u2212"), ha="center", va="bottom" if v >= 0 else "top", fontsize=5.8, color=INK)
+    ax.set_xticks(range(len(L))); ax.set_xticklabels([n for _, n in L], fontsize=6.4, linespacing=0.95)
     ax.set_ylim(-20, 100); ax.set_yticks([0, 25, 50, 75]); ax.set_xlim(-0.55, len(L) - 0.45)
     ax.set_title("(b) Extra wrong labels removed (%)", fontsize=FS, color=INK, pad=3, loc="left")
     for a in axs:
@@ -360,7 +360,7 @@ def fig_frozen():
 
 
 if __name__ == "__main__":
-    # seven body figures (fig_banner, fig_front, fig_weight, fig_slope, fig_train, fig_audit, fig_domains) and three appendix figures
+    # eight body figures (fig_banner, fig_front, fig_weight, fig_slope, fig_train, fig_audit, fig_domains, fig_tasks) and two appendix figures
     os.makedirs(FIG, exist_ok=True); fig_banner(); fig_front(); fig_weight(); fig_slope(); fig_train(); fig_audit(); fig1(); fig_tasks(); fig_frozen()
     if os.path.exists(os.path.join(RES, "code_reward.json")): fig_domains()
     print("figures written")

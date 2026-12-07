@@ -29,7 +29,6 @@ for s in gsm_strong gsm_strong_smol gsm_strong_q05; do                       # s
   $P/paper_stats.py --bench gsmS --specs paper/specs/$s.json --B 1000 --untrained greedy --out paper/res/$s.json > /dev/null
 done
 $P/paper_strong_gsm.py --out paper/res/gsm_strong_t1.json > /dev/null
-if [ -d res/m2sruns ]; then $P/paper_strong_math.py --out paper/res/math_strong.json > /dev/null; fi   # stronger teachers on MATH (Appendix D)
 $P/paper_compute.py --out paper/res/compute.json > /dev/null                  # stored runs and logged training time
 $P/paper_prop1.py --out paper/res/prop1.json > /dev/null                     # Proposition 1 in exact arithmetic, its weights, stored rollouts' advantages
 bash paper/code_rebuild.sh > /dev/null                                       # Code benchmark (main text and appendix)

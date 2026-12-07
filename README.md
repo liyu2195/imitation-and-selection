@@ -38,9 +38,7 @@ bash paper/rebuild_all.sh         # pooled analyses -> nums.tex, tables, figures
 This runs on a CPU and needs no model. `python3 code/paper_prop1.py` on its own checks Proposition 1 in exact rational arithmetic
 (standard library only; it also reads two runs' stored rollouts when `res/runs/` is present). `paper/rebuild_stats.sh` alone recomputes the crossover differences, inheritance and correction
 on GSM8K and MATH; `paper/code_rebuild.sh` does the code benchmark.
-`python3 code/paper_strong_math.py --out paper/res/math_strong.json` recomputes the stronger-teacher study on MATH (Appendix D):
-the test-accuracy gate of every distillation setting, transfer per pair and pooled, and the label on its own row; its label files come
-from `code/mk_strong_math.py`, its plans from `plans/generators/strong_math_plans.py`, its runs are in `res/m2sruns/`.
+`python3 code/paper_strong_gsm.py --out paper/res/gsm_strong_t1.json` recomputes the stronger-teacher study on GSM8K (Appendix D).
 
 ## Rerun training
 

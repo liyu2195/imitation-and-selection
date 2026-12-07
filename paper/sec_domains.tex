@@ -1,7 +1,7 @@
 \section{Two more domains}
 \label{sec:domains}\label{sec:math}\label{sec:code}
 
-None of this should depend on GSM8K, on one model family writing the test problems, or on our inferring what a student sampled. MATH removes the first two dependences and code the third (\cref{fig:domains}).
+None of this should depend on GSM8K, on one model family writing the test problems, or on our inferring what a student sampled. MATH removes the first two dependences and code the third (\cref{fig:domains,fig:tasks}).
 
 \begin{figure}[t]
   \centering
@@ -10,6 +10,13 @@ None of this should depend on GSM8K, on one model family writing the test proble
   \label{fig:domains}\label{fig:code}
 \end{figure}
 
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{figs/fig_tasks.pdf}
+  \caption{\textbf{Alien labels on three tasks.} Transfer of alien wrong labels to new problems on GSM8K, MATH and code. Filled markers: the label was in the text the student trained on (distillation) or in one of its own rollouts; open markers: it was in neither. RL: high rate, 150 steps, the step count run on all three tasks (450 steps: \cref{tab:wake,tab:code}, \cref{app:pairs}). Whiskers: 95\% intervals.}
+  \label{fig:tasks}
+\end{figure}
+
 \textbf{MATH.} We repeat the crossover on the \MTrainN{} MATH training problems with integer answers \citep{hendrycks2021math}, with Qwen2.5-1.5B and Granite-3.1-8B \citep{granite2024} as teachers and Qwen2.5-3B, -7B and -14B and Phi-4-mini as students. The new versions of each problem are written and checked by three models outside every student's and teacher's family (\cref{app:math}). The pattern of GSM8K returns at a slower pace (\cref{fig:domains}a). One round of rejection sampling takes a reachable label up on its own problem but carries little to new ones. Three rounds carry it there, and so does RL at the high rate, where after 450 steps reachable mistakes stand \MRlStrLongGapD{} points [\MRlStrLongGapDLo, \MRlStrLongGapDHi] above alien ones. Distillation again imports alien mistakes (\MDsftAlD{} points), and imitation has a visible price: students that learn to reason like the weaker teacher lose \MTestDsftDropMin{} to \MTestDsftDropMax{} points of test accuracy (\cref{tab:testacc}).
 
-\textbf{Code.} For \CTrainN{} single-function KodCode problems \citep{xu2025kodcode}, a label is a program's outputs on the problem's probe calls, and a new problem is a function that changes one detail of the original (\cref{app:code}). The trainer logs every rollout, so here the gate can be read off directly rather than inferred. RL's rollouts produced \CRlExTwoThreeSamShare\% of the alien labels. Those labels rise on their own problem and carry \CRlExTwoThreeSamSibExD{} points to new functions, while the alien labels that no rollout produced do not move on either (\cref{fig:domains}b). Distillation needs no such sample: on alien labels it adds \CDsftTwoThreeSibExD{} points on new functions, where one round of rejection sampling adds \CRsOneTwoThreeSibExD. A stronger coder as teacher, Qwen2.5-Coder-7B \citep{hui2024qwen25coder}, shows the boundary of \cref{sec:law} once more: distillation takes its alien labels up on their own problems (\CStrDsftRowAlD{} points), and RL does so only where a rollout produced them.
+\textbf{Code.} For \CTrainN{} single-function KodCode problems \citep{xu2025kodcode}, a label is a program's outputs on the problem's probe calls, and a new problem is a function that changes one detail of the original (\cref{app:code}). The trainer logs every rollout, so here the gate can be read off directly rather than inferred. Over 150 RL steps, rollouts produced \CRlExTwoThreeSamShare\% of the alien labels. Those labels rise on their own problem and carry \CRlExTwoThreeSamSibExD{} points to new functions, while the alien labels that no rollout produced do not move on either (\cref{fig:domains}b). Distillation needs no such sample: on alien labels it adds \CDsftTwoThreeSibExD{} points on new functions, where one round of rejection sampling adds \CRsOneTwoThreeSibExD{} (\cref{fig:tasks}). With a stronger coder, Qwen2.5-Coder-7B \citep{hui2024qwen25coder}, test accuracy rises (\CStrDsftTestD{} points under distillation, \CStrRlExTestD{} under RL) while the gate holds: distillation writes wrong labels (\CStrDsftRowAllD{} points; \CStrDsftRowAlD{} on alien ones), and RL writes only those a rollout produced (\CStrRlExRowAllSamD{} against \CStrRlExRowAllNevD; \cref{app:code}).

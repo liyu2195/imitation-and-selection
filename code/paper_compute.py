@@ -4,8 +4,7 @@
 import argparse, glob, json, os
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--out", required=True); a = ap.parse_args(); out = {}
-    # res/m2sruns: the stronger-teacher study on MATH (present once its runs are stored)
-    for name, roots in (("gsm", ["res/runs"]), ("math", ["res/m2runs", "res/m2sruns"]), ("code", ["res/cruns"])):
+    for name, roots in (("gsm", ["res/runs"]), ("math", ["res/m2runs"]), ("code", ["res/cruns"])):
         n = logged = 0; sec = 0.0; longest = 0.0
         for rd in sorted(x for root in roots for x in glob.glob(os.path.join(root, "*"))):
             if not os.path.exists(os.path.join(rd, "RUN.done")): continue

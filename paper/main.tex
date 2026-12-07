@@ -20,7 +20,13 @@
 \usepackage{placeins}
 \usepackage{enumitem}
 \usepackage[capitalize,noabbrev]{cleveref}
-\hypersetup{pdfauthor={Liang Yue, Lekai Chen, Eric A. Vance, Alvaro Velasquez, Ashutosh Trivedi}, pdfsubject={}}
+\ifdefined\ispreprint
+  \hypersetup{pdfauthor={Liang Yue, Lekai Chen, Eric A. Vance, Alvaro Velasquez, Ashutosh Trivedi}, pdfsubject={}}
+\else\ifdefined\isaccepted
+  \hypersetup{pdfauthor={Liang Yue, Lekai Chen, Eric A. Vance, Alvaro Velasquez, Ashutosh Trivedi}, pdfsubject={}}
+\else
+  \hypersetup{pdfauthor={}, pdfsubject={}}
+\fi\fi
 \makeatletter
 \renewcommand{\ICML@preprint}{\textit{Preprint.}}
 \makeatother
@@ -34,9 +40,10 @@
 \newsavebox{\fitboxbox}
 \newcommand{\fitbox}[1]{\sbox{\fitboxbox}{#1}\ifdim\wd\fitboxbox>\linewidth\resizebox{\linewidth}{!}{\usebox{\fitboxbox}}\else\usebox{\fitboxbox}\fi}
 \input{nums}
-% Code release: set \CodeURL to the repository and switch to \codereleasedtrue once it is public.
 \newif\ifcodereleased \codereleasedfalse
-\newcommand{\CodeURL}{https://github.com/OWNER/REPOSITORY}
+\ifdefined\ispreprint \codereleasedtrue \fi
+\ifdefined\isaccepted \codereleasedtrue \fi
+\newcommand{\CodeURL}{https://github.com/liyu2195/imitation-and-selection}
 \newcommand{\CodeAvailability}{\ifcodereleased The code and the stored outputs behind every number are at \url{\CodeURL}.\else The code and the stored outputs behind every number will be released with the paper.\fi}
 
 \icmltitlerunning{Imitation Imports a Teacher's Mistakes; Selection Entrenches the Student's Own}

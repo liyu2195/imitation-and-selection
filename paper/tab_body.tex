@@ -1,5 +1,5 @@
 \begin{table}[t]
-  \caption{\textbf{Transfer by learner and dose.} Transfer of the teacher's wrong answers to new problems, for reachable and alien mistakes (points; 95\% intervals over training problems). GSM8K, pooled over student--teacher pairs. Distillation imitates the teacher's reasoning, SFT an external model's. Pairs: those with reachable transfer above zero, of those run.}
+  \caption{\textbf{Transfer by learner and dose.} Transfer of the teacher's wrong answers to new problems, for reachable and alien mistakes (points; 95\% intervals over training problems). GSM8K, pooled over student--teacher pairs. Distillation imitates the teacher's reasoning, SFT an external model's. RS: rejection sampling. Pairs: those with reachable transfer above zero, of those run.}
   \label{tab:body}
   \centering\footnotesize\setlength{\tabcolsep}{2.6pt}
   \begin{tabular}{@{}lccc@{}}
@@ -9,7 +9,7 @@
     \multicolumn{4}{@{}l}{\emph{Imitation}} \\
     \hspace{0.8em}Distillation & +4.0 [1.3, 6.8] & +3.7 [1.6, 5.5] & 7/8 \\
     \hspace{0.8em}SFT & +0.8 [\textminus1.6, 3.5] & +0.4 [\textminus0.3, 1.2] & 5/8 \\
-    \multicolumn{4}{@{}l}{\emph{Selection: rejection sampling}} \\
+    \multicolumn{4}{@{}l}{\emph{Selection: RS}} \\
     \hspace{0.8em}1 round & +7.6 [4.9, 10.4] & \textminus0.5 [\textminus1.2, 0.1] & 8/8 \\
     \hspace{0.8em}3 rounds & +11.2 [8.2, 14.3] & +0.9 [0.0, 1.6] & 8/8 \\
     \multicolumn{4}{@{}l}{\emph{Selection: RL}} \\

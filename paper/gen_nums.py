@@ -358,70 +358,6 @@ def _dci(name, c, src, key, how, dk="d", ck="ci"):
     put(base + "Lo", _b(ci[0]), src, f"{key}.{ck}[0]", "95% bootstrap interval over training problems, lower")
     put(base + "Hi", _b(ci[1]), src, f"{key}.{ck}[1]", "95% bootstrap interval over training problems, upper")
 
-def strong_math(prefix="MS"):
-    """Stronger teachers on MATH (Qwen2.5-7B teaching Qwen2.5-1.5B and Qwen2.5-3B, Phi-4-mini teaching Qwen2.5-1.5B): code/paper_strong_math.py.
-    Present only once the study's runs are in (paper/res/math_strong.json). Also the same validity gate for the GSM8K pairs of the
-    strong-teacher table (prefix GXGate)."""
-    p = os.path.join(RES, "math_strong.json")
-    if not os.path.exists(p): return
-    d = json.load(open(p)); src = "paper/res/math_strong.json"
-    TN = {"t7": "Seven", "tF": "Phi"}; PN = {"q15:t7": "SmallSeven", "q3:t7": "ThreeSeven", "q15:tF": "SmallPhi"}
-    LN = {"dsft": "Dsft", "dsftfull": "Full", "rs1": "RsOne", "rl150": "Rl"}; KN = {"alien": "Al", "reachable": "Sh"}
-    def dci(name, c, key, how, unit):
-        put(name + "D", fmt(c["d"]), src, f"{key}.d", how)
-        put(name + "DLo", _b(c["ci"][0]), src, f"{key}.ci[0]", f"95% bootstrap interval over {unit}, lower")
-        put(name + "DHi", _b(c["ci"][1]), src, f"{key}.ci[1]", f"95% bootstrap interval over {unit}, upper")
-    for T, tn in TN.items():
-        x = d["screen"][T]
-        put(prefix + tn + "Wrong", f"{x['wrong_rows']:,}", src, f"screen.{T}.wrong_rows", "wrong labels of this teacher on the MATH training problems (majority of 8 samples)")
-        put(prefix + tn + "WrongShare", f"{100 * x['wrong_rows'] / x['rows']:.1f}", src, f"screen.{T}.wrong_rows / rows", "% of training problems")
-        put(prefix + tn + "Items", f"{x['teacher_error_items']:,}", src, f"screen.{T}.teacher_error_items", "teacher-error siblings (majority of 8 votes wrong, at least 4 votes)")
-        put(prefix + tn + "Parents", f"{x['teacher_error_parents']:,}", src, f"screen.{T}.teacher_error_parents", "parents of those siblings")
-    def gates(G, pre, names, key0, s2):
-        for k, g in G.items():
-            st, T, Lr = k.split(":"); nm = pre + names[f"{st}:{T}"] + ("" if pre != prefix + "Gate" else LN[Lr])
-            put(nm + "D", fmt(g["gain"]), s2, f"{key0}.{k}.gain", "greedy test accuracy, all-true distillation twin minus untrained student, same test problems, points")
-            put(nm + "DLo", _b(g["ci"][0]), s2, f"{key0}.{k}.ci[0]", "95% bootstrap interval over test problems, lower")
-            put(nm + "DHi", _b(g["ci"][1]), s2, f"{key0}.{k}.ci[1]", "95% bootstrap interval over test problems, upper")
-            put(nm + "Untr", fmt(g["untrained"], signed=False), s2, f"{key0}.{k}.untrained", "untrained student's greedy test accuracy, %")
-            put(nm + "Pass", "passes" if g["passes"] else "fails", s2, f"{key0}.{k}.passes", "gain positive with the interval above zero")
-            if "settings_tried" in g: put(nm + "Tried", str(g["settings_tried"]), s2, f"{key0}.{k}.settings_tried", "settings tried on the all-true file; the gain shown is the largest")
-    gates(d["gate"], prefix + "Gate", PN, "gate", src)
-    FILED = {"dsft": "filed LoRA setting", "dsftfull": "_full1lr2e-5epochs3cosine1"}
-    for k, tried in d.get("gate_tried", {}).items():   # the setting whose runs on files a and b are reported
-        st, T, Lr = k.split(":"); g = tried.get(FILED[Lr])
-        if g: gates({k: g}, prefix + "GateFiled", {f"{st}:{T}": PN[f"{st}:{T}"] + LN[Lr]}, f"gate_tried.{FILED[Lr]}", src)
-    for Lr in ("dsft", "dsftfull"):
-        ks = [k for k in d["gate"] if k.endswith(":" + Lr)]
-        put(prefix + "Gate" + LN[Lr] + "Passed", str(sum(d["gate"][k]["passes"] for k in ks)), src, f"gate.*:{Lr}.passes", "configurations that pass the gate")
-        put(prefix + "Gate" + LN[Lr] + "All", str(len(ks)), src, f"gate.*:{Lr}", "configurations run")
-    gates(d.get("gsm_gate", {}), "GXGate", {"q05:tP": "QHalfPhi", "q05:tG": "QHalfGranite", "smol:tP": "SmolPhi", "smol:tG": "SmolGranite"}, "gsm_gate", src)
-    gg = d.get("gsm_gate", {})
-    if gg:
-        put("GXGatePassed", str(sum(g["passes"] for g in gg.values())), src, "gsm_gate.*.passes", "GSM8K strong-teacher pairs that pass the gate"); put("GXGateAll", str(len(gg)), src, "gsm_gate", "GSM8K strong-teacher pairs")
-    for Lr, ln in LN.items():
-        tr = d["transfer"].get(Lr) or {}
-        for key, v in tr.items():
-            gname, kind = key.split("|"); base = prefix + ln + ("" if gname == "pooled" else PN[gname]) + KN[kind]
-            dci(base, v["transfer"], f"transfer.{Lr}.{key}.transfer", "rate of the teacher's wrong answer on teacher-error siblings, exposed minus unexposed, points", "parents")
-            put(base + "N", f"{v['n']:,}", src, f"transfer.{Lr}.{key}.n", "teacher-error sibling items (student-item pairs)")
-            put(base + "Parents", f"{v['parents']:,}", src, f"transfer.{Lr}.{key}.parents", "parents of those items")
-            if gname == "pooled":
-                dci(base + "Inh", v["inheritance"], f"transfer.{Lr}.{key}.inheritance", "exposed minus untrained, points", "parents")
-                dci(base + "Cor", v["correction"], f"transfer.{Lr}.{key}.correction", "unexposed minus untrained, points", "parents")
-                if kind == "alien": put(prefix + ln + "Pairs", str(len(v["pairs"])), src, f"transfer.{Lr}.{key}.pairs", "student-teacher pairs pooled")
-        for grp, gn in [("", "")] + [(pk + "|", pn) for pk, pn in PN.items()]:
-            for kind, kn in KN.items():
-                key = f"{Lr}|{grp}{kind}"; o = d["on_row"].get(key)
-                if not o: continue
-                dci(prefix + ln + "Row" + gn + kn, o, f"on_row.{key}", "the wrong label on its own training row, exposed minus unexposed, points", "rows")
-                put(prefix + ln + "Row" + gn + kn + "N", f"{o['n']:,}", src, f"on_row.{key}.n", "wrong rows (student-row pairs)")
-                put(prefix + ln + "Row" + gn + kn + "Rate", fmt(o["exposed_rate"], signed=False), src, f"on_row.{key}.exposed_rate", "exposed student gives the wrong label on the row, %")
-    for k, v in d["test"].items():
-        parts = k.split(":")
-        if len(parts) == 3 and parts[1] != "twin": put(prefix + "Test" + PN[f"{parts[0]}:{parts[1]}"] + LN[parts[2]], fmt(v), src, f"test.{k}", "greedy test accuracy, mean of the two files' runs minus untrained, points")
-        elif len(parts) == 3: put(prefix + "TestTwin" + {"q15": "Small", "q3": "Three"}[parts[0]] + LN[parts[2]], fmt(v), src, f"test.{k}", "greedy test accuracy, all-true twin minus untrained, points")
-        else: put(prefix + "TestUntr" + {"q15": "Small", "q3": "Three"}[parts[0]], fmt(v, signed=False), src, f"test.{k}", "untrained student's greedy test accuracy, %")
 
 def code_cells(fname, names, prefix="C", compare=None):
     """code/paper_reward.py: exposed minus unexposed by cell of the wrong label (1 reachable as a whole program, 2 partly reachable,
@@ -764,7 +700,7 @@ if __name__ == "__main__":
     code_cells("code_reward.json", {"rl_exact": "RlEx", "rl_frac": "RlFr"}, compare={"rl_frac_minus_rl_exact": "FrMinusEx"})
     code_cells("code_reward_mid.json", {"rl_exact": "RlExMid", "rl_frac": "RlFrMid"})
     code_cells("code_reward_450.json", {"rl_exact_450": "RlExLong", "rl_frac_450": "RlFrLong"}, compare={"rl_frac_450_minus_rl_exact_450": "FrMinusExLong"})
-    code_strong(); code_placebo(); audits_held_ci(); audits_held_contrasts(); strong_gsm(); strong_math(); audit_budget(); correction_range(); checks(); prop1(); awaken_twin(); compute()
+    code_strong(); code_placebo(); audits_held_ci(); audits_held_contrasts(); strong_gsm(); audit_budget(); correction_range(); checks(); prop1(); awaken_twin(); compute()
     if os.path.exists(os.path.join(RES, "code_dropped.json")): dropped("code_dropped.json", "C")
     with open(os.path.join(HERE, "nums.tex"), "w") as f:
         f.write("% generated by paper/gen_nums.py from paper/res/*.json; do not edit by hand\n")

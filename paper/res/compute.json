@@ -6,9 +6,9 @@
   "longest_run_hours": 7.6
  },
  "math": {
-  "runs": 110,
-  "runs_with_training_log": 62,
-  "training_hours": 111.9,
+  "runs": 73,
+  "runs_with_training_log": 25,
+  "training_hours": 71.4,
   "longest_run_hours": 7.0
  },
  "code": {
@@ -18,9 +18,9 @@
   "longest_run_hours": 4.1
  },
  "all": {
-  "runs": 574,
-  "runs_with_training_log": 428,
-  "training_hours": 695.7,
+  "runs": 537,
+  "runs_with_training_log": 391,
+  "training_hours": 655.2,
   "longest_run_hours": 7.6
  }
 }
