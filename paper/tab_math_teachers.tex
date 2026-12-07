@@ -1,0 +1,7 @@
+\begin{table}[!htbp]\centering\small
+\caption{MATH teachers: share of problems on which the majority of eight samples is wrong (\%), on the integer-answer training and test problems and on the checked siblings, and by level (training / siblings). The two teachers' error moves from training problems to siblings in step at every level; OpenMath2 errs far less on the training split than on the test split. Siblings lean toward problems the teachers miss, because the second pass wrote versions of problems a teacher candidate had got wrong: at Level 1, where teacher 1 errs on 5\% of training problems, 22\% of the siblings have a parent it got wrong. It errs on 43\% of those and on 12\% of the siblings of parents it got right.}\label{tab:mathteachers}
+\fitbox{\begin{tabular}{lcccccccc}\toprule Teacher & Train & Test & Siblings & Level 1 & Level 2 & Level 3 & Level 4 & Level 5 \\\midrule
+Qwen2.5-1.5B-Instruct (teacher 1) & 34.1 & 37.2 & 40.3 & 5 / 19 & 13 / 20 & 21 / 37 & 33 / 47 & 66 / 58 \\
+Granite-3.1-8B-Instruct (teacher 2) & 35.4 & 36.5 & 42.5 & 5 / 19 & 13 / 23 & 22 / 38 & 34 / 49 & 69 / 61 \\
+OpenMath2-Llama3.1-8B (set aside) & 3.1 & 25.7 & -- & \multicolumn{5}{c}{--} \\
+\bottomrule\end{tabular}}\end{table}

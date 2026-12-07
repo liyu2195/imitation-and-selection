@@ -1,0 +1,6 @@
+{"rs1": {"Q": "rs1", "S": "rs1"},
+ "rs3": {"Q": "rs3", "S": "rs3"},
+ "rl_strong_150_s1": {"Q": "grpo2_lr1e-4b0", "S": "grpo2_lr1e-4b0"},
+ "rl_strong_450_s1": {"Q": "grpo2_lr1e-4b0steps450", "S": "grpo2_lr1e-4b0steps450", "with_gold": false},
+ "rl_strong_450_mid150": {"Q": "grpo2_lr1e-4b0steps450", "S": "grpo2_lr1e-4b0steps450", "eval": "eval_mid_heldout.jsonl", "with_gold": false, "train_rows": false},
+ "dsft": {"Q": "dsftQ", "S": "dsftS", "with_gold": false}}

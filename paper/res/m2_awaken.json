@@ -1,0 +1,115 @@
+{
+ "rs3": {
+  "pairs": [
+   "q3:tQ",
+   "q3:tS",
+   "q7:tQ"
+  ],
+  "woken": {
+   "parents": 54,
+   "pair_parents": 56,
+   "siblings": 115,
+   "d": 0.0435,
+   "ci": [
+    -0.0412,
+    0.1176
+   ]
+  },
+  "never": {
+   "parents": 159,
+   "pair_parents": 213,
+   "siblings": 387,
+   "d": 0.0284,
+   "ci": [
+    -0.0056,
+    0.0659
+   ]
+  }
+ },
+ "rs1": {
+  "pairs": [
+   "q3:tQ",
+   "q3:tS",
+   "q7:tQ",
+   "q7:tS",
+   "phi:tQ",
+   "phi:tS",
+   "q14:tQ",
+   "q14:tS"
+  ],
+  "woken": {
+   "parents": 53,
+   "pair_parents": 64,
+   "siblings": 124,
+   "d": 0.0565,
+   "ci": [
+    -0.0357,
+    0.1515
+   ]
+  },
+  "never": {
+   "parents": 260,
+   "pair_parents": 699,
+   "siblings": 1354,
+   "d": 0.003,
+   "ci": [
+    -0.0155,
+    0.0224
+   ]
+  }
+ },
+ "rl_strong_150_s1": {
+  "pairs": [
+   "q3:tQ",
+   "q3:tS",
+   "phi:tQ",
+   "phi:tS"
+  ],
+  "woken": {
+   "parents": 62,
+   "pair_parents": 73,
+   "siblings": 147,
+   "d": 0.1224,
+   "ci": [
+    0.0341,
+    0.2143
+   ]
+  },
+  "never": {
+   "parents": 141,
+   "pair_parents": 216,
+   "siblings": 398,
+   "d": -0.0075,
+   "ci": [
+    -0.0466,
+    0.0312
+   ]
+  }
+ },
+ "rl_strong_450_s1": {
+  "pairs": [
+   "q3:tQ",
+   "q3:tS"
+  ],
+  "woken": {
+   "parents": 58,
+   "pair_parents": 61,
+   "siblings": 123,
+   "d": -0.0407,
+   "ci": [
+    -0.1462,
+    0.0492
+   ]
+  },
+  "never": {
+   "parents": 94,
+   "pair_parents": 98,
+   "siblings": 196,
+   "d": -0.0051,
+   "ci": [
+    -0.0552,
+    0.0381
+   ]
+  }
+ }
+}

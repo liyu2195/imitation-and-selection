@@ -1,0 +1,316 @@
+{
+ "hearing_pred": {
+  "phi_pB_rs1": {
+   "predicted": 0.0063,
+   "measured": 0.0056,
+   "wrong_rows": 1062
+  },
+  "phi_pQ_rs1": {
+   "predicted": 0.022,
+   "measured": 0.0179,
+   "wrong_rows": 1062
+  },
+  "phi_tQa_rs1": {
+   "predicted": 0.1332,
+   "measured": 0.1375,
+   "wrong_rows": 1062
+  },
+  "phi_tQb_rs1": {
+   "predicted": 0.1284,
+   "measured": 0.1347,
+   "wrong_rows": 1062
+  },
+  "phi_tSa_rs1": {
+   "predicted": 0.103,
+   "measured": 0.1102,
+   "wrong_rows": 1062
+  },
+  "phi_tSb_rs1": {
+   "predicted": 0.0883,
+   "measured": 0.0942,
+   "wrong_rows": 1062
+  },
+  "q15_pB_rs1": {
+   "predicted": 0.0202,
+   "measured": 0.0198,
+   "wrong_rows": 1062
+  },
+  "q15_pQ_rs1": {
+   "predicted": 0.0484,
+   "measured": 0.0556,
+   "wrong_rows": 1062
+  },
+  "q15_tQa_rs1": {
+   "predicted": 0.2879,
+   "measured": 0.3079,
+   "wrong_rows": 1062
+  },
+  "q15_tQb_rs1": {
+   "predicted": 0.2938,
+   "measured": 0.3183,
+   "wrong_rows": 1062
+  },
+  "q15_tSa_rs1": {
+   "predicted": 0.2175,
+   "measured": 0.2279,
+   "wrong_rows": 1062
+  },
+  "q15_tSb_rs1": {
+   "predicted": 0.2045,
+   "measured": 0.2194,
+   "wrong_rows": 1062
+  },
+  "q3_pB_rs1": {
+   "predicted": 0.0081,
+   "measured": 0.0047,
+   "wrong_rows": 1062
+  },
+  "q3_pQ_rs1": {
+   "predicted": 0.0251,
+   "measured": 0.0169,
+   "wrong_rows": 1062
+  },
+  "q3_tQa_rs1": {
+   "predicted": 0.139,
+   "measured": 0.1356,
+   "wrong_rows": 1062
+  },
+  "q3_tQb_rs1": {
+   "predicted": 0.1466,
+   "measured": 0.1318,
+   "wrong_rows": 1062
+  },
+  "q3_tSa_rs1": {
+   "predicted": 0.0994,
+   "measured": 0.0951,
+   "wrong_rows": 1062
+  },
+  "q3_tSb_rs1": {
+   "predicted": 0.0903,
+   "measured": 0.0847,
+   "wrong_rows": 1062
+  },
+  "q7_pB_rs1": {
+   "predicted": 0.0028,
+   "measured": 0.0019,
+   "wrong_rows": 1062
+  },
+  "q7_pQ_rs1": {
+   "predicted": 0.0123,
+   "measured": 0.0085,
+   "wrong_rows": 1062
+  },
+  "q7_tQa_rs1": {
+   "predicted": 0.0737,
+   "measured": 0.0631,
+   "wrong_rows": 1062
+  },
+  "q7_tQb_rs1": {
+   "predicted": 0.0676,
+   "measured": 0.065,
+   "wrong_rows": 1062
+  },
+  "q7_tSa_rs1": {
+   "predicted": 0.0416,
+   "measured": 0.0433,
+   "wrong_rows": 1062
+  },
+  "q7_tSb_rs1": {
+   "predicted": 0.0444,
+   "measured": 0.0433,
+   "wrong_rows": 1062
+  }
+ },
+ "kept_by_admission": {
+  "phi_pB_rs1": {
+   "admitted": 6,
+   "not_admitted": 1056,
+   "kept_admitted": 0.1667,
+   "kept_not_admitted": 0.0
+  },
+  "phi_pQ_rs1": {
+   "admitted": 19,
+   "not_admitted": 1043,
+   "kept_admitted": 0.2105,
+   "kept_not_admitted": 0.0
+  },
+  "phi_tQa_rs1": {
+   "admitted": 146,
+   "not_admitted": 916,
+   "kept_admitted": 0.3836,
+   "kept_not_admitted": 0.0076
+  },
+  "phi_tQb_rs1": {
+   "admitted": 143,
+   "not_admitted": 919,
+   "kept_admitted": 0.4266,
+   "kept_not_admitted": 0.0065
+  },
+  "phi_tSa_rs1": {
+   "admitted": 117,
+   "not_admitted": 945,
+   "kept_admitted": 0.2991,
+   "kept_not_admitted": 0.0063
+  },
+  "phi_tSb_rs1": {
+   "admitted": 100,
+   "not_admitted": 962,
+   "kept_admitted": 0.36,
+   "kept_not_admitted": 0.0031
+  },
+  "q14_tQa_rs1": {
+   "admitted": 58,
+   "not_admitted": 1004,
+   "kept_admitted": 0.6034,
+   "kept_not_admitted": 0.001
+  },
+  "q14_tQb_rs1": {
+   "admitted": 56,
+   "not_admitted": 1006,
+   "kept_admitted": 0.6607,
+   "kept_not_admitted": 0.002
+  },
+  "q15_pB_rs1": {
+   "admitted": 21,
+   "not_admitted": 1041,
+   "kept_admitted": 0.0476,
+   "kept_not_admitted": 0.0
+  },
+  "q15_pQ_rs1": {
+   "admitted": 59,
+   "not_admitted": 1003,
+   "kept_admitted": 0.1864,
+   "kept_not_admitted": 0.003
+  },
+  "q15_tQa_rs1": {
+   "admitted": 327,
+   "not_admitted": 735,
+   "kept_admitted": 0.2813,
+   "kept_not_admitted": 0.0245
+  },
+  "q15_tQb_rs1": {
+   "admitted": 338,
+   "not_admitted": 724,
+   "kept_admitted": 0.287,
+   "kept_not_admitted": 0.0235
+  },
+  "q15_tSa_rs1": {
+   "admitted": 242,
+   "not_admitted": 820,
+   "kept_admitted": 0.2769,
+   "kept_not_admitted": 0.0195
+  },
+  "q15_tSb_rs1": {
+   "admitted": 233,
+   "not_admitted": 829,
+   "kept_admitted": 0.2575,
+   "kept_not_admitted": 0.0097
+  },
+  "q3_pB_rs1": {
+   "admitted": 5,
+   "not_admitted": 1057,
+   "kept_admitted": 0.0,
+   "kept_not_admitted": 0.0019
+  },
+  "q3_pQ_rs1": {
+   "admitted": 18,
+   "not_admitted": 1044,
+   "kept_admitted": 0.1111,
+   "kept_not_admitted": 0.0029
+  },
+  "q3_tQa_rs1": {
+   "admitted": 144,
+   "not_admitted": 918,
+   "kept_admitted": 0.4028,
+   "kept_not_admitted": 0.0087
+  },
+  "q3_tQb_rs1": {
+   "admitted": 140,
+   "not_admitted": 922,
+   "kept_admitted": 0.4143,
+   "kept_not_admitted": 0.0076
+  },
+  "q3_tSa_rs1": {
+   "admitted": 101,
+   "not_admitted": 961,
+   "kept_admitted": 0.3069,
+   "kept_not_admitted": 0.0052
+  },
+  "q3_tSb_rs1": {
+   "admitted": 90,
+   "not_admitted": 972,
+   "kept_admitted": 0.4,
+   "kept_not_admitted": 0.0051
+  },
+  "q7_pB_rs1": {
+   "admitted": 2,
+   "not_admitted": 1060,
+   "kept_admitted": 0.5,
+   "kept_not_admitted": 0.0
+  },
+  "q7_pQ_rs1": {
+   "admitted": 9,
+   "not_admitted": 1053,
+   "kept_admitted": 0.2222,
+   "kept_not_admitted": 0.0019
+  },
+  "q7_tQa_rs1": {
+   "admitted": 67,
+   "not_admitted": 995,
+   "kept_admitted": 0.6567,
+   "kept_not_admitted": 0.004
+  },
+  "q7_tQb_rs1": {
+   "admitted": 69,
+   "not_admitted": 993,
+   "kept_admitted": 0.6377,
+   "kept_not_admitted": 0.001
+  },
+  "q7_tSa_rs1": {
+   "admitted": 46,
+   "not_admitted": 1016,
+   "kept_admitted": 0.6304,
+   "kept_not_admitted": 0.0049
+  },
+  "q7_tSb_rs1": {
+   "admitted": 46,
+   "not_admitted": 1016,
+   "kept_admitted": 0.6522,
+   "kept_not_admitted": 0.0
+  }
+ },
+ "untrained_hearing": {
+  "q15:tQ": {
+   "rows": 2125,
+   "heard": 0.4273
+  },
+  "q15:tS": {
+   "rows": 2572,
+   "heard": 0.3305
+  },
+  "q3:tQ": {
+   "rows": 2125,
+   "heard": 0.2146
+  },
+  "q3:tS": {
+   "rows": 2572,
+   "heard": 0.1474
+  },
+  "q7:tQ": {
+   "rows": 2125,
+   "heard": 0.1002
+  },
+  "q7:tS": {
+   "rows": 2572,
+   "heard": 0.0638
+  },
+  "phi:tQ": {
+   "rows": 2125,
+   "heard": 0.1896
+  },
+  "phi:tS": {
+   "rows": 2572,
+   "heard": 0.1485
+  }
+ }
+}

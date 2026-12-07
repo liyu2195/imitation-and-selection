@@ -1,0 +1,43 @@
+{
+ "rs1": {
+  "Q": "rs1",
+  "S": "rs1"
+ },
+ "dsft": {
+  "Q": "dsftQ",
+  "S": "dsftS"
+ },
+ "dsft_matched_author": {
+  "Q": "dsftQ",
+  "S": "dsftS",
+  "unexposed_src": [
+   "teacher"
+  ]
+ },
+ "rs3": {
+  "Q": "rs3",
+  "S": "rs3"
+ },
+ "rl_exact_150": {
+  "Q": "grpo2_lr1e-4b0",
+  "S": "grpo2_lr1e-4b0"
+ },
+ "rl_exact_mid100": {
+  "Q": "grpo2_lr1e-4b0",
+  "S": "grpo2_lr1e-4b0",
+  "eval": "eval_mid_heldout.jsonl",
+  "with_gold": false,
+  "train_rows": false
+ },
+ "rl_frac_150": {
+  "Q": "grpo2_lr1e-4b0frac",
+  "S": "grpo2_lr1e-4b0frac"
+ },
+ "rl_frac_mid100": {
+  "Q": "grpo2_lr1e-4b0frac",
+  "S": "grpo2_lr1e-4b0frac",
+  "eval": "eval_mid_heldout.jsonl",
+  "with_gold": false,
+  "train_rows": false
+ }
+}

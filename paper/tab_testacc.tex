@@ -1,0 +1,26 @@
+\begin{table}[!htbp]
+  \caption{\textbf{Test accuracy of the main runs.} Change in greedy test accuracy against the untrained student after training (points): mean over runs, with the lowest and the highest run and the number of runs in parentheses (the number alone when they coincide). All-true: the file with every label correct. Files $a$ and $b$: the crossover files. Audited: files $a$ and $b$ after one of the three 10\% audits. LoRA runs, first seed; the GSM8K test set (1,319 problems) and the MATH test problems with integer answers. Untrained accuracies follow each benchmark's name.}
+  \label{tab:testacc}
+  \centering\small
+  \begin{tabular}{@{}lccc@{}}
+    \toprule
+    Learner & All-true file & Files $a$ and $b$ & Audited files \\
+    \midrule
+    \multicolumn{4}{@{}l}{\emph{GSM8K} (untrained: Qwen2.5-1.5B 74.6\%, Qwen2.5-3B 84.5\%, Qwen2.5-7B 91.0\%, Phi-4-mini 88.6\%)} \\
+    \quad Distillation (teacher CoT) & \textminus12.9 (\textminus17.7 to \textminus7.9; 8) & \textminus18.2 (\textminus25.7 to \textminus11.7; 16) & \textminus16.5 (\textminus26.0 to \textminus9.3; 24) \\
+    \quad SFT (external CoT) & +0.8 (+0.2 to +2.1; 4) & \textminus0.4 (\textminus3.0 to +1.3; 16) & -- \\
+    \quad Rejection sampling, 1 round & +0.5 (\textminus0.5 to +1.1; 4) & +0.1 (\textminus2.0 to +1.5; 16) & +0.2 (\textminus1.1 to +1.4; 24) \\
+    \quad Rejection sampling, 3 rounds & \textminus0.4 (\textminus2.0 to +1.6; 4) & +0.3 (\textminus1.8 to +2.3; 16) & \textminus0.5 (\textminus1.4 to +0.7; 12) \\
+    \quad RL, low rate, 150 steps & +2.3 (+1.6 to +3.7; 3) & +1.4 (+0.3 to +3.0; 12) & +2.7 (+1.6 to +3.4; 6) \\
+    \quad RL, high rate, 150 steps & +4.8 (1) & +1.1 (\textminus1.7 to +3.3; 12) & +2.0 (+1.4 to +3.3; 6) \\
+    \quad RL, high rate, 450 steps & +1.5 (2) & +2.1 (+0.4 to +3.6; 8) & +2.6 (+0.3 to +5.2; 6) \\
+    \midrule
+    \multicolumn{4}{@{}l}{\emph{MATH} (untrained: Qwen2.5-3B 65.9\%, Qwen2.5-7B 73.5\%, Phi-4-mini 69.7\%, Qwen2.5-14B 79.3\%)} \\
+    \quad Distillation (teacher CoT) & -- & \textminus11.5 (\textminus17.9 to \textminus5.8; 16) & -- \\
+    \quad Rejection sampling, 1 round & 0.0 (\textminus0.4 to +0.7; 3) & 0.0 (\textminus0.8 to +0.7; 16) & +0.2 (\textminus0.7 to +0.9; 15) \\
+    \quad Rejection sampling, 3 rounds & \textminus0.2 (1) & +0.4 (\textminus0.8 to +1.6; 6) & -- \\
+    \quad RL, high rate, 150 steps & 0.0 (1) & +0.9 (\textminus1.0 to +3.2; 8) & -- \\
+    \quad RL, high rate, 450 steps & -- & +0.4 (0.0 to +0.6; 4) & -- \\
+    \bottomrule
+  \end{tabular}
+\end{table}

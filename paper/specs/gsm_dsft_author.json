@@ -1,0 +1,5 @@
+{
+ "dsft_all": {"Q": "dsftQ", "S": "dsftS"},
+ "dsft_unexposed_teacher_text": {"Q": "dsftQ", "S": "dsftS", "unexposed_src": ["teacher", "teacher_fmt"]},
+ "dsft_unexposed_third_party": {"Q": "dsftQ", "S": "dsftS", "unexposed_src": ["third_party"]}
+}

@@ -1,0 +1,1 @@
+{"nostd_450": {"kind": "rl", "Q": "grpo2_lr2.25e-4b0adv_normnonesteps450", "S": "x", "students": ["q15"], "teachers": ["tQ"]}}

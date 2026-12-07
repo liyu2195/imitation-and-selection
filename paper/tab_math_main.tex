@@ -1,0 +1,16 @@
+\begin{table}[t]
+  \caption{\textbf{MATH: transfer by learner.} Transfer of the teacher's wrong answer to teacher-error siblings (points; 95\% intervals over parents) for reachable and alien parents. Pairs: student--teacher pairs with reachable transfer above zero, of those pooled.}
+  \label{tab:math}
+  \centering\small
+  \fitbox{\begin{tabular}{lccc}
+    \toprule
+    Learner & Pairs & Reachable mistakes & Alien mistakes \\
+    \midrule
+    Distillation & 4/8 & +0.4 [\textminus2.5, 3.3] & +4.0 [0.7, 6.9] \\
+    Rejection sampling, 1 round & 5/8 & +1.9 [\textminus0.9, 4.4] & +0.7 [\textminus1.4, 2.6] \\
+    Rejection sampling, 3 rounds & 3/3 & +7.2 [2.8, 11.2] & +3.2 [0.0, 6.9] \\
+    RL, high rate, 150 steps & 4/4 & +7.2 [2.9, 12.1] & +2.8 [\textminus0.9, 6.6] \\
+    RL, high rate, 450 steps & 2/2 & +10.7 [4.6, 16.4] & \textminus1.9 [\textminus6.9, 3.0] \\
+    \bottomrule
+  \end{tabular}}
+\end{table}

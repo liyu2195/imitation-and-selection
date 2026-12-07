@@ -1,0 +1,9 @@
+{
+ "q15tQ_rs1": {"Q": "rs1", "students": ["q15"], "teachers": ["tQ"]},
+ "q15tQ_rs3": {"Q": "rs3", "students": ["q15"], "teachers": ["tQ"]},
+ "q15tQ_rs5": {"Q": "rs5", "students": ["q15"], "teachers": ["tQ"]},
+ "q15tQ_rs5fs": {"Q": "rs5fs", "students": ["q15"], "teachers": ["tQ"]},
+ "q15tQ_rs5ft": {"Q": "rs5ft", "students": ["q15"], "teachers": ["tQ"]},
+ "q15tS_rs5": {"Q": "rs5", "S": "rs5", "students": ["q15"], "teachers": ["tS"]},
+ "q15tS_kl0_450_s2": {"S": "grpo2_lr1e-4b0s2steps450", "students": ["q15"], "teachers": ["tS"]}
+}

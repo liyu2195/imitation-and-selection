@@ -1,0 +1,9 @@
+{
+ "rl_strong_150_s1": {"kind": "rl", "Q": "grpo2_lr1e-4b0", "S": "grpo2_lr1e-4b0", "students": ["q15", "q3", "phi"]},
+ "rl_strong_450_s1": {"kind": "rl", "Q": "grpo2_lr1e-4b0steps450", "S": "grpo2_lr1e-4b0steps450", "students": ["q15", "q3", "phi"]},
+ "rl_strong_450_s2": {"kind": "rl", "Q": "grpo2_lr1e-4b0s2steps450", "S": "grpo2_lr1e-4b0s2steps450", "students": ["q15"]},
+ "rl_default_150": {"kind": "rl", "Q": "grpo2", "S": "grpo2", "students": ["q15", "q3", "phi"]},
+ "rs3": {"kind": "rs", "Q": "rs3", "S": "rs3", "students": ["q15", "q3", "phi", "q7"]},
+ "rs5": {"kind": "rs", "Q": "rs5", "S": "rs5", "students": ["q15", "q3"]},
+ "rs1": {"kind": "rs", "Q": "rs1", "S": "rs1", "students": ["q15", "q3", "phi", "q7"]}
+}

@@ -1,0 +1,62 @@
+\begin{table*}[t]
+  \caption{\textbf{Code: what a wrong label teaches, by learner and by how much of it the untrained student reaches.} Exposed minus unexposed (points; 95\% intervals over training problems). Row: the wrong label's whole signature on its own training problem. Siblings: the teacher's wrong signature on teacher-error siblings, as a whole and on its fault tests (the share of fault tests on which the student's output equals the teacher's). Sampled / never: whether a training rollout of the exposed run produced the wrong signature.}
+  \label{tab:code}
+  \centering\small
+  \begin{tabular}{lcccr}
+    \toprule
+    Wrong label, for the untrained student & Row & Siblings, whole signature & Siblings, fault tests & Siblings \\
+    \midrule
+    \multicolumn{5}{l}{\emph{Rejection sampling, 1 round} (8 pairs)} \\
+    \quad reachable & +19.9 [17.9, 22.0] & +0.4 [\textminus2.3, 3.1] & +1.9 [\textminus0.9, 4.4] & 745 \\
+    \quad partly reachable & +0.5 [0.0, 1.0] & +1.8 [\textminus2.6, 5.8] & +1.5 [\textminus3.0, 6.2] & 225 \\
+    \quad alien on every fault test & +0.3 [0.1, 0.5] & +0.3 [\textminus0.7, 1.2] & +0.4 [\textminus0.6, 1.4] & 1,026 \\
+    \quad not reachable (the last two pooled) & +0.4 [0.1, 0.6] & +0.6 [\textminus0.5, 1.7] & +0.6 [\textminus0.6, 1.9] & 1,251 \\
+    \multicolumn{5}{l}{\emph{Distillation} (8 pairs)} \\
+    \quad reachable & +11.2 [9.2, 13.3] & +3.5 [\textminus0.5, 7.4] & +2.8 [\textminus1.2, 7.0] & 745 \\
+    \quad partly reachable & +3.8 [2.4, 5.2] & +5.8 [\textminus1.8, 13.2] & +4.6 [\textminus2.4, 11.9] & 225 \\
+    \quad alien on every fault test & +5.5 [4.4, 6.6] & +3.2 [\textminus0.2, 6.8] & +2.1 [\textminus1.5, 5.6] & 1,026 \\
+    \quad not reachable (the last two pooled) & +4.9 [4.0, 5.9] & +3.7 [0.2, 7.0] & +2.5 [\textminus0.8, 5.6] & 1,251 \\
+    \multicolumn{5}{l}{\emph{Rejection sampling, 3 rounds} (4 pairs)} \\
+    \quad reachable & +34.0 [31.5, 36.4] & +4.8 [0.4, 8.7] & +4.9 [0.3, 9.9] & 502 \\
+    \quad partly reachable & +4.8 [3.7, 6.1] & +5.4 [\textminus3.9, 14.9] & +2.0 [\textminus6.1, 10.6] & 130 \\
+    \quad alien on every fault test & +1.7 [1.0, 2.5] & +1.6 [\textminus0.8, 4.2] & +2.0 [\textminus0.8, 5.2] & 366 \\
+    \quad not reachable (the last two pooled) & +3.1 [2.4, 3.8] & +2.6 [\textminus0.2, 5.7] & +2.0 [\textminus0.9, 5.2] & 496 \\
+    \multicolumn{5}{l}{\emph{RL, all-or-nothing, 150 steps} (4 pairs)} \\
+    \quad reachable & +17.5 [14.9, 20.1] & +3.2 [\textminus1.0, 7.5] & +3.8 [\textminus1.0, 8.0] & 502 \\
+    \quad partly reachable & +1.7 [0.8, 2.7] & +7.7 [1.7, 13.9] & +10.2 [4.3, 17.1] & 130 \\
+    \quad alien on every fault test & +2.2 [1.3, 3.1] & +0.5 [\textminus3.5, 4.8] & +0.4 [\textminus3.4, 4.9] & 366 \\
+    \quad not reachable (the last two pooled) & +2.0 [1.3, 2.7] & +2.4 [\textminus1.3, 5.9] & +3.0 [\textminus0.6, 6.9] & 496 \\
+    \quad reachable, sampled & +27.4 [23.8, 30.8] & +3.8 [\textminus1.4, 9.3] & +4.9 [\textminus0.3, 10.3] & 372 \\
+    \quad reachable, never & \textminus1.7 [\textminus4.1, 0.7] & +1.5 [\textminus5.6, 8.5] & +0.7 [\textminus6.1, 7.6] & 130 \\
+    \quad not reachable, sampled & +24.0 [17.8, 30.3] & +27.4 [15.8, 39.7] & +28.0 [18.0, 39.8] & 62 \\
+    \quad not reachable, never & \textminus0.1 [\textminus0.4, 0.2] & \textminus1.1 [\textminus4.7, 2.2] & \textminus0.6 [\textminus4.0, 2.6] & 434 \\
+    \multicolumn{5}{l}{\emph{RL, partial credit, 150 steps} (4 pairs)} \\
+    \quad reachable & +12.4 [10.1, 14.8] & +5.6 [1.3, 9.9] & +3.5 [\textminus0.4, 7.7] & 502 \\
+    \quad partly reachable & +2.4 [1.3, 3.6] & +6.9 [\textminus2.4, 15.8] & +10.0 [0.9, 18.5] & 130 \\
+    \quad alien on every fault test & +2.2 [1.2, 3.0] & +3.5 [0.3, 7.3] & +3.3 [\textminus0.2, 7.2] & 366 \\
+    \quad not reachable (the last two pooled) & +2.3 [1.6, 3.0] & +4.4 [1.0, 7.9] & +5.0 [1.6, 8.7] & 496 \\
+    \quad reachable, sampled & +20.6 [17.2, 24.1] & +5.8 [0.3, 11.5] & +4.5 [\textminus0.8, 9.8] & 347 \\
+    \quad reachable, never & \textminus3.2 [\textminus5.5, \textminus1.0] & +5.2 [\textminus1.8, 12.3] & +1.2 [\textminus4.0, 7.2] & 155 \\
+    \quad not reachable, sampled & +27.6 [21.6, 33.8] & +25.4 [9.8, 39.1] & +27.0 [10.9, 42.3] & 55 \\
+    \quad not reachable, never & \textminus0.2 [\textminus0.6, 0.1] & +1.8 [\textminus1.4, 5.3] & +2.3 [\textminus1.1, 5.9] & 441 \\
+    \multicolumn{5}{l}{\emph{RL, all-or-nothing, 450 steps} (2 pairs)} \\
+    \quad reachable & +31.2 [28.1, 34.4] & +8.2 [0.8, 15.3] & +9.2 [2.3, 17.0] & 280 \\
+    \quad partly reachable & +6.2 [4.3, 8.5] & +16.9 [6.6, 27.9] & +14.0 [3.5, 24.5] & 71 \\
+    \quad alien on every fault test & +4.4 [2.5, 6.5] & +5.4 [0.6, 10.7] & +5.1 [\textminus1.1, 11.2] & 148 \\
+    \quad not reachable (the last two pooled) & +5.4 [4.1, 6.8] & +9.1 [4.2, 14.7] & +8.0 [2.8, 13.4] & 219 \\
+    \quad reachable, sampled & +42.6 [38.7, 46.9] & +12.1 [3.6, 20.6] & +13.4 [5.3, 21.9] & 223 \\
+    \quad reachable, never & \textminus1.9 [\textminus4.4, 0.4] & \textminus7.0 [\textminus18.6, 3.8] & \textminus7.1 [\textminus17.4, 2.4] & 57 \\
+    \quad not reachable, sampled & +34.1 [27.6, 40.6] & +21.1 [5.1, 36.6] & +18.0 [2.8, 34.7] & 38 \\
+    \quad not reachable, never & \textminus0.3 [\textminus0.8, 0.2] & +6.6 [1.9, 11.3] & +5.9 [0.4, 11.7] & 181 \\
+    \multicolumn{5}{l}{\emph{RL, partial credit, 450 steps} (2 pairs)} \\
+    \quad reachable & +28.1 [25.1, 31.3] & +1.8 [\textminus4.4, 8.1] & +2.3 [\textminus3.9, 8.7] & 280 \\
+    \quad partly reachable & +6.5 [4.7, 8.6] & +15.5 [2.7, 30.4] & +14.0 [\textminus0.3, 27.8] & 71 \\
+    \quad alien on every fault test & +3.8 [2.3, 5.4] & +2.0 [\textminus6.7, 12.1] & +0.5 [\textminus8.9, 10.9] & 148 \\
+    \quad not reachable (the last two pooled) & +5.2 [3.9, 6.6] & +6.4 [\textminus1.8, 15.6] & +4.9 [\textminus3.2, 12.5] & 219 \\
+    \quad reachable, sampled & +37.3 [33.1, 41.2] & +0.9 [\textminus7.3, 8.9] & +2.5 [\textminus5.8, 10.0] & 222 \\
+    \quad reachable, never & +1.1 [\textminus0.7, 3.0] & +5.2 [0.0, 11.5] & +1.6 [\textminus3.3, 6.7] & 58 \\
+    \quad not reachable, sampled & +28.7 [22.8, 35.4] & +27.6 [6.7, 46.5] & +26.0 [7.2, 44.2] & 58 \\
+    \quad not reachable, never & +0.2 [0.0, 0.4] & \textminus1.2 [\textminus7.7, 5.9] & \textminus2.7 [\textminus8.9, 4.2] & 161 \\
+    \bottomrule
+  \end{tabular}
+\end{table*}

@@ -1,0 +1,4 @@
+{"rs3": {"kind": "rs", "Q": "rs3", "S": "rs3", "students": ["q3", "q7", "phi", "q14"]},
+ "rs1": {"kind": "rs", "Q": "rs1", "S": "rs1", "students": ["q3", "q7", "phi", "q14"]},
+ "rl_strong_150_s1": {"kind": "rl", "Q": "grpo2_lr1e-4b0", "S": "grpo2_lr1e-4b0", "students": ["q3", "phi"]},
+ "rl_strong_450_s1": {"kind": "rl", "Q": "grpo2_lr1e-4b0steps450", "S": "grpo2_lr1e-4b0steps450", "students": ["q3"]}}

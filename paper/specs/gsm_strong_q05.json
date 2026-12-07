@@ -1,0 +1,30 @@
+{
+ "strong_dsft_q05": {
+  "P": "dsftfull",
+  "G": "dsftfull",
+  "students": [
+   "q05"
+  ],
+  "teachers": [
+   "tP",
+   "tG"
+  ],
+  "with_gold": true,
+  "gold_P": "dsftfullP",
+  "gold_G": "dsftfullG"
+ },
+ "strong_rs1_q05": {
+  "P": "rs1full",
+  "G": "rs1full",
+  "students": [
+   "q05"
+  ],
+  "teachers": [
+   "tP",
+   "tG"
+  ],
+  "with_gold": true,
+  "gold_P": "rs1full",
+  "gold_G": "rs1full"
+ }
+}

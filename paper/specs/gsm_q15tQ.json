@@ -1,0 +1,145 @@
+{
+ "q15tQ_default_150": {
+  "Q": "grpo2",
+  "students": [
+   "q15"
+  ],
+  "teachers": [
+   "tQ"
+  ]
+ },
+ "q15tQ_default_450": {
+  "Q": "grpo2_steps450",
+  "students": [
+   "q15"
+  ],
+  "teachers": [
+   "tQ"
+  ]
+ },
+ "q15tQ_kl0.2": {
+  "Q": "grpo2_lr1e-4b0.2",
+  "students": [
+   "q15"
+  ],
+  "teachers": [
+   "tQ"
+  ]
+ },
+ "q15tQ_kl0.04": {
+  "Q": "grpo2_lr1e-4",
+  "students": [
+   "q15"
+  ],
+  "teachers": [
+   "tQ"
+  ]
+ },
+ "q15tQ_kl0_s1": {
+  "Q": "grpo2_lr1e-4b0",
+  "students": [
+   "q15"
+  ],
+  "teachers": [
+   "tQ"
+  ]
+ },
+ "q15tQ_kl0_s2": {
+  "Q": "grpo2_lr1e-4b0s2",
+  "students": [
+   "q15"
+  ],
+  "teachers": [
+   "tQ"
+  ]
+ },
+ "q15tQ_kl0_450_s1": {
+  "Q": "grpo2_lr1e-4b0steps450",
+  "students": [
+   "q15"
+  ],
+  "teachers": [
+   "tQ"
+  ]
+ },
+ "q15tQ_kl0_450_s2": {
+  "Q": "grpo2_lr1e-4b0s2steps450",
+  "students": [
+   "q15"
+  ],
+  "teachers": [
+   "tQ"
+  ]
+ },
+ "q15tQ_kl0_900_s1": {
+  "Q": "grpo2_lr1e-4b0steps900",
+  "students": [
+   "q15"
+  ],
+  "teachers": [
+   "tQ"
+  ]
+ },
+ "q3tQ_kl0_s1": {
+  "Q": "grpo2_lr1e-4b0",
+  "students": [
+   "q3"
+  ],
+  "teachers": [
+   "tQ"
+  ]
+ },
+ "q3tQ_kl0_450_s1": {
+  "Q": "grpo2_lr1e-4b0steps450",
+  "students": [
+   "q3"
+  ],
+  "teachers": [
+   "tQ"
+  ]
+ },
+ "q15tS_kl0_450_s1": {
+  "Q": "grpo2_lr1e-4b0steps450",
+  "S": "grpo2_lr1e-4b0steps450",
+  "students": [
+   "q15"
+  ],
+  "teachers": [
+   "tS"
+  ]
+ },
+ "phi_kl0_s1": {
+  "Q": "grpo2_lr1e-4b0",
+  "S": "grpo2_lr1e-4b0",
+  "students": [
+   "phi"
+  ]
+ },
+ "phi_tQ_kl0_s1": {
+  "Q": "grpo2_lr1e-4b0",
+  "students": [
+   "phi"
+  ],
+  "teachers": [
+   "tQ"
+  ]
+ },
+ "phi_tQ_kl0_450_s1": {
+  "Q": "grpo2_lr1e-4b0steps450",
+  "students": [
+   "phi"
+  ],
+  "teachers": [
+   "tQ"
+  ]
+ },
+ "q15tQ_kl0_900_s2": {
+  "Q": "grpo2_lr1e-4b0s2steps900",
+  "students": [
+   "q15"
+  ],
+  "teachers": [
+   "tQ"
+  ]
+ }
+}

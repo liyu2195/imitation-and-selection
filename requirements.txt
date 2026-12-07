@@ -1,0 +1,7 @@
+# Training and sampling (Python 3.10; one GPU per run)
+vllm==0.30.0
+peft==0.21.2
+accelerate
+# Analyses and figures (CPU)
+numpy
+matplotlib

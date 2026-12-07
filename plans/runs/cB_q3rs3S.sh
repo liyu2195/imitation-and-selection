@@ -1,0 +1,5 @@
+# code benchmark phase B, q3, three rounds, SmolLM2's files (Claude for Liang, 5 Dec 2026): runs one after another; each sub-plan skips itself when its
+# RUN.done exists and uploads its own outputs.
+for R in c_q3_tSa_rs3 c_q3_tSb_rs3; do
+  gcloud storage cp -q $C/plans/$R.sh $D/sub_$R.sh > /dev/null 2>&1 && bash $D/sub_$R.sh || echo "$R plan missing"
+done

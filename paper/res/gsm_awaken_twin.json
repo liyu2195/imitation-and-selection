@@ -1,0 +1,434 @@
+{
+ "rl_strong_150_s1": {
+  "pairs": [
+   "q15:tQ",
+   "q15:tS",
+   "q3:tQ",
+   "q3:tS",
+   "phi:tQ",
+   "phi:tS"
+  ],
+  "pairs_with_all_true_rollouts": [
+   "q15:tQ",
+   "q15:tS"
+  ],
+  "both": {
+   "parents": 45,
+   "pair_parents": 47,
+   "siblings": 73,
+   "d": 0.0959,
+   "ci": [
+    -0.025,
+    0.2297
+   ]
+  },
+  "exposed_never": {
+   "parents": 566,
+   "pair_parents": 1414,
+   "siblings": 1903,
+   "d": -0.0021,
+   "ci": [
+    -0.014,
+    0.0099
+   ]
+  },
+  "exposed_only": {
+   "parents": 60,
+   "pair_parents": 67,
+   "siblings": 98,
+   "d": 0.0816,
+   "ci": [
+    -0.0112,
+    0.1748
+   ]
+  },
+  "exposed_sampled": {
+   "parents": 98,
+   "pair_parents": 114,
+   "siblings": 171,
+   "d": 0.0877,
+   "ci": [
+    0.0119,
+    0.1685
+   ]
+  },
+  "neither": {
+   "parents": 555,
+   "pair_parents": 1341,
+   "siblings": 1796,
+   "d": 0.0,
+   "ci": [
+    -0.0115,
+    0.0116
+   ]
+  },
+  "placebo": {
+   "parents": 66,
+   "pair_parents": 73,
+   "siblings": 126,
+   "d": -0.0476,
+   "ci": [
+    -0.1406,
+    0.0448
+   ]
+  },
+  "placebo_exposed_minus_true_runs": {
+   "parents": 66,
+   "pair_parents": 73,
+   "siblings": 103,
+   "d": 0.0437,
+   "ci": [
+    -0.0288,
+    0.1277
+   ]
+  },
+  "twin_never": {
+   "parents": 566,
+   "pair_parents": 1408,
+   "siblings": 1894,
+   "d": 0.0042,
+   "ci": [
+    -0.0079,
+    0.0162
+   ]
+  },
+  "twin_only": {
+   "parents": 66,
+   "pair_parents": 73,
+   "siblings": 107,
+   "d": -0.0374,
+   "ci": [
+    -0.1212,
+    0.0404
+   ]
+  },
+  "twin_sampled": {
+   "parents": 107,
+   "pair_parents": 120,
+   "siblings": 180,
+   "d": 0.0167,
+   "ci": [
+    -0.0508,
+    0.0842
+   ]
+  }
+ },
+ "rl_strong_450_s1": {
+  "pairs": [
+   "q15:tQ",
+   "q15:tS",
+   "q3:tQ",
+   "phi:tQ"
+  ],
+  "pairs_with_all_true_rollouts": [
+   "q15:tQ",
+   "q15:tS",
+   "q3:tQ"
+  ],
+  "both": {
+   "parents": 43,
+   "pair_parents": 46,
+   "siblings": 68,
+   "d": 0.1618,
+   "ci": [
+    0.0541,
+    0.2857
+   ]
+  },
+  "exposed_never": {
+   "parents": 477,
+   "pair_parents": 932,
+   "siblings": 1276,
+   "d": 0.0063,
+   "ci": [
+    -0.0063,
+    0.0189
+   ]
+  },
+  "exposed_only": {
+   "parents": 60,
+   "pair_parents": 69,
+   "siblings": 102,
+   "d": 0.0686,
+   "ci": [
+    -0.0204,
+    0.165
+   ]
+  },
+  "exposed_sampled": {
+   "parents": 96,
+   "pair_parents": 115,
+   "siblings": 170,
+   "d": 0.1059,
+   "ci": [
+    0.0337,
+    0.1812
+   ]
+  },
+  "neither": {
+   "parents": 454,
+   "pair_parents": 857,
+   "siblings": 1158,
+   "d": 0.0086,
+   "ci": [
+    -0.0052,
+    0.0219
+   ]
+  },
+  "placebo": {
+   "parents": 138,
+   "pair_parents": 161,
+   "siblings": 291,
+   "d": 0.0034,
+   "ci": [
+    -0.0247,
+    0.0326
+   ]
+  },
+  "placebo_exposed_minus_true_runs": {
+   "parents": 138,
+   "pair_parents": 161,
+   "siblings": 237,
+   "d": 0.0485,
+   "ci": [
+    0.0043,
+    0.097
+   ]
+  },
+  "twin_never": {
+   "parents": 470,
+   "pair_parents": 926,
+   "siblings": 1260,
+   "d": 0.0135,
+   "ci": [
+    -0.0016,
+    0.0291
+   ]
+  },
+  "twin_only": {
+   "parents": 71,
+   "pair_parents": 75,
+   "siblings": 118,
+   "d": -0.0169,
+   "ci": [
+    -0.0598,
+    0.0174
+   ]
+  },
+  "twin_sampled": {
+   "parents": 107,
+   "pair_parents": 121,
+   "siblings": 186,
+   "d": 0.0484,
+   "ci": [
+    -0.0054,
+    0.1045
+   ]
+  }
+ },
+ "rl_strong_450_s2": {
+  "pairs": [
+   "q15:tQ",
+   "q15:tS"
+  ],
+  "pairs_with_all_true_rollouts": [],
+  "both": {
+   "parents": 25,
+   "pair_parents": 26,
+   "siblings": 37,
+   "d": 0.0541,
+   "ci": [
+    -0.2,
+    0.3235
+   ]
+  },
+  "exposed_never": {
+   "parents": 284,
+   "pair_parents": 302,
+   "siblings": 394,
+   "d": 0.0051,
+   "ci": [
+    -0.0288,
+    0.0392
+   ]
+  },
+  "exposed_only": {
+   "parents": 28,
+   "pair_parents": 28,
+   "siblings": 36,
+   "d": 0.2222,
+   "ci": [
+    0.0789,
+    0.4
+   ]
+  },
+  "exposed_sampled": {
+   "parents": 51,
+   "pair_parents": 54,
+   "siblings": 73,
+   "d": 0.137,
+   "ci": [
+    -0.0152,
+    0.2941
+   ]
+  },
+  "neither": {
+   "parents": 260,
+   "pair_parents": 275,
+   "siblings": 352,
+   "d": 0.0,
+   "ci": [
+    -0.0369,
+    0.0348
+   ]
+  },
+  "twin_never": {
+   "parents": 283,
+   "pair_parents": 303,
+   "siblings": 388,
+   "d": 0.0206,
+   "ci": [
+    -0.0178,
+    0.0585
+   ]
+  },
+  "twin_only": {
+   "parents": 27,
+   "pair_parents": 27,
+   "siblings": 42,
+   "d": 0.0476,
+   "ci": [
+    -0.0435,
+    0.1395
+   ]
+  },
+  "twin_sampled": {
+   "parents": 50,
+   "pair_parents": 53,
+   "siblings": 79,
+   "d": 0.0506,
+   "ci": [
+    -0.0833,
+    0.175
+   ]
+  }
+ },
+ "rl_default_150": {
+  "pairs": [
+   "q15:tQ",
+   "q15:tS",
+   "q3:tQ",
+   "q3:tS",
+   "phi:tQ",
+   "phi:tS"
+  ],
+  "pairs_with_all_true_rollouts": [
+   "q15:tQ",
+   "q15:tS",
+   "q3:tQ",
+   "q3:tS",
+   "phi:tQ",
+   "phi:tS"
+  ],
+  "both": {
+   "parents": 68,
+   "pair_parents": 80,
+   "siblings": 123,
+   "d": 0.065,
+   "ci": [
+    0.0259,
+    0.1129
+   ]
+  },
+  "exposed_never": {
+   "parents": 560,
+   "pair_parents": 1355,
+   "siblings": 1815,
+   "d": -0.0028,
+   "ci": [
+    -0.0114,
+    0.0055
+   ]
+  },
+  "exposed_only": {
+   "parents": 83,
+   "pair_parents": 93,
+   "siblings": 136,
+   "d": 0.0221,
+   "ci": [
+    -0.0163,
+    0.0647
+   ]
+  },
+  "exposed_sampled": {
+   "parents": 137,
+   "pair_parents": 173,
+   "siblings": 259,
+   "d": 0.0425,
+   "ci": [
+    0.0146,
+    0.0736
+   ]
+  },
+  "neither": {
+   "parents": 538,
+   "pair_parents": 1265,
+   "siblings": 1689,
+   "d": -0.003,
+   "ci": [
+    -0.0113,
+    0.0053
+   ]
+  },
+  "placebo": {
+   "parents": 183,
+   "pair_parents": 237,
+   "siblings": 478,
+   "d": -0.0042,
+   "ci": [
+    -0.0203,
+    0.0126
+   ]
+  },
+  "placebo_exposed_minus_true_runs": {
+   "parents": 183,
+   "pair_parents": 237,
+   "siblings": 352,
+   "d": 0.0256,
+   "ci": [
+    0.0073,
+    0.048
+   ]
+  },
+  "twin_never": {
+   "parents": 553,
+   "pair_parents": 1358,
+   "siblings": 1825,
+   "d": -0.0011,
+   "ci": [
+    -0.0096,
+    0.0071
+   ]
+  },
+  "twin_only": {
+   "parents": 84,
+   "pair_parents": 90,
+   "siblings": 126,
+   "d": 0.0,
+   "ci": [
+    -0.0315,
+    0.0325
+   ]
+  },
+  "twin_sampled": {
+   "parents": 138,
+   "pair_parents": 170,
+   "siblings": 249,
+   "d": 0.0321,
+   "ci": [
+    0.0074,
+    0.0605
+   ]
+  }
+ }
+}

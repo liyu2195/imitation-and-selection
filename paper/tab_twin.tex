@@ -1,0 +1,21 @@
+\begin{table}[!htbp]
+  \caption{\textbf{Sorting alien parents by a student that was not rewarded for the answer.} Exposed minus unexposed rate of the teacher's answer on siblings of alien parents (points; 95\% intervals over parents; siblings in parentheses), with the parents sorted by whether a training rollout gave the parent's wrong label: rollouts of the exposed student, which was rewarded for it (\cref{tab:wake}); of the unexposed student, whose file carried the true label; or of both. Last row: on the parents whose wrong answer one of two students with the true label (the unexposed one and the one trained on the all-true file) gave in training, that student minus the other. GSM8K.}
+  \label{tab:twin}
+  \centering\small
+  \begin{tabular}{lccc}
+    \toprule
+    Parents on which, in training, & RL, low rate, 150 steps & RL, high rate, 150 steps & RL, high rate, 450 steps \\
+    \midrule
+    \multicolumn{4}{l}{\emph{Sorted by the unexposed student's rollouts}} \\
+    \quad gave the wrong answer & +3.2 [0.7, 6.0] (249) & +1.7 [\textminus5.1, 8.4] (180) & +4.8 [\textminus0.5, 10.4] (186) \\
+    \quad never gave it & \textminus0.1 [\textminus1.0, 0.7] (1825) & +0.4 [\textminus0.8, 1.6] (1894) & +1.4 [\textminus0.2, 2.9] (1260) \\
+    \multicolumn{4}{l}{\emph{Sorted by both}} \\
+    \quad both students gave it & +6.5 [2.6, 11.3] (123) & +9.6 [\textminus2.5, 23.0] (73) & +16.2 [5.4, 28.6] (68) \\
+    \quad only the exposed student & +2.2 [\textminus1.6, 6.5] (136) & +8.2 [\textminus1.1, 17.5] (98) & +6.9 [\textminus2.0, 16.5] (102) \\
+    \quad only the unexposed student & 0.0 [\textminus3.1, 3.2] (126) & \textminus3.7 [\textminus12.1, 4.0] (107) & \textminus1.7 [\textminus6.0, 1.7] (118) \\
+    \quad neither & \textminus0.3 [\textminus1.1, 0.5] (1689) & 0.0 [\textminus1.1, 1.2] (1796) & +0.9 [\textminus0.5, 2.2] (1158) \\
+    \midrule
+    Two students with the true label & \textminus0.4 [\textminus2.0, 1.3] (478) & \textminus4.8 [\textminus14.1, 4.5] (126) & +0.3 [\textminus2.5, 3.3] (291) \\
+    \bottomrule
+  \end{tabular}
+\end{table}

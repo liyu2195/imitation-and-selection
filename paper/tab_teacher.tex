@@ -1,0 +1,18 @@
+\begin{table}[t]
+  \caption{\textbf{Distillation by teacher strength.} Transfer of a teacher's wrong answers to new problems under distillation (points; 95\% intervals). Weaker teachers: the eight pairs of \cref{tab:body} with LoRA, and Qwen2.5-0.5B into Qwen2.5-1.5B with full fine-tuning. Stronger teachers: on GSM8K, Phi-4-mini and Granite-3.1-8B into Qwen2.5-0.5B and SmolLM2-1.7B, four pairs pooled; on MATH, the teacher named, into Qwen2.5-1.5B.}
+  \label{tab:teacher}
+  \centering\footnotesize\setlength{\tabcolsep}{3pt}
+  \begin{tabular}{@{}lcc@{}}
+    \toprule
+    Teacher & Alien & Reachable \\
+    \midrule
+    \multicolumn{3}{@{}l}{\emph{Weaker than the student}} \\
+    \hspace{0.8em}GSM8K, LoRA & +3.7 [1.6, 5.5] & +4.0 [1.3, 6.8] \\
+    \hspace{0.8em}GSM8K, full fine-tuning & +19.2 [11.3, 27.3] & +15.7 [8.2, 22.7] \\
+    \multicolumn{3}{@{}l}{\emph{Stronger than the student, full fine-tuning}} \\
+    \hspace{0.8em}GSM8K & \textminus1.9 [\textminus8.3, 4.1] & +13.1 [5.9, 21.1] \\
+    \hspace{0.8em}MATH, Qwen2.5-7B & \textminus1.8 [\textminus7.6, 3.7] & +9.0 [3.6, 14.3] \\
+    \hspace{0.8em}MATH, Phi-4-mini & \textminus0.9 [\textminus8.9, 7.3] & +8.7 [4.5, 13.0] \\
+    \bottomrule
+  \end{tabular}
+\end{table}

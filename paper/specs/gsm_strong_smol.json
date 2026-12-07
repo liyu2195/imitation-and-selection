@@ -1,0 +1,30 @@
+{
+ "strong_dsft_smol": {
+  "P": "dsftfull",
+  "G": "dsftfull",
+  "students": [
+   "smol"
+  ],
+  "teachers": [
+   "tP",
+   "tG"
+  ],
+  "with_gold": true,
+  "gold_P": "dsftfullP",
+  "gold_G": "dsftfullG"
+ },
+ "strong_rs1_smol": {
+  "P": "rs1full",
+  "G": "rs1full",
+  "students": [
+   "smol"
+  ],
+  "teachers": [
+   "tP",
+   "tG"
+  ],
+  "with_gold": true,
+  "gold_P": "rs1full",
+  "gold_G": "rs1full"
+ }
+}

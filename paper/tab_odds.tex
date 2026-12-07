@@ -1,0 +1,19 @@
+\begin{table}[!htbp]
+  \caption{\textbf{The pooled contrasts on the odds scale, and with pairs resampled.} Left: odds ratio of the teacher's wrong answer on siblings, exposed against unexposed, for reachable and alien parents, and the ratio of the two; 95\% intervals over parents. Right: the transfers of \cref{tab:body} in points, with intervals from resampling student-teacher pairs and then parents within each pair. GSM8K.}
+  \label{tab:odds}
+  \centering\small
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{lccccc}
+    \toprule
+     & \multicolumn{3}{c}{Odds ratio} & \multicolumn{2}{c}{Points, pairs and parents resampled} \\
+    \cmidrule(lr){2-4}\cmidrule(lr){5-6}
+    Learner & Reachable & Alien & Reachable / alien & Reachable & Alien \\
+    \midrule
+    Rejection sampling, 1 round & 1.49 [1.29, 1.72] & 0.84 [0.68, 1.04] & 1.77 [1.37, 2.26] & +7.6 [4.5, 12.7] & \textminus0.5 [\textminus1.5, 0.2] \\
+    Rejection sampling, 3 rounds & 1.77 [1.52, 2.11] & 1.30 [1.04, 1.67] & 1.36 [1.01, 1.82] & +11.2 [8.2, 15.0] & +0.9 [\textminus0.1, 2.2] \\
+    RL, high rate, 150 steps & 1.38 [1.19, 1.63] & 1.12 [0.88, 1.41] & 1.23 [0.94, 1.62] & +6.2 [2.8, 10.3] & +0.6 [\textminus0.7, 2.0] \\
+    RL, high rate, 450 steps & 2.52 [2.01, 3.22] & 1.47 [1.08, 2.02] & 1.71 [1.17, 2.60] & +17.3 [8.8, 25.4] & +1.8 [0.0, 4.7] \\
+    Distillation & 1.17 [1.05, 1.31] & 1.19 [1.08, 1.32] & 0.99 [0.86, 1.13] & +4.0 [0.1, 7.4] & +3.7 [1.4, 6.2] \\
+    \bottomrule
+  \end{tabular}
+\end{table}

@@ -1,0 +1,77 @@
+{
+ "kl0.2_150": {
+  "pairs": [
+   "q15:tQ"
+  ],
+  "woken": {
+   "parents": 54,
+   "pair_parents": 54,
+   "siblings": 82,
+   "d": 0.0488,
+   "ci": [
+    0.0,
+    0.1084
+   ]
+  },
+  "never": {
+   "parents": 148,
+   "pair_parents": 148,
+   "siblings": 183,
+   "d": 0.0,
+   "ci": [
+    -0.0343,
+    0.0328
+   ]
+  }
+ },
+ "kl0.04_150": {
+  "pairs": [
+   "q15:tQ"
+  ],
+  "woken": {
+   "parents": 43,
+   "pair_parents": 43,
+   "siblings": 68,
+   "d": 0.0588,
+   "ci": [
+    0.0,
+    0.1356
+   ]
+  },
+  "never": {
+   "parents": 159,
+   "pair_parents": 159,
+   "siblings": 197,
+   "d": 0.0508,
+   "ci": [
+    0.0199,
+    0.0863
+   ]
+  }
+ },
+ "kl0_150": {
+  "pairs": [
+   "q15:tQ"
+  ],
+  "woken": {
+   "parents": 32,
+   "pair_parents": 32,
+   "siblings": 45,
+   "d": 0.0889,
+   "ci": [
+    -0.0476,
+    0.2391
+   ]
+  },
+  "never": {
+   "parents": 170,
+   "pair_parents": 170,
+   "siblings": 220,
+   "d": -0.0136,
+   "ci": [
+    -0.0541,
+    0.0276
+   ]
+  }
+ }
+}

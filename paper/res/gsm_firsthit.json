@@ -1,0 +1,151 @@
+{
+ "rs3": {
+  "runs": [
+   "q15_tQa_rs3",
+   "q15_tQb_rs3",
+   "q15_tSa_rs3",
+   "q15_tSb_rs3",
+   "q3_tQa_rs3",
+   "q3_tQb_rs3",
+   "q3_tSa_rs3",
+   "q3_tSb_rs3",
+   "phi_tQa_rs3",
+   "phi_tQb_rs3",
+   "phi_tSa_rs3",
+   "phi_tSb_rs3",
+   "q7_tQa_rs3",
+   "q7_tQb_rs3",
+   "q7_tSa_rs3",
+   "q7_tSb_rs3"
+  ],
+  "round1": {
+   "at_risk": 13575,
+   "first_admitted": 280,
+   "rate": 0.0206
+  },
+  "round2": {
+   "at_risk": 13295,
+   "first_admitted": 306,
+   "rate": 0.023
+  },
+  "round3": {
+   "at_risk": 12989,
+   "first_admitted": 200,
+   "rate": 0.0154
+  }
+ },
+ "rl": {
+  "strong_450": {
+   "runs": [
+    "q15_tQa_grpo2_lr1e-4b0steps450",
+    "q15_tQb_grpo2_lr1e-4b0steps450",
+    "q15_tSa_grpo2_lr1e-4b0steps450",
+    "q15_tSb_grpo2_lr1e-4b0steps450",
+    "q3_tQa_grpo2_lr1e-4b0steps450",
+    "q3_tQb_grpo2_lr1e-4b0steps450",
+    "phi_tQa_grpo2_lr1e-4b0steps450",
+    "phi_tQb_grpo2_lr1e-4b0steps450"
+   ],
+   "buckets": [
+    {
+     "steps": [
+      1,
+      50
+     ],
+     "visits": 497,
+     "first_hits": 63,
+     "rate": 0.1268,
+     "per_rollout": 0.02188
+    },
+    {
+     "steps": [
+      51,
+      150
+     ],
+     "visits": 1031,
+     "first_hits": 56,
+     "rate": 0.0543,
+     "per_rollout": 0.01128
+    },
+    {
+     "steps": [
+      151,
+      300
+     ],
+     "visits": 7607,
+     "first_hits": 269,
+     "rate": 0.0354,
+     "per_rollout": 0.00693
+    },
+    {
+     "steps": [
+      301,
+      450
+     ],
+     "visits": 7239,
+     "first_hits": 153,
+     "rate": 0.0211,
+     "per_rollout": 0.00368
+    }
+   ]
+  },
+  "common_150": {
+   "runs": [
+    "q15_tQa_grpo2",
+    "q15_tQb_grpo2",
+    "q15_tSa_grpo2",
+    "q15_tSb_grpo2",
+    "q3_tQa_grpo2",
+    "q3_tQb_grpo2",
+    "q3_tSa_grpo2",
+    "q3_tSb_grpo2",
+    "phi_tQa_grpo2",
+    "phi_tQb_grpo2",
+    "phi_tSa_grpo2",
+    "phi_tSb_grpo2"
+   ],
+   "buckets": [
+    {
+     "steps": [
+      1,
+      50
+     ],
+     "visits": 4132,
+     "first_hits": 278,
+     "rate": 0.0673,
+     "per_rollout": 0.00977
+    },
+    {
+     "steps": [
+      51,
+      150
+     ],
+     "visits": 8002,
+     "first_hits": 443,
+     "rate": 0.0554,
+     "per_rollout": 0.00778
+    },
+    {
+     "steps": [
+      151,
+      300
+     ],
+     "visits": 0,
+     "first_hits": 0,
+     "rate": null,
+     "per_rollout": null
+    },
+    {
+     "steps": [
+      301,
+      450
+     ],
+     "visits": 0,
+     "first_hits": 0,
+     "rate": null,
+     "per_rollout": null
+    }
+   ]
+  }
+ }
+}

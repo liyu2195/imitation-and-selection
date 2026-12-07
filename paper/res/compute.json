@@ -1,0 +1,26 @@
+{
+ "gsm": {
+  "runs": 365,
+  "runs_with_training_log": 306,
+  "training_hours": 483.3,
+  "longest_run_hours": 7.6
+ },
+ "math": {
+  "runs": 110,
+  "runs_with_training_log": 62,
+  "training_hours": 111.9,
+  "longest_run_hours": 7.0
+ },
+ "code": {
+  "runs": 99,
+  "runs_with_training_log": 60,
+  "training_hours": 100.5,
+  "longest_run_hours": 4.1
+ },
+ "all": {
+  "runs": 574,
+  "runs_with_training_log": 428,
+  "training_hours": 695.7,
+  "longest_run_hours": 7.6
+ }
+}

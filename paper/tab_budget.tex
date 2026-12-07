@@ -1,0 +1,22 @@
+\begin{table}[!htbp]
+  \caption{\textbf{The audits at other budgets, read off stored runs.} Each audit inspects 5\%, 10\% or 20\% of a file's rows. No learner is retrained: a wrong label counts as kept when the student trained on the unaudited file gives it on its training row, and an audit is credited with the kept labels in the rows it restores. Reach.: reachable-first; Dis.: disagreement-first; Rand.: random; Adm.: random among the rows the student's first round of rejection sampling admitted. Each file has 1,062 wrong labels in 7,473 rows. Files in parentheses; sums over files; means over 20 tie orders. GSM8K.}
+  \label{tab:budget}
+  \centering\small
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{lcccccccccc}
+    \toprule
+     & \multicolumn{3}{c}{5\% of rows} & \multicolumn{4}{c}{10\% of rows} & \multicolumn{3}{c}{20\% of rows} \\
+    \cmidrule(lr){2-4}\cmidrule(lr){5-8}\cmidrule(lr){9-11}
+    Learner (files) & Reach. & Dis. & Rand. & Reach. & Dis. & Rand. & Adm. & Reach. & Dis. & Rand. \\
+    \midrule
+    Wrong labels found per file (16) & 156 & 344 & 54 & 468 & 688 & 108 & 17 & 1,010 & 1,032 & 213 \\
+    \midrule
+    \multicolumn{11}{l}{\emph{Share of the wrong labels the trained student keeps that the audit restores (\%)}} \\
+    Rejection sampling, 1 round (16) & 33 & 3 & 5 & 45 & 6 & 10 & 11 & 60 & 58 & 20 \\
+    Rejection sampling, 3 rounds (16) & 34 & 6 & 5 & 53 & 13 & 10 & 9 & 72 & 70 & 20 \\
+    RL, high rate, 150 steps (12) & 32 & 5 & 5 & 47 & 10 & 10 & 10 & 63 & 61 & 20 \\
+    RL, high rate, 450 steps (8) & 30 & 6 & 5 & 47 & 13 & 10 & 10 & 66 & 65 & 20 \\
+    Distillation (16) & 24 & 22 & 5 & 50 & 44 & 10 & 4 & 87 & 87 & 20 \\
+    \bottomrule
+  \end{tabular}
+\end{table}

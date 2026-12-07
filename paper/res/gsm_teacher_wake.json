@@ -1,0 +1,22 @@
+{
+ "tQ_s1": {
+  "alien_rows": 1217,
+  "woken": 205,
+  "reachable_rows": 907
+ },
+ "tS_s1": {
+  "alien_rows": 1432,
+  "woken": 123,
+  "reachable_rows": 692
+ },
+ "tQ_s2": {
+  "alien_rows": 1217,
+  "woken": 153,
+  "reachable_rows": 907
+ },
+ "tS_s2": {
+  "alien_rows": 1432,
+  "woken": 124,
+  "reachable_rows": 692
+ }
+}

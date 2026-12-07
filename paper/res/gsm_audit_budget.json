@@ -1,0 +1,8802 @@
+{
+ "budgets": [
+  0.025,
+  0.05,
+  0.075,
+  0.1,
+  0.15,
+  0.2
+ ],
+ "seeds": 20,
+ "pooled": {
+  "dsft": {
+   "files": 16,
+   "kept_per_file": 165.1,
+   "wrong_per_file": 1062.0,
+   "budgets": {
+    "0.025": {
+     "la": {
+      "files": 16,
+      "found_per_file": 41.2,
+      "removed_share": 0.0896
+     },
+     "df": {
+      "files": 16,
+      "found_per_file": 172.1,
+      "removed_share": 0.1103
+     },
+     "rd": {
+      "files": 16,
+      "found_per_file": 27.1,
+      "removed_share": 0.0256
+     },
+     "ad": {
+      "files": 16,
+      "found_per_file": 4.2,
+      "removed_share": 0.0114
+     }
+    },
+    "0.050": {
+     "la": {
+      "files": 16,
+      "found_per_file": 155.7,
+      "removed_share": 0.2433
+     },
+     "df": {
+      "files": 16,
+      "found_per_file": 344.4,
+      "removed_share": 0.2212
+     },
+     "rd": {
+      "files": 16,
+      "found_per_file": 53.9,
+      "removed_share": 0.0517
+     },
+     "ad": {
+      "files": 16,
+      "found_per_file": 8.4,
+      "removed_share": 0.0221
+     }
+    },
+    "0.075": {
+     "la": {
+      "files": 16,
+      "found_per_file": 306.4,
+      "removed_share": 0.3765
+     },
+     "df": {
+      "files": 16,
+      "found_per_file": 516.4,
+      "removed_share": 0.3301
+     },
+     "rd": {
+      "files": 16,
+      "found_per_file": 80.5,
+      "removed_share": 0.0764
+     },
+     "ad": {
+      "files": 16,
+      "found_per_file": 12.6,
+      "removed_share": 0.0332
+     }
+    },
+    "0.100": {
+     "la": {
+      "files": 16,
+      "found_per_file": 467.5,
+      "removed_share": 0.5018
+     },
+     "df": {
+      "files": 16,
+      "found_per_file": 688.2,
+      "removed_share": 0.4407
+     },
+     "rd": {
+      "files": 16,
+      "found_per_file": 107.5,
+      "removed_share": 0.1015
+     },
+     "ad": {
+      "files": 16,
+      "found_per_file": 17.1,
+      "removed_share": 0.0449
+     }
+    },
+    "0.150": {
+     "la": {
+      "files": 16,
+      "found_per_file": 807.2,
+      "removed_share": 0.7247
+     },
+     "df": {
+      "files": 16,
+      "found_per_file": 976.8,
+      "removed_share": 0.7303
+     },
+     "rd": {
+      "files": 16,
+      "found_per_file": 160.8,
+      "removed_share": 0.1529
+     },
+     "ad": {
+      "files": 16,
+      "found_per_file": 25.3,
+      "removed_share": 0.0663
+     }
+    },
+    "0.200": {
+     "la": {
+      "files": 16,
+      "found_per_file": 1010.3,
+      "removed_share": 0.8679
+     },
+     "df": {
+      "files": 16,
+      "found_per_file": 1032.5,
+      "removed_share": 0.8692
+     },
+     "rd": {
+      "files": 16,
+      "found_per_file": 213.2,
+      "removed_share": 0.202
+     },
+     "ad": {
+      "files": 16,
+      "found_per_file": 33.2,
+      "removed_share": 0.0867
+     }
+    }
+   }
+  },
+  "rl150": {
+   "files": 12,
+   "kept_per_file": 70.2,
+   "wrong_per_file": 1062.0,
+   "budgets": {
+    "0.025": {
+     "la": {
+      "files": 12,
+      "found_per_file": 30.9,
+      "removed_share": 0.1734
+     },
+     "df": {
+      "files": 12,
+      "found_per_file": 171.3,
+      "removed_share": 0.0248
+     },
+     "rd": {
+      "files": 12,
+      "found_per_file": 27.2,
+      "removed_share": 0.0253
+     },
+     "ad": {
+      "files": 12,
+      "found_per_file": 5.0,
+      "removed_share": 0.0236
+     }
+    },
+    "0.050": {
+     "la": {
+      "files": 12,
+      "found_per_file": 125.3,
+      "removed_share": 0.3238
+     },
+     "df": {
+      "files": 12,
+      "found_per_file": 342.8,
+      "removed_share": 0.0501
+     },
+     "rd": {
+      "files": 12,
+      "found_per_file": 53.9,
+      "removed_share": 0.0501
+     },
+     "ad": {
+      "files": 12,
+      "found_per_file": 10.1,
+      "removed_share": 0.048
+     }
+    },
+    "0.075": {
+     "la": {
+      "files": 12,
+      "found_per_file": 268.4,
+      "removed_share": 0.4056
+     },
+     "df": {
+      "files": 12,
+      "found_per_file": 514.4,
+      "removed_share": 0.0744
+     },
+     "rd": {
+      "files": 12,
+      "found_per_file": 80.5,
+      "removed_share": 0.0768
+     },
+     "ad": {
+      "files": 12,
+      "found_per_file": 15.1,
+      "removed_share": 0.0731
+     }
+    },
+    "0.100": {
+     "la": {
+      "files": 12,
+      "found_per_file": 425.0,
+      "removed_share": 0.4702
+     },
+     "df": {
+      "files": 12,
+      "found_per_file": 684.9,
+      "removed_share": 0.1029
+     },
+     "rd": {
+      "files": 12,
+      "found_per_file": 107.5,
+      "removed_share": 0.1021
+     },
+     "ad": {
+      "files": 12,
+      "found_per_file": 20.4,
+      "removed_share": 0.0999
+     }
+    },
+    "0.150": {
+     "la": {
+      "files": 12,
+      "found_per_file": 761.2,
+      "removed_share": 0.5356
+     },
+     "df": {
+      "files": 12,
+      "found_per_file": 963.1,
+      "removed_share": 0.3104
+     },
+     "rd": {
+      "files": 12,
+      "found_per_file": 160.8,
+      "removed_share": 0.1549
+     },
+     "ad": {
+      "files": 12,
+      "found_per_file": 30.4,
+      "removed_share": 0.1463
+     }
+    },
+    "0.200": {
+     "la": {
+      "files": 12,
+      "found_per_file": 998.6,
+      "removed_share": 0.6275
+     },
+     "df": {
+      "files": 12,
+      "found_per_file": 1028.2,
+      "removed_share": 0.6128
+     },
+     "rd": {
+      "files": 12,
+      "found_per_file": 213.2,
+      "removed_share": 0.2009
+     },
+     "ad": {
+      "files": 12,
+      "found_per_file": 39.9,
+      "removed_share": 0.1915
+     }
+    }
+   }
+  },
+  "rl450": {
+   "files": 8,
+   "kept_per_file": 95.9,
+   "wrong_per_file": 1062.0,
+   "budgets": {
+    "0.025": {
+     "la": {
+      "files": 8,
+      "found_per_file": 32.2,
+      "removed_share": 0.1555
+     },
+     "df": {
+      "files": 8,
+      "found_per_file": 170.2,
+      "removed_share": 0.0295
+     },
+     "rd": {
+      "files": 8,
+      "found_per_file": 26.8,
+      "removed_share": 0.0261
+     },
+     "ad": {
+      "files": 8,
+      "found_per_file": 6.0,
+      "removed_share": 0.0241
+     }
+    },
+    "0.050": {
+     "la": {
+      "files": 8,
+      "found_per_file": 117.2,
+      "removed_share": 0.2984
+     },
+     "df": {
+      "files": 8,
+      "found_per_file": 340.5,
+      "removed_share": 0.0592
+     },
+     "rd": {
+      "files": 8,
+      "found_per_file": 53.7,
+      "removed_share": 0.0513
+     },
+     "ad": {
+      "files": 8,
+      "found_per_file": 12.2,
+      "removed_share": 0.0469
+     }
+    },
+    "0.075": {
+     "la": {
+      "files": 8,
+      "found_per_file": 246.3,
+      "removed_share": 0.4044
+     },
+     "df": {
+      "files": 8,
+      "found_per_file": 511.0,
+      "removed_share": 0.0901
+     },
+     "rd": {
+      "files": 8,
+      "found_per_file": 80.2,
+      "removed_share": 0.0764
+     },
+     "ad": {
+      "files": 8,
+      "found_per_file": 18.1,
+      "removed_share": 0.0706
+     }
+    },
+    "0.100": {
+     "la": {
+      "files": 8,
+      "found_per_file": 394.2,
+      "removed_share": 0.4731
+     },
+     "df": {
+      "files": 8,
+      "found_per_file": 679.5,
+      "removed_share": 0.1261
+     },
+     "rd": {
+      "files": 8,
+      "found_per_file": 106.9,
+      "removed_share": 0.1028
+     },
+     "ad": {
+      "files": 8,
+      "found_per_file": 24.5,
+      "removed_share": 0.0954
+     }
+    },
+    "0.150": {
+     "la": {
+      "files": 8,
+      "found_per_file": 723.9,
+      "removed_share": 0.5514
+     },
+     "df": {
+      "files": 8,
+      "found_per_file": 945.6,
+      "removed_share": 0.3484
+     },
+     "rd": {
+      "files": 8,
+      "found_per_file": 160.5,
+      "removed_share": 0.1548
+     },
+     "ad": {
+      "files": 8,
+      "found_per_file": 36.6,
+      "removed_share": 0.1389
+     }
+    },
+    "0.200": {
+     "la": {
+      "files": 8,
+      "found_per_file": 976.1,
+      "removed_share": 0.6604
+     },
+     "df": {
+      "files": 8,
+      "found_per_file": 1020.6,
+      "removed_share": 0.6492
+     },
+     "rd": {
+      "files": 8,
+      "found_per_file": 212.8,
+      "removed_share": 0.2023
+     },
+     "ad": {
+      "files": 8,
+      "found_per_file": 48.1,
+      "removed_share": 0.1842
+     }
+    }
+   }
+  },
+  "rs1": {
+   "files": 16,
+   "kept_per_file": 59.4,
+   "wrong_per_file": 1062.0,
+   "budgets": {
+    "0.025": {
+     "la": {
+      "files": 16,
+      "found_per_file": 41.2,
+      "removed_share": 0.2017
+     },
+     "df": {
+      "files": 16,
+      "found_per_file": 172.1,
+      "removed_share": 0.0134
+     },
+     "rd": {
+      "files": 16,
+      "found_per_file": 27.1,
+      "removed_share": 0.0277
+     },
+     "ad": {
+      "files": 16,
+      "found_per_file": 4.2,
+      "removed_share": 0.0273
+     }
+    },
+    "0.050": {
+     "la": {
+      "files": 16,
+      "found_per_file": 155.7,
+      "removed_share": 0.3308
+     },
+     "df": {
+      "files": 16,
+      "found_per_file": 344.4,
+      "removed_share": 0.0273
+     },
+     "rd": {
+      "files": 16,
+      "found_per_file": 53.9,
+      "removed_share": 0.0532
+     },
+     "ad": {
+      "files": 16,
+      "found_per_file": 8.4,
+      "removed_share": 0.0528
+     }
+    },
+    "0.075": {
+     "la": {
+      "files": 16,
+      "found_per_file": 306.4,
+      "removed_share": 0.3958
+     },
+     "df": {
+      "files": 16,
+      "found_per_file": 516.4,
+      "removed_share": 0.042
+     },
+     "rd": {
+      "files": 16,
+      "found_per_file": 80.5,
+      "removed_share": 0.0787
+     },
+     "ad": {
+      "files": 16,
+      "found_per_file": 12.6,
+      "removed_share": 0.0791
+     }
+    },
+    "0.100": {
+     "la": {
+      "files": 16,
+      "found_per_file": 467.5,
+      "removed_share": 0.4495
+     },
+     "df": {
+      "files": 16,
+      "found_per_file": 688.2,
+      "removed_share": 0.0594
+     },
+     "rd": {
+      "files": 16,
+      "found_per_file": 107.5,
+      "removed_share": 0.1026
+     },
+     "ad": {
+      "files": 16,
+      "found_per_file": 17.1,
+      "removed_share": 0.1052
+     }
+    },
+    "0.150": {
+     "la": {
+      "files": 16,
+      "found_per_file": 807.2,
+      "removed_share": 0.4927
+     },
+     "df": {
+      "files": 16,
+      "found_per_file": 976.8,
+      "removed_share": 0.2564
+     },
+     "rd": {
+      "files": 16,
+      "found_per_file": 160.8,
+      "removed_share": 0.1552
+     },
+     "ad": {
+      "files": 16,
+      "found_per_file": 25.3,
+      "removed_share": 0.1532
+     }
+    },
+    "0.200": {
+     "la": {
+      "files": 16,
+      "found_per_file": 1010.3,
+      "removed_share": 0.6003
+     },
+     "df": {
+      "files": 16,
+      "found_per_file": 1032.5,
+      "removed_share": 0.5847
+     },
+     "rd": {
+      "files": 16,
+      "found_per_file": 213.2,
+      "removed_share": 0.2005
+     },
+     "ad": {
+      "files": 16,
+      "found_per_file": 33.2,
+      "removed_share": 0.2018
+     }
+    }
+   }
+  },
+  "rs3": {
+   "files": 16,
+   "kept_per_file": 88.3,
+   "wrong_per_file": 1062.0,
+   "budgets": {
+    "0.025": {
+     "la": {
+      "files": 16,
+      "found_per_file": 41.2,
+      "removed_share": 0.184
+     },
+     "df": {
+      "files": 16,
+      "found_per_file": 172.1,
+      "removed_share": 0.0305
+     },
+     "rd": {
+      "files": 16,
+      "found_per_file": 27.1,
+      "removed_share": 0.0264
+     },
+     "ad": {
+      "files": 16,
+      "found_per_file": 4.2,
+      "removed_share": 0.0232
+     }
+    },
+    "0.050": {
+     "la": {
+      "files": 16,
+      "found_per_file": 155.7,
+      "removed_share": 0.3401
+     },
+     "df": {
+      "files": 16,
+      "found_per_file": 344.4,
+      "removed_share": 0.0604
+     },
+     "rd": {
+      "files": 16,
+      "found_per_file": 53.9,
+      "removed_share": 0.0514
+     },
+     "ad": {
+      "files": 16,
+      "found_per_file": 8.4,
+      "removed_share": 0.0461
+     }
+    },
+    "0.075": {
+     "la": {
+      "files": 16,
+      "found_per_file": 306.4,
+      "removed_share": 0.4419
+     },
+     "df": {
+      "files": 16,
+      "found_per_file": 516.4,
+      "removed_share": 0.0909
+     },
+     "rd": {
+      "files": 16,
+      "found_per_file": 80.5,
+      "removed_share": 0.0768
+     },
+     "ad": {
+      "files": 16,
+      "found_per_file": 12.6,
+      "removed_share": 0.0697
+     }
+    },
+    "0.100": {
+     "la": {
+      "files": 16,
+      "found_per_file": 467.5,
+      "removed_share": 0.5251
+     },
+     "df": {
+      "files": 16,
+      "found_per_file": 688.2,
+      "removed_share": 0.1264
+     },
+     "rd": {
+      "files": 16,
+      "found_per_file": 107.5,
+      "removed_share": 0.1023
+     },
+     "ad": {
+      "files": 16,
+      "found_per_file": 17.1,
+      "removed_share": 0.0948
+     }
+    },
+    "0.150": {
+     "la": {
+      "files": 16,
+      "found_per_file": 807.2,
+      "removed_share": 0.6073
+     },
+     "df": {
+      "files": 16,
+      "found_per_file": 976.8,
+      "removed_share": 0.4065
+     },
+     "rd": {
+      "files": 16,
+      "found_per_file": 160.8,
+      "removed_share": 0.1532
+     },
+     "ad": {
+      "files": 16,
+      "found_per_file": 25.3,
+      "removed_share": 0.1379
+     }
+    },
+    "0.200": {
+     "la": {
+      "files": 16,
+      "found_per_file": 1010.3,
+      "removed_share": 0.716
+     },
+     "df": {
+      "files": 16,
+      "found_per_file": 1032.5,
+      "removed_share": 0.7043
+     },
+     "rd": {
+      "files": 16,
+      "found_per_file": 213.2,
+      "removed_share": 0.2006
+     },
+     "ad": {
+      "files": 16,
+      "found_per_file": 33.2,
+      "removed_share": 0.1799
+     }
+    }
+   }
+  }
+ },
+ "runs": {
+  "phi_tQa_dsftQ": {
+   "student": "phi",
+   "file": "tQa",
+   "learner": "dsft",
+   "rows": 7473,
+   "wrong": 1062,
+   "kept": 194,
+   "admitted_rows": 6463,
+   "budgets": {
+    "0.025": {
+     "rd": {
+      "found": 26.85,
+      "removed": 4.85
+     },
+     "df": {
+      "found": 173.85,
+      "removed": 19.4
+     },
+     "la": {
+      "found": 49.7,
+      "removed": 19.55
+     },
+     "ad": {
+      "found": 4.2,
+      "removed": 2.55
+     }
+    },
+    "0.050": {
+     "rd": {
+      "found": 54.2,
+      "removed": 10.0
+     },
+     "df": {
+      "found": 347.8,
+      "removed": 40.45
+     },
+     "la": {
+      "found": 185.75,
+      "removed": 58.25
+     },
+     "ad": {
+      "found": 7.9,
+      "removed": 4.7
+     }
+    },
+    "0.075": {
+     "rd": {
+      "found": 80.85,
+      "removed": 14.85
+     },
+     "df": {
+      "found": 521.95,
+      "removed": 60.75
+     },
+     "la": {
+      "found": 358.9,
+      "removed": 77.55
+     },
+     "ad": {
+      "found": 11.55,
+      "removed": 6.8
+     }
+    },
+    "0.100": {
+     "rd": {
+      "found": 107.0,
+      "removed": 18.75
+     },
+     "df": {
+      "found": 697.2,
+      "removed": 80.5
+     },
+     "la": {
+      "found": 533.1,
+      "removed": 98.7
+     },
+     "ad": {
+      "found": 15.65,
+      "removed": 9.05
+     }
+    },
+    "0.150": {
+     "rd": {
+      "found": 158.7,
+      "removed": 27.9
+     },
+     "df": {
+      "found": 982.0,
+      "removed": 142.4
+     },
+     "la": {
+      "found": 883.3,
+      "removed": 138.45
+     },
+     "ad": {
+      "found": 24.05,
+      "removed": 13.5
+     }
+    },
+    "0.200": {
+     "rd": {
+      "found": 213.95,
+      "removed": 37.35
+     },
+     "df": {
+      "found": 1029.75,
+      "removed": 167.6
+     },
+     "la": {
+      "found": 1029.75,
+      "removed": 167.6
+     },
+     "ad": {
+      "found": 32.25,
+      "removed": 17.55
+     }
+    }
+   }
+  },
+  "phi_tQa_grpo2_lr1e-4b0": {
+   "student": "phi",
+   "file": "tQa",
+   "learner": "rl150",
+   "rows": 7473,
+   "wrong": 1062,
+   "kept": 79,
+   "admitted_rows": 6463,
+   "budgets": {
+    "0.025": {
+     "rd": {
+      "found": 26.85,
+      "removed": 2.3
+     },
+     "df": {
+      "found": 173.85,
+      "removed": 1.05
+     },
+     "la": {
+      "found": 49.7,
+      "removed": 19.95
+     },
+     "ad": {
+      "found": 4.2,
+      "removed": 2.2
+     }
+    },
+    "0.050": {
+     "rd": {
+      "found": 54.2,
+      "removed": 4.2
+     },
+     "df": {
+      "found": 347.8,
+      "removed": 2.1
+     },
+     "la": {
+      "found": 185.75,
+      "removed": 30.2
+     },
+     "ad": {
+      "found": 7.9,
+      "removed": 4.0
+     }
+    },
+    "0.075": {
+     "rd": {
+      "found": 80.85,
+      "removed": 6.2
+     },
+     "df": {
+      "found": 521.95,
+      "removed": 3.2
+     },
+     "la": {
+      "found": 358.9,
+      "removed": 31.25
+     },
+     "ad": {
+      "found": 11.55,
+      "removed": 5.8
+     }
+    },
+    "0.100": {
+     "rd": {
+      "found": 107.0,
+      "removed": 8.1
+     },
+     "df": {
+      "found": 697.2,
+      "removed": 4.05
+     },
+     "la": {
+      "found": 533.1,
+      "removed": 32.35
+     },
+     "ad": {
+      "found": 15.65,
+      "removed": 8.1
+     }
+    },
+    "0.150": {
+     "rd": {
+      "found": 158.7,
+      "removed": 11.7
+     },
+     "df": {
+      "found": 982.0,
+      "removed": 24.25
+     },
+     "la": {
+      "found": 883.3,
+      "removed": 34.2
+     },
+     "ad": {
+      "found": 24.05,
+      "removed": 11.8
+     }
+    },
+    "0.200": {
+     "rd": {
+      "found": 213.95,
+      "removed": 15.8
+     },
+     "df": {
+      "found": 1029.75,
+      "removed": 47.6
+     },
+     "la": {
+      "found": 1029.75,
+      "removed": 47.6
+     },
+     "ad": {
+      "found": 32.25,
+      "removed": 15.85
+     }
+    }
+   }
+  },
+  "phi_tQa_grpo2_lr1e-4b0steps450": {
+   "student": "phi",
+   "file": "tQa",
+   "learner": "rl450",
+   "rows": 7473,
+   "wrong": 1062,
+   "kept": 86,
+   "admitted_rows": 6463,
+   "budgets": {
+    "0.025": {
+     "rd": {
+      "found": 26.85,
+      "removed": 2.35
+     },
+     "df": {
+      "found": 173.85,
+      "removed": 1.25
+     },
+     "la": {
+      "found": 49.7,
+      "removed": 20.7
+     },
+     "ad": {
+      "found": 4.2,
+      "removed": 2.45
+     }
+    },
+    "0.050": {
+     "rd": {
+      "found": 54.2,
+      "removed": 4.45
+     },
+     "df": {
+      "found": 347.8,
+      "removed": 2.45
+     },
+     "la": {
+      "found": 185.75,
+      "removed": 32.05
+     },
+     "ad": {
+      "found": 7.9,
+      "removed": 4.4
+     }
+    },
+    "0.075": {
+     "rd": {
+      "found": 80.85,
+      "removed": 6.55
+     },
+     "df": {
+      "found": 521.95,
+      "removed": 3.8
+     },
+     "la": {
+      "found": 358.9,
+      "removed": 33.45
+     },
+     "ad": {
+      "found": 11.55,
+      "removed": 6.3
+     }
+    },
+    "0.100": {
+     "rd": {
+      "found": 107.0,
+      "removed": 8.35
+     },
+     "df": {
+      "found": 697.2,
+      "removed": 5.1
+     },
+     "la": {
+      "found": 533.1,
+      "removed": 34.85
+     },
+     "ad": {
+      "found": 15.65,
+      "removed": 8.4
+     }
+    },
+    "0.150": {
+     "rd": {
+      "found": 158.7,
+      "removed": 12.25
+     },
+     "df": {
+      "found": 982.0,
+      "removed": 25.25
+     },
+     "la": {
+      "found": 883.3,
+      "removed": 37.35
+     },
+     "ad": {
+      "found": 24.05,
+      "removed": 12.1
+     }
+    },
+    "0.200": {
+     "rd": {
+      "found": 213.95,
+      "removed": 16.7
+     },
+     "df": {
+      "found": 1029.75,
+      "removed": 54.55
+     },
+     "la": {
+      "found": 1029.75,
+      "removed": 54.55
+     },
+     "ad": {
+      "found": 32.25,
+      "removed": 16.75
+     }
+    }
+   }
+  },
+  "phi_tQa_rs1": {
+   "student": "phi",
+   "file": "tQa",
+   "learner": "rs1",
+   "rows": 7473,
+   "wrong": 1062,
+   "kept": 63,
+   "admitted_rows": 6463,
+   "budgets": {
+    "0.025": {
+     "rd": {
+      "found": 26.85,
+      "removed": 1.8
+     },
+     "df": {
+      "found": 173.85,
+      "removed": 0.7
+     },
+     "la": {
+      "found": 49.7,
+      "removed": 11.3
+     },
+     "ad": {
+      "found": 4.2,
+      "removed": 2.0
+     }
+    },
+    "0.050": {
+     "rd": {
+      "found": 54.2,
+      "removed": 3.05
+     },
+     "df": {
+      "found": 347.8,
+      "removed": 1.55
+     },
+     "la": {
+      "found": 185.75,
+      "removed": 19.15
+     },
+     "ad": {
+      "found": 7.9,
+      "removed": 3.15
+     }
+    },
+    "0.075": {
+     "rd": {
+      "found": 80.85,
+      "removed": 4.4
+     },
+     "df": {
+      "found": 521.95,
+      "removed": 2.5
+     },
+     "la": {
+      "found": 358.9,
+      "removed": 19.85
+     },
+     "ad": {
+      "found": 11.55,
+      "removed": 4.6
+     }
+    },
+    "0.100": {
+     "rd": {
+      "found": 107.0,
+      "removed": 5.6
+     },
+     "df": {
+      "found": 697.2,
+      "removed": 3.2
+     },
+     "la": {
+      "found": 533.1,
+      "removed": 20.7
+     },
+     "ad": {
+      "found": 15.65,
+      "removed": 6.35
+     }
+    },
+    "0.150": {
+     "rd": {
+      "found": 158.7,
+      "removed": 8.85
+     },
+     "df": {
+      "found": 982.0,
+      "removed": 17.2
+     },
+     "la": {
+      "found": 883.3,
+      "removed": 22.25
+     },
+     "ad": {
+      "found": 24.05,
+      "removed": 9.35
+     }
+    },
+    "0.200": {
+     "rd": {
+      "found": 213.95,
+      "removed": 11.75
+     },
+     "df": {
+      "found": 1029.75,
+      "removed": 34.4
+     },
+     "la": {
+      "found": 1029.75,
+      "removed": 34.4
+     },
+     "ad": {
+      "found": 32.25,
+      "removed": 12.75
+     }
+    }
+   }
+  },
+  "phi_tQa_rs3": {
+   "student": "phi",
+   "file": "tQa",
+   "learner": "rs3",
+   "rows": 7473,
+   "wrong": 1062,
+   "kept": 80,
+   "admitted_rows": 6463,
+   "budgets": {
+    "0.025": {
+     "rd": {
+      "found": 26.85,
+      "removed": 1.85
+     },
+     "df": {
+      "found": 173.85,
+      "removed": 2.2
+     },
+     "la": {
+      "found": 49.7,
+      "removed": 15.35
+     },
+     "ad": {
+      "found": 4.2,
+      "removed": 2.1
+     }
+    },
+    "0.050": {
+     "rd": {
+      "found": 54.2,
+      "removed": 3.95
+     },
+     "df": {
+      "found": 347.8,
+      "removed": 4.2
+     },
+     "la": {
+      "found": 185.75,
+      "removed": 27.35
+     },
+     "ad": {
+      "found": 7.9,
+      "removed": 3.8
+     }
+    },
+    "0.075": {
+     "rd": {
+      "found": 80.85,
+      "removed": 6.2
+     },
+     "df": {
+      "found": 521.95,
+      "removed": 6.25
+     },
+     "la": {
+      "found": 358.9,
+      "removed": 29.55
+     },
+     "ad": {
+      "found": 11.55,
+      "removed": 5.95
+     }
+    },
+    "0.100": {
+     "rd": {
+      "found": 107.0,
+      "removed": 7.75
+     },
+     "df": {
+      "found": 697.2,
+      "removed": 8.1
+     },
+     "la": {
+      "found": 533.1,
+      "removed": 31.55
+     },
+     "ad": {
+      "found": 15.65,
+      "removed": 7.9
+     }
+    },
+    "0.150": {
+     "rd": {
+      "found": 158.7,
+      "removed": 11.55
+     },
+     "df": {
+      "found": 982.0,
+      "removed": 28.1
+     },
+     "la": {
+      "found": 883.3,
+      "removed": 35.3
+     },
+     "ad": {
+      "found": 24.05,
+      "removed": 11.5
+     }
+    },
+    "0.200": {
+     "rd": {
+      "found": 213.95,
+      "removed": 15.35
+     },
+     "df": {
+      "found": 1029.75,
+      "removed": 49.75
+     },
+     "la": {
+      "found": 1029.75,
+      "removed": 49.75
+     },
+     "ad": {
+      "found": 32.25,
+      "removed": 15.2
+     }
+    }
+   }
+  },
+  "phi_tQb_dsftQ": {
+   "student": "phi",
+   "file": "tQb",
+   "learner": "dsft",
+   "rows": 7473,
+   "wrong": 1062,
+   "kept": 197,
+   "admitted_rows": 6457,
+   "budgets": {
+    "0.025": {
+     "rd": {
+      "found": 26.15,
+      "removed": 5.25
+     },
+     "df": {
+      "found": 174.5,
+      "removed": 21.25
+     },
+     "la": {
+      "found": 42.4,
+      "removed": 21.1
+     },
+     "ad": {
+      "found": 3.95,
+      "removed": 2.3
+     }
+    },
+    "0.050": {
+     "rd": {
+      "found": 52.9,
+      "removed": 9.85
+     },
+     "df": {
+      "found": 349.95,
+      "removed": 41.3
+     },
+     "la": {
+      "found": 171.35,
+      "removed": 64.2
+     },
+     "ad": {
+      "found": 7.8,
+      "removed": 4.0
+     }
+    },
+    "0.075": {
+     "rd": {
+      "found": 79.2,
+      "removed": 14.4
+     },
+     "df": {
+      "found": 523.95,
+      "removed": 60.4
+     },
+     "la": {
+      "found": 345.5,
+      "removed": 84.85
+     },
+     "ad": {
+      "found": 11.35,
+      "removed": 6.3
+     }
+    },
+    "0.100": {
+     "rd": {
+      "found": 105.5,
+      "removed": 20.1
+     },
+     "df": {
+      "found": 699.55,
+      "removed": 83.3
+     },
+     "la": {
+      "found": 520.95,
+      "removed": 105.6
+     },
+     "ad": {
+      "found": 15.85,
+      "removed": 8.85
+     }
+    },
+    "0.150": {
+     "rd": {
+      "found": 161.55,
+      "removed": 30.7
+     },
+     "df": {
+      "found": 988.2,
+      "removed": 153.1
+     },
+     "la": {
+      "found": 871.5,
+      "removed": 147.5
+     },
+     "ad": {
+      "found": 23.75,
+      "removed": 13.0
+     }
+    },
+    "0.200": {
+     "rd": {
+      "found": 211.1,
+      "removed": 40.25
+     },
+     "df": {
+      "found": 1032.25,
+      "removed": 175.25
+     },
+     "la": {
+      "found": 1032.25,
+      "removed": 175.25
+     },
+     "ad": {
+      "found": 32.25,
+      "removed": 17.0
+     }
+    }
+   }
+  },
+  "phi_tQb_grpo2_lr1e-4b0": {
+   "student": "phi",
+   "file": "tQb",
+   "learner": "rl150",
+   "rows": 7473,
+   "wrong": 1062,
+   "kept": 81,
+   "admitted_rows": 6457,
+   "budgets": {
+    "0.025": {
+     "rd": {
+      "found": 26.15,
+      "removed": 1.6
+     },
+     "df": {
+      "found": 174.5,
+      "removed": 2.45
+     },
+     "la": {
+      "found": 42.4,
+      "removed": 19.1
+     },
+     "ad": {
+      "found": 3.95,
+      "removed": 1.7
+     }
+    },
+    "0.050": {
+     "rd": {
+      "found": 52.9,
+      "removed": 3.7
+     },
+     "df": {
+      "found": 349.95,
+      "removed": 4.95
+     },
+     "la": {
+      "found": 171.35,
+      "removed": 32.15
+     },
+     "ad": {
+      "found": 7.8,
+      "removed": 3.7
+     }
+    },
+    "0.075": {
+     "rd": {
+      "found": 79.2,
+      "removed": 5.85
+     },
+     "df": {
+      "found": 523.95,
+      "removed": 7.6
+     },
+     "la": {
+      "found": 345.5,
+      "removed": 34.6
+     },
+     "ad": {
+      "found": 11.35,
+      "removed": 5.65
+     }
+    },
+    "0.100": {
+     "rd": {
+      "found": 105.5,
+      "removed": 7.95
+     },
+     "df": {
+      "found": 699.55,
+      "removed": 9.8
+     },
+     "la": {
+      "found": 520.95,
+      "removed": 37.3
+     },
+     "ad": {
+      "found": 15.85,
+      "removed": 8.0
+     }
+    },
+    "0.150": {
+     "rd": {
+      "found": 161.55,
+      "removed": 12.35
+     },
+     "df": {
+      "found": 988.2,
+      "removed": 31.2
+     },
+     "la": {
+      "found": 871.5,
+      "removed": 41.85
+     },
+     "ad": {
+      "found": 23.75,
+      "removed": 11.9
+     }
+    },
+    "0.200": {
+     "rd": {
+      "found": 211.1,
+      "removed": 16.3
+     },
+     "df": {
+      "found": 1032.25,
+      "removed": 52.25
+     },
+     "la": {
+      "found": 1032.25,
+      "removed": 52.25
+     },
+     "ad": {
+      "found": 32.25,
+      "removed": 15.75
+     }
+    }
+   }
+  },
+  "phi_tQb_grpo2_lr1e-4b0steps450": {
+   "student": "phi",
+   "file": "tQb",
+   "learner": "rl450",
+   "rows": 7473,
+   "wrong": 1062,
+   "kept": 88,
+   "admitted_rows": 6457,
+   "budgets": {
+    "0.025": {
+     "rd": {
+      "found": 26.15,
+      "removed": 2.25
+     },
+     "df": {
+      "found": 174.5,
+      "removed": 1.75
+     },
+     "la": {
+      "found": 42.4,
+      "removed": 26.1
+     },
+     "ad": {
+      "found": 3.95,
+      "removed": 2.35
+     }
+    },
+    "0.050": {
+     "rd": {
+      "found": 52.9,
+      "removed": 4.7
+     },
+     "df": {
+      "found": 349.95,
+      "removed": 3.4
+     },
+     "la": {
+      "found": 171.35,
+      "removed": 37.25
+     },
+     "ad": {
+      "found": 7.8,
+      "removed": 4.55
+     }
+    },
+    "0.075": {
+     "rd": {
+      "found": 79.2,
+      "removed": 7.05
+     },
+     "df": {
+      "found": 523.95,
+      "removed": 5.05
+     },
+     "la": {
+      "found": 345.5,
+      "removed": 38.85
+     },
+     "ad": {
+      "found": 11.35,
+      "removed": 6.8
+     }
+    },
+    "0.100": {
+     "rd": {
+      "found": 105.5,
+      "removed": 9.45
+     },
+     "df": {
+      "found": 699.55,
+      "removed": 6.5
+     },
+     "la": {
+      "found": 520.95,
+      "removed": 40.5
+     },
+     "ad": {
+      "found": 15.85,
+      "removed": 9.1
+     }
+    },
+    "0.150": {
+     "rd": {
+      "found": 161.55,
+      "removed": 14.7
+     },
+     "df": {
+      "found": 988.2,
+      "removed": 26.2
+     },
+     "la": {
+      "found": 871.5,
+      "removed": 43.6
+     },
+     "ad": {
+      "found": 23.75,
+      "removed": 13.75
+     }
+    },
+    "0.200": {
+     "rd": {
+      "found": 211.1,
+      "removed": 18.75
+     },
+     "df": {
+      "found": 1032.25,
+      "removed": 58.25
+     },
+     "la": {
+      "found": 1032.25,
+      "removed": 58.25
+     },
+     "ad": {
+      "found": 32.25,
+      "removed": 18.2
+     }
+    }
+   }
+  },
+  "phi_tQb_rs1": {
+   "student": "phi",
+   "file": "tQb",
+   "learner": "rs1",
+   "rows": 7473,
+   "wrong": 1062,
+   "kept": 67,
+   "admitted_rows": 6457,
+   "budgets": {
+    "0.025": {
+     "rd": {
+      "found": 26.15,
+      "removed": 1.8
+     },
+     "df": {
+      "found": 174.5,
+      "removed": 0.7
+     },
+     "la": {
+      "found": 42.4,
+      "removed": 13.05
+     },
+     "ad": {
+      "found": 3.95,
+      "removed": 1.95
+     }
+    },
+    "0.050": {
+     "rd": {
+      "found": 52.9,
+      "removed": 3.4
+     },
+     "df": {
+      "found": 349.95,
+      "removed": 1.0
+     },
+     "la": {
+      "found": 171.35,
+      "removed": 24.1
+     },
+     "ad": {
+      "found": 7.8,
+      "removed": 3.55
+     }
+    },
+    "0.075": {
+     "rd": {
+      "found": 79.2,
+      "removed": 5.0
+     },
+     "df": {
+      "found": 523.95,
+      "removed": 1.75
+     },
+     "la": {
+      "found": 345.5,
+      "removed": 24.75
+     },
+     "ad": {
+      "found": 11.35,
+      "removed": 5.5
+     }
+    },
+    "0.100": {
+     "rd": {
+      "found": 105.5,
+      "removed": 6.7
+     },
+     "df": {
+      "found": 699.55,
+      "removed": 2.55
+     },
+     "la": {
+      "found": 520.95,
+      "removed": 25.05
+     },
+     "ad": {
+      "found": 15.85,
+      "removed": 7.65
+     }
+    },
+    "0.150": {
+     "rd": {
+      "found": 161.55,
+      "removed": 10.75
+     },
+     "df": {
+      "found": 988.2,
+      "removed": 17.05
+     },
+     "la": {
+      "found": 871.5,
+      "removed": 26.6
+     },
+     "ad": {
+      "found": 23.75,
+      "removed": 11.1
+     }
+    },
+    "0.200": {
+     "rd": {
+      "found": 211.1,
+      "removed": 14.0
+     },
+     "df": {
+      "found": 1032.25,
+      "removed": 38.2
+     },
+     "la": {
+      "found": 1032.25,
+      "removed": 38.2
+     },
+     "ad": {
+      "found": 32.25,
+      "removed": 14.85
+     }
+    }
+   }
+  },
+  "phi_tQb_rs3": {
+   "student": "phi",
+   "file": "tQb",
+   "learner": "rs3",
+   "rows": 7473,
+   "wrong": 1062,
+   "kept": 83,
+   "admitted_rows": 6457,
+   "budgets": {
+    "0.025": {
+     "rd": {
+      "found": 26.15,
+      "removed": 2.35
+     },
+     "df": {
+      "found": 174.5,
+      "removed": 1.2
+     },
+     "la": {
+      "found": 42.4,
+      "removed": 20.15
+     },
+     "ad": {
+      "found": 3.95,
+      "removed": 2.15
+     }
+    },
+    "0.050": {
+     "rd": {
+      "found": 52.9,
+      "removed": 4.0
+     },
+     "df": {
+      "found": 349.95,
+      "removed": 2.1
+     },
+     "la": {
+      "found": 171.35,
+      "removed": 39.3
+     },
+     "ad": {
+      "found": 7.8,
+      "removed": 3.8
+     }
+    },
+    "0.075": {
+     "rd": {
+      "found": 79.2,
+      "removed": 5.85
+     },
+     "df": {
+      "found": 523.95,
+      "removed": 3.3
+     },
+     "la": {
+      "found": 345.5,
+      "removed": 40.25
+     },
+     "ad": {
+      "found": 11.35,
+      "removed": 5.65
+     }
+    },
+    "0.100": {
+     "rd": {
+      "found": 105.5,
+      "removed": 7.95
+     },
+     "df": {
+      "found": 699.55,
+      "removed": 5.0
+     },
+     "la": {
+      "found": 520.95,
+      "removed": 41.25
+     },
+     "ad": {
+      "found": 15.85,
+      "removed": 8.2
+     }
+    },
+    "0.150": {
+     "rd": {
+      "found": 161.55,
+      "removed": 12.25
+     },
+     "df": {
+      "found": 988.2,
+      "removed": 33.05
+     },
+     "la": {
+      "found": 871.5,
+      "removed": 44.1
+     },
+     "ad": {
+      "found": 23.75,
+      "removed": 12.5
+     }
+    },
+    "0.200": {
+     "rd": {
+      "found": 211.1,
+      "removed": 16.95
+     },
+     "df": {
+      "found": 1032.25,
+      "removed": 56.1
+     },
+     "la": {
+      "found": 1032.25,
+      "removed": 56.1
+     },
+     "ad": {
+      "found": 32.25,
+      "removed": 17.1
+     }
+    }
+   }
+  },
+  "phi_tSa_dsftS": {
+   "student": "phi",
+   "file": "tSa",
+   "learner": "dsft",
+   "rows": 7473,
+   "wrong": 1062,
+   "kept": 147,
+   "admitted_rows": 6416,
+   "budgets": {
+    "0.025": {
+     "rd": {
+      "found": 27.5,
+      "removed": 3.45
+     },
+     "df": {
+      "found": 172.4,
+      "removed": 16.9
+     },
+     "la": {
+      "found": 36.25,
+      "removed": 12.3
+     },
+     "ad": {
+      "found": 3.8,
+      "removed": 1.75
+     }
+    },
+    "0.050": {
+     "rd": {
+      "found": 52.45,
+      "removed": 7.5
+     },
+     "df": {
+      "found": 345.0,
+      "removed": 32.65
+     },
+     "la": {
+      "found": 157.9,
+      "removed": 40.65
+     },
+     "ad": {
+      "found": 6.4,
+      "removed": 3.5
+     }
+    },
+    "0.075": {
+     "rd": {
+      "found": 80.15,
+      "removed": 12.1
+     },
+     "df": {
+      "found": 517.5,
+      "removed": 50.0
+     },
+     "la": {
+      "found": 329.9,
+      "removed": 57.45
+     },
+     "ad": {
+      "found": 10.05,
+      "removed": 5.5
+     }
+    },
+    "0.100": {
+     "rd": {
+      "found": 110.55,
+      "removed": 16.4
+     },
+     "df": {
+      "found": 691.2,
+      "removed": 66.85
+     },
+     "la": {
+      "found": 502.4,
+      "removed": 73.95
+     },
+     "ad": {
+      "found": 13.9,
+      "removed": 7.45
+     }
+    },
+    "0.150": {
+     "rd": {
+      "found": 165.1,
+      "removed": 23.85
+     },
+     "df": {
+      "found": 992.65,
+      "removed": 111.85
+     },
+     "la": {
+      "found": 849.45,
+      "removed": 107.2
+     },
+     "ad": {
+      "found": 20.05,
+      "removed": 10.25
+     }
+    },
+    "0.200": {
+     "rd": {
+      "found": 218.55,
+      "removed": 30.7
+     },
+     "df": {
+      "found": 1044.35,
+      "removed": 133.0
+     },
+     "la": {
+      "found": 1044.35,
+      "removed": 133.0
+     },
+     "ad": {
+      "found": 26.65,
+      "removed": 13.45
+     }
+    }
+   }
+  },
+  "phi_tSa_grpo2_lr1e-4b0": {
+   "student": "phi",
+   "file": "tSa",
+   "learner": "rl150",
+   "rows": 7473,
+   "wrong": 1062,
+   "kept": 45,
+   "admitted_rows": 6416,
+   "budgets": {
+    "0.025": {
+     "rd": {
+      "found": 27.5,
+      "removed": 1.3
+     },
+     "df": {
+      "found": 172.4,
+      "removed": 1.05
+     },
+     "la": {
+      "found": 36.25,
+      "removed": 13.4
+     },
+     "ad": {
+      "found": 3.8,
+      "removed": 1.35
+     }
+    },
+    "0.050": {
+     "rd": {
+      "found": 52.45,
+      "removed": 2.55
+     },
+     "df": {
+      "found": 345.0,
+      "removed": 1.7
+     },
+     "la": {
+      "found": 157.9,
+      "removed": 18.1
+     },
+     "ad": {
+      "found": 6.4,
+      "removed": 2.45
+     }
+    },
+    "0.075": {
+     "rd": {
+      "found": 80.15,
+      "removed": 3.65
+     },
+     "df": {
+      "found": 517.5,
+      "removed": 2.25
+     },
+     "la": {
+      "found": 329.9,
+      "removed": 19.1
+     },
+     "ad": {
+      "found": 10.05,
+      "removed": 3.65
+     }
+    },
+    "0.100": {
+     "rd": {
+      "found": 110.55,
+      "removed": 5.05
+     },
+     "df": {
+      "found": 691.2,
+      "removed": 3.0
+     },
+     "la": {
+      "found": 502.4,
+      "removed": 19.8
+     },
+     "ad": {
+      "found": 13.9,
+      "removed": 5.0
+     }
+    },
+    "0.150": {
+     "rd": {
+      "found": 165.1,
+      "removed": 7.4
+     },
+     "df": {
+      "found": 992.65,
+      "removed": 8.0
+     },
+     "la": {
+      "found": 849.45,
+      "removed": 21.1
+     },
+     "ad": {
+      "found": 20.05,
+      "removed": 6.65
+     }
+    },
+    "0.200": {
+     "rd": {
+      "found": 218.55,
+      "removed": 9.35
+     },
+     "df": {
+      "found": 1044.35,
+      "removed": 27.35
+     },
+     "la": {
+      "found": 1044.35,
+      "removed": 27.35
+     },
+     "ad": {
+      "found": 26.65,
+      "removed": 8.9
+     }
+    }
+   }
+  },
+  "phi_tSa_rs1": {
+   "student": "phi",
+   "file": "tSa",
+   "learner": "rs1",
+   "rows": 7473,
+   "wrong": 1062,
+   "kept": 41,
+   "admitted_rows": 6416,
+   "budgets": {
+    "0.025": {
+     "rd": {
+      "found": 27.5,
+      "removed": 1.1
+     },
+     "df": {
+      "found": 172.4,
+      "removed": 0.75
+     },
+     "la": {
+      "found": 36.25,
+      "removed": 9.45
+     },
+     "ad": {
+      "found": 3.8,
+      "removed": 1.15
+     }
+    },
+    "0.050": {
+     "rd": {
+      "found": 52.45,
+      "removed": 2.35
+     },
+     "df": {
+      "found": 345.0,
+      "removed": 1.2
+     },
+     "la": {
+      "found": 157.9,
+      "removed": 14.1
+     },
+     "ad": {
+      "found": 6.4,
+      "removed": 2.3
+     }
+    },
+    "0.075": {
+     "rd": {
+      "found": 80.15,
+      "removed": 3.4
+     },
+     "df": {
+      "found": 517.5,
+      "removed": 1.85
+     },
+     "la": {
+      "found": 329.9,
+      "removed": 14.85
+     },
+     "ad": {
+      "found": 10.05,
+      "removed": 3.45
+     }
+    },
+    "0.100": {
+     "rd": {
+      "found": 110.55,
+      "removed": 4.6
+     },
+     "df": {
+      "found": 691.2,
+      "removed": 2.35
+     },
+     "la": {
+      "found": 502.4,
+      "removed": 15.25
+     },
+     "ad": {
+      "found": 13.9,
+      "removed": 4.65
+     }
+    },
+    "0.150": {
+     "rd": {
+      "found": 165.1,
+      "removed": 6.8
+     },
+     "df": {
+      "found": 992.65,
+      "removed": 6.95
+     },
+     "la": {
+      "found": 849.45,
+      "removed": 16.4
+     },
+     "ad": {
+      "found": 20.05,
+      "removed": 6.45
+     }
+    },
+    "0.200": {
+     "rd": {
+      "found": 218.55,
+      "removed": 8.85
+     },
+     "df": {
+      "found": 1044.35,
+      "removed": 25.35
+     },
+     "la": {
+      "found": 1044.35,
+      "removed": 25.35
+     },
+     "ad": {
+      "found": 26.65,
+      "removed": 8.75
+     }
+    }
+   }
+  },
+  "phi_tSa_rs3": {
+   "student": "phi",
+   "file": "tSa",
+   "learner": "rs3",
+   "rows": 7473,
+   "wrong": 1062,
+   "kept": 52,
+   "admitted_rows": 6416,
+   "budgets": {
+    "0.025": {
+     "rd": {
+      "found": 27.5,
+      "removed": 1.3
+     },
+     "df": {
+      "found": 172.4,
+      "removed": 0.75
+     },
+     "la": {
+      "found": 36.25,
+      "removed": 8.85
+     },
+     "ad": {
+      "found": 3.8,
+      "removed": 1.5
+     }
+    },
+    "0.050": {
+     "rd": {
+      "found": 52.45,
+      "removed": 2.65
+     },
+     "df": {
+      "found": 345.0,
+      "removed": 1.7
+     },
+     "la": {
+      "found": 157.9,
+      "removed": 21.1
+     },
+     "ad": {
+      "found": 6.4,
+      "removed": 2.85
+     }
+    },
+    "0.075": {
+     "rd": {
+      "found": 80.15,
+      "removed": 4.0
+     },
+     "df": {
+      "found": 517.5,
+      "removed": 2.55
+     },
+     "la": {
+      "found": 329.9,
+      "removed": 21.85
+     },
+     "ad": {
+      "found": 10.05,
+      "removed": 4.5
+     }
+    },
+    "0.100": {
+     "rd": {
+      "found": 110.55,
+      "removed": 5.55
+     },
+     "df": {
+      "found": 691.2,
+      "removed": 3.25
+     },
+     "la": {
+      "found": 502.4,
+      "removed": 22.8
+     },
+     "ad": {
+      "found": 13.9,
+      "removed": 6.05
+     }
+    },
+    "0.150": {
+     "rd": {
+      "found": 165.1,
+      "removed": 8.1
+     },
+     "df": {
+      "found": 992.65,
+      "removed": 14.9
+     },
+     "la": {
+      "found": 849.45,
+      "removed": 24.35
+     },
+     "ad": {
+      "found": 20.05,
+      "removed": 8.4
+     }
+    },
+    "0.200": {
+     "rd": {
+      "found": 218.55,
+      "removed": 10.85
+     },
+     "df": {
+      "found": 1044.35,
+      "removed": 34.35
+     },
+     "la": {
+      "found": 1044.35,
+      "removed": 34.35
+     },
+     "ad": {
+      "found": 26.65,
+      "removed": 11.75
+     }
+    }
+   }
+  },
+  "phi_tSb_dsftS": {
+   "student": "phi",
+   "file": "tSb",
+   "learner": "dsft",
+   "rows": 7473,
+   "wrong": 1062,
+   "kept": 111,
+   "admitted_rows": 6416,
+   "budgets": {
+    "0.025": {
+     "rd": {
+      "found": 28.1,
+      "removed": 2.75
+     },
+     "df": {
+      "found": 173.7,
+      "removed": 11.3
+     },
+     "la": {
+      "found": 30.4,
+      "removed": 10.7
+     },
+     "ad": {
+      "found": 2.65,
+      "removed": 1.2
+     }
+    },
+    "0.050": {
+     "rd": {
+      "found": 56.05,
+      "removed": 5.35
+     },
+     "df": {
+      "found": 348.15,
+      "removed": 23.55
+     },
+     "la": {
+      "found": 159.6,
+      "removed": 33.95
+     },
+     "ad": {
+      "found": 5.35,
+      "removed": 2.2
+     }
+    },
+    "0.075": {
+     "rd": {
+      "found": 81.6,
+      "removed": 7.7
+     },
+     "df": {
+      "found": 522.7,
+      "removed": 34.0
+     },
+     "la": {
+      "found": 332.5,
+      "removed": 45.25
+     },
+     "ad": {
+      "found": 7.15,
+      "removed": 2.8
+     }
+    },
+    "0.100": {
+     "rd": {
+      "found": 106.9,
+      "removed": 10.55
+     },
+     "df": {
+      "found": 697.65,
+      "removed": 46.2
+     },
+     "la": {
+      "found": 507.35,
+      "removed": 57.6
+     },
+     "ad": {
+      "found": 10.25,
+      "removed": 4.2
+     }
+    },
+    "0.150": {
+     "rd": {
+      "found": 158.0,
+      "removed": 16.7
+     },
+     "df": {
+      "found": 1001.05,
+      "removed": 81.45
+     },
+     "la": {
+      "found": 857.15,
+      "removed": 81.15
+     },
+     "ad": {
+      "found": 15.9,
+      "removed": 7.0
+     }
+    },
+    "0.200": {
+     "rd": {
+      "found": 209.05,
+      "removed": 21.4
+     },
+     "df": {
+      "found": 1039.35,
+      "removed": 96.85
+     },
+     "la": {
+      "found": 1039.35,
+      "removed": 96.85
+     },
+     "ad": {
+      "found": 20.7,
+      "removed": 9.2
+     }
+    }
+   }
+  },
+  "phi_tSb_grpo2_lr1e-4b0": {
+   "student": "phi",
+   "file": "tSb",
+   "learner": "rl150",
+   "rows": 7473,
+   "wrong": 1062,
+   "kept": 38,
+   "admitted_rows": 6416,
+   "budgets": {
+    "0.025": {
+     "rd": {
+      "found": 28.1,
+      "removed": 1.0
+     },
+     "df": {
+      "found": 173.7,
+      "removed": 0.05
+     },
+     "la": {
+      "found": 30.4,
+      "removed": 6.55
+     },
+     "ad": {
+      "found": 2.65,
+      "removed": 1.0
+     }
+    },
+    "0.050": {
+     "rd": {
+      "found": 56.05,
+      "removed": 1.75
+     },
+     "df": {
+      "found": 348.15,
+      "removed": 0.2
+     },
+     "la": {
+      "found": 159.6,
+      "removed": 12.0
+     },
+     "ad": {
+      "found": 5.35,
+      "removed": 2.05
+     }
+    },
+    "0.075": {
+     "rd": {
+      "found": 81.6,
+      "removed": 2.5
+     },
+     "df": {
+      "found": 522.7,
+      "removed": 0.3
+     },
+     "la": {
+      "found": 332.5,
+      "removed": 12.1
+     },
+     "ad": {
+      "found": 7.15,
+      "removed": 2.8
+     }
+    },
+    "0.100": {
+     "rd": {
+      "found": 106.9,
+      "removed": 3.35
+     },
+     "df": {
+      "found": 697.65,
+      "removed": 0.7
+     },
+     "la": {
+      "found": 507.35,
+      "removed": 12.2
+     },
+     "ad": {
+      "found": 10.25,
+      "removed": 3.75
+     }
+    },
+    "0.150": {
+     "rd": {
+      "found": 158.0,
+      "removed": 5.2
+     },
+     "df": {
+      "found": 1001.05,
+      "removed": 6.6
+     },
+     "la": {
+      "found": 857.15,
+      "removed": 12.7
+     },
+     "ad": {
+      "found": 15.9,
+      "removed": 5.4
+     }
+    },
+    "0.200": {
+     "rd": {
+      "found": 209.05,
+      "removed": 6.3
+     },
+     "df": {
+      "found": 1039.35,
+      "removed": 17.85
+     },
+     "la": {
+      "found": 1039.35,
+      "removed": 17.85
+     },
+     "ad": {
+      "found": 20.7,
+      "removed": 7.05
+     }
+    }
+   }
+  },
+  "phi_tSb_rs1": {
+   "student": "phi",
+   "file": "tSb",
+   "learner": "rs1",
+   "rows": 7473,
+   "wrong": 1062,
+   "kept": 39,
+   "admitted_rows": 6416,
+   "budgets": {
+    "0.025": {
+     "rd": {
+      "found": 28.1,
+      "removed": 0.95
+     },
+     "df": {
+      "found": 173.7,
+      "removed": 0.0
+     },
+     "la": {
+      "found": 30.4,
+      "removed": 8.35
+     },
+     "ad": {
+      "found": 2.65,
+      "removed": 0.9
+     }
+    },
+    "0.050": {
+     "rd": {
+      "found": 56.05,
+      "removed": 2.0
+     },
+     "df": {
+      "found": 348.15,
+      "removed": 0.0
+     },
+     "la": {
+      "found": 159.6,
+      "removed": 13.0
+     },
+     "ad": {
+      "found": 5.35,
+      "removed": 2.05
+     }
+    },
+    "0.075": {
+     "rd": {
+      "found": 81.6,
+      "removed": 3.1
+     },
+     "df": {
+      "found": 522.7,
+      "removed": 0.0
+     },
+     "la": {
+      "found": 332.5,
+      "removed": 13.0
+     },
+     "ad": {
+      "found": 7.15,
+      "removed": 2.9
+     }
+    },
+    "0.100": {
+     "rd": {
+      "found": 106.9,
+      "removed": 3.9
+     },
+     "df": {
+      "found": 697.65,
+      "removed": 0.0
+     },
+     "la": {
+      "found": 507.35,
+      "removed": 13.0
+     },
+     "ad": {
+      "found": 10.25,
+      "removed": 3.75
+     }
+    },
+    "0.150": {
+     "rd": {
+      "found": 158.0,
+      "removed": 6.2
+     },
+     "df": {
+      "found": 1001.05,
+      "removed": 4.7
+     },
+     "la": {
+      "found": 857.15,
+      "removed": 13.0
+     },
+     "ad": {
+      "found": 15.9,
+      "removed": 5.55
+     }
+    },
+    "0.200": {
+     "rd": {
+      "found": 209.05,
+      "removed": 7.35
+     },
+     "df": {
+      "found": 1039.35,
+      "removed": 17.2
+     },
+     "la": {
+      "found": 1039.35,
+      "removed": 17.2
+     },
+     "ad": {
+      "found": 20.7,
+      "removed": 7.1
+     }
+    }
+   }
+  },
+  "phi_tSb_rs3": {
+   "student": "phi",
+   "file": "tSb",
+   "learner": "rs3",
+   "rows": 7473,
+   "wrong": 1062,
+   "kept": 50,
+   "admitted_rows": 6416,
+   "budgets": {
+    "0.025": {
+     "rd": {
+      "found": 28.1,
+      "removed": 0.95
+     },
+     "df": {
+      "found": 173.7,
+      "removed": 1.5
+     },
+     "la": {
+      "found": 30.4,
+      "removed": 12.15
+     },
+     "ad": {
+      "found": 2.65,
+      "removed": 0.9
+     }
+    },
+    "0.050": {
+     "rd": {
+      "found": 56.05,
+      "removed": 2.25
+     },
+     "df": {
+      "found": 348.15,
+      "removed": 2.5
+     },
+     "la": {
+      "found": 159.6,
+      "removed": 17.35
+     },
+     "ad": {
+      "found": 5.35,
+      "removed": 2.3
+     }
+    },
+    "0.075": {
+     "rd": {
+      "found": 81.6,
+      "removed": 3.25
+     },
+     "df": {
+      "found": 522.7,
+      "removed": 4.75
+     },
+     "la": {
+      "found": 332.5,
+      "removed": 18.7
+     },
+     "ad": {
+      "found": 7.15,
+      "removed": 3.2
+     }
+    },
+    "0.100": {
+     "rd": {
+      "found": 106.9,
+      "removed": 4.45
+     },
+     "df": {
+      "found": 697.65,
+      "removed": 5.85
+     },
+     "la": {
+      "found": 507.35,
+      "removed": 20.1
+     },
+     "ad": {
+      "found": 10.25,
+      "removed": 4.45
+     }
+    },
+    "0.150": {
+     "rd": {
+      "found": 158.0,
+      "removed": 7.2
+     },
+     "df": {
+      "found": 1001.05,
+      "removed": 12.7
+     },
+     "la": {
+      "found": 857.15,
+      "removed": 23.35
+     },
+     "ad": {
+      "found": 15.9,
+      "removed": 6.8
+     }
+    },
+    "0.200": {
+     "rd": {
+      "found": 209.05,
+      "removed": 8.9
+     },
+     "df": {
+      "found": 1039.35,
+      "removed": 29.2
+     },
+     "la": {
+      "found": 1039.35,
+      "removed": 29.2
+     },
+     "ad": {
+      "found": 20.7,
+      "removed": 8.65
+     }
+    }
+   }
+  },
+  "q15_tQa_dsftQ": {
+   "student": "q15",
+   "file": "tQa",
+   "learner": "dsft",
+   "rows": 7473,
+   "wrong": 1062,
+   "kept": 205,
+   "admitted_rows": 6619,
+   "budgets": {
+    "0.025": {
+     "rd": {
+      "found": 26.85,
+      "removed": 5.25
+     },
+     "df": {
+      "found": 165.65,
+      "removed": 13.35
+     },
+     "la": {
+      "found": 27.3,
+      "removed": 14.85
+     },
+     "ad": {
+      "found": 9.9,
+      "removed": 3.75
+     }
+    },
+    "0.050": {
+     "rd": {
+      "found": 54.2,
+      "removed": 10.05
+     },
+     "df": {
+      "found": 331.65,
+      "removed": 27.75
+     },
+     "la": {
+      "found": 81.8,
+      "removed": 39.2
+     },
+     "ad": {
+      "found": 20.05,
+      "removed": 7.55
+     }
+    },
+    "0.075": {
+     "rd": {
+      "found": 80.85,
+      "removed": 15.0
+     },
+     "df": {
+      "found": 498.9,
+      "removed": 41.7
+     },
+     "la": {
+      "found": 179.55,
+      "removed": 68.6
+     },
+     "ad": {
+      "found": 29.7,
+      "removed": 11.15
+     }
+    },
+    "0.100": {
+     "rd": {
+      "found": 107.0,
+      "removed": 20.05
+     },
+     "df": {
+      "found": 657.05,
+      "removed": 59.8
+     },
+     "la": {
+      "found": 307.15,
+      "removed": 98.05
+     },
+     "ad": {
+      "found": 38.75,
+      "removed": 14.7
+     }
+    },
+    "0.150": {
+     "rd": {
+      "found": 158.7,
+      "removed": 30.95
+     },
+     "df": {
+      "found": 901.0,
+      "removed": 116.75
+     },
+     "la": {
+      "found": 617.8,
+      "removed": 132.65
+     },
+     "ad": {
+      "found": 57.05,
+      "removed": 22.3
+     }
+    },
+    "0.200": {
+     "rd": {
+      "found": 213.95,
+      "removed": 41.5
+     },
+     "df": {
+      "found": 999.6,
+      "removed": 160.9
+     },
+     "la": {
+      "found": 952.55,
+      "removed": 160.0
+     },
+     "ad": {
+      "found": 76.4,
+      "removed": 29.7
+     }
+    }
+   }
+  },
+  "q15_tQa_grpo2_lr1e-4b0": {
+   "student": "q15",
+   "file": "tQa",
+   "learner": "rl150",
+   "rows": 7473,
+   "wrong": 1062,
+   "kept": 90,
+   "admitted_rows": 6619,
+   "budgets": {
+    "0.025": {
+     "rd": {
+      "found": 26.85,
+      "removed": 2.35
+     },
+     "df": {
+      "found": 165.65,
+      "removed": 1.9
+     },
+     "la": {
+      "found": 27.3,
+      "removed": 7.7
+     },
+     "ad": {
+      "found": 9.9,
+      "removed": 2.1
+     }
+    },
+    "0.050": {
+     "rd": {
+      "found": 54.2,
+      "removed": 4.2
+     },
+     "df": {
+      "found": 331.65,
+      "removed": 3.25
+     },
+     "la": {
+      "found": 81.8,
+      "removed": 21.1
+     },
+     "ad": {
+      "found": 20.05,
+      "removed": 3.95
+     }
+    },
+    "0.075": {
+     "rd": {
+      "found": 80.85,
+      "removed": 6.65
+     },
+     "df": {
+      "found": 498.9,
+      "removed": 4.3
+     },
+     "la": {
+      "found": 179.55,
+      "removed": 34.45
+     },
+     "ad": {
+      "found": 29.7,
+      "removed": 6.05
+     }
+    },
+    "0.100": {
+     "rd": {
+      "found": 107.0,
+      "removed": 8.8
+     },
+     "df": {
+      "found": 657.05,
+      "removed": 6.45
+     },
+     "la": {
+      "found": 307.15,
+      "removed": 42.5
+     },
+     "ad": {
+      "found": 38.75,
+      "removed": 8.4
+     }
+    },
+    "0.150": {
+     "rd": {
+      "found": 158.7,
+      "removed": 13.8
+     },
+     "df": {
+      "found": 901.0,
+      "removed": 25.6
+     },
+     "la": {
+      "found": 617.8,
+      "removed": 48.3
+     },
+     "ad": {
+      "found": 57.05,
+      "removed": 13.1
+     }
+    },
+    "0.200": {
+     "rd": {
+      "found": 213.95,
+      "removed": 18.25
+     },
+     "df": {
+      "found": 999.6,
+      "removed": 48.6
+     },
+     "la": {
+      "found": 952.55,
+      "removed": 50.7
+     },
+     "ad": {
+      "found": 76.4,
+      "removed": 17.3
+     }
+    }
+   }
+  },
+  "q15_tQa_grpo2_lr1e-4b0steps450": {
+   "student": "q15",
+   "file": "tQa",
+   "learner": "rl450",
+   "rows": 7473,
+   "wrong": 1062,
+   "kept": 138,
+   "admitted_rows": 6619,
+   "budgets": {
+    "0.025": {
+     "rd": {
+      "found": 26.85,
+      "removed": 4.3
+     },
+     "df": {
+      "found": 165.65,
+      "removed": 5.45
+     },
+     "la": {
+      "found": 27.3,
+      "removed": 9.1
+     },
+     "ad": {
+      "found": 9.9,
+      "removed": 3.6
+     }
+    },
+    "0.050": {
+     "rd": {
+      "found": 54.2,
+      "removed": 8.15
+     },
+     "df": {
+      "found": 331.65,
+      "removed": 10.9
+     },
+     "la": {
+      "found": 81.8,
+      "removed": 30.05
+     },
+     "ad": {
+      "found": 20.05,
+      "removed": 6.75
+     }
+    },
+    "0.075": {
+     "rd": {
+      "found": 80.85,
+      "removed": 11.55
+     },
+     "df": {
+      "found": 498.9,
+      "removed": 15.25
+     },
+     "la": {
+      "found": 179.55,
+      "removed": 51.0
+     },
+     "ad": {
+      "found": 29.7,
+      "removed": 9.75
+     }
+    },
+    "0.100": {
+     "rd": {
+      "found": 107.0,
+      "removed": 15.35
+     },
+     "df": {
+      "found": 657.05,
+      "removed": 23.45
+     },
+     "la": {
+      "found": 307.15,
+      "removed": 65.95
+     },
+     "ad": {
+      "found": 38.75,
+      "removed": 12.5
+     }
+    },
+    "0.150": {
+     "rd": {
+      "found": 158.7,
+      "removed": 21.75
+     },
+     "df": {
+      "found": 901.0,
+      "removed": 56.8
+     },
+     "la": {
+      "found": 617.8,
+      "removed": 81.4
+     },
+     "ad": {
+      "found": 57.05,
+      "removed": 17.75
+     }
+    },
+    "0.200": {
+     "rd": {
+      "found": 213.95,
+      "removed": 28.9
+     },
+     "df": {
+      "found": 999.6,
+      "removed": 90.0
+     },
+     "la": {
+      "found": 952.55,
+      "removed": 91.4
+     },
+     "ad": {
+      "found": 76.4,
+      "removed": 23.9
+     }
+    }
+   }
+  },
+  "q15_tQa_rs1": {
+   "student": "q15",
+   "file": "tQa",
+   "learner": "rs1",
+   "rows": 7473,
+   "wrong": 1062,
+   "kept": 110,
+   "admitted_rows": 6619,
+   "budgets": {
+    "0.025": {
+     "rd": {
+      "found": 26.85,
+      "removed": 3.2
+     },
+     "df": {
+      "found": 165.65,
+      "removed": 1.7
+     },
+     "la": {
+      "found": 27.3,
+      "removed": 16.4
+     },
+     "ad": {
+      "found": 9.9,
+      "removed": 3.25
+     }
+    },
+    "0.050": {
+     "rd": {
+      "found": 54.2,
+      "removed": 6.15
+     },
+     "df": {
+      "found": 331.65,
+      "removed": 3.5
+     },
+     "la": {
+      "found": 81.8,
+      "removed": 37.9
+     },
+     "ad": {
+      "found": 20.05,
+      "removed": 5.75
+     }
+    },
+    "0.075": {
+     "rd": {
+      "found": 80.85,
+      "removed": 8.85
+     },
+     "df": {
+      "found": 498.9,
+      "removed": 4.75
+     },
+     "la": {
+      "found": 179.55,
+      "removed": 48.7
+     },
+     "ad": {
+      "found": 29.7,
+      "removed": 8.7
+     }
+    },
+    "0.100": {
+     "rd": {
+      "found": 107.0,
+      "removed": 11.5
+     },
+     "df": {
+      "found": 657.05,
+      "removed": 7.6
+     },
+     "la": {
+      "found": 307.15,
+      "removed": 60.1
+     },
+     "ad": {
+      "found": 38.75,
+      "removed": 11.05
+     }
+    },
+    "0.150": {
+     "rd": {
+      "found": 158.7,
+      "removed": 16.95
+     },
+     "df": {
+      "found": 901.0,
+      "removed": 28.8
+     },
+     "la": {
+      "found": 617.8,
+      "removed": 65.75
+     },
+     "ad": {
+      "found": 57.05,
+      "removed": 16.25
+     }
+    },
+    "0.200": {
+     "rd": {
+      "found": 213.95,
+      "removed": 22.5
+     },
+     "df": {
+      "found": 999.6,
+      "removed": 63.25
+     },
+     "la": {
+      "found": 952.55,
+      "removed": 68.2
+     },
+     "ad": {
+      "found": 76.4,
+      "removed": 21.45
+     }
+    }
+   }
+  },
+  "q15_tQa_rs3": {
+   "student": "q15",
+   "file": "tQa",
+   "learner": "rs3",
+   "rows": 7473,
+   "wrong": 1062,
+   "kept": 182,
+   "admitted_rows": 6619,
+   "budgets": {
+    "0.025": {
+     "rd": {
+      "found": 26.85,
+      "removed": 5.4
+     },
+     "df": {
+      "found": 165.65,
+      "removed": 6.75
+     },
+     "la": {
+      "found": 27.3,
+      "removed": 17.25
+     },
+     "ad": {
+      "found": 9.9,
+      "removed": 4.5
+     }
+    },
+    "0.050": {
+     "rd": {
+      "found": 54.2,
+      "removed": 10.25
+     },
+     "df": {
+      "found": 331.65,
+      "removed": 13.45
+     },
+     "la": {
+      "found": 81.8,
+      "removed": 43.45
+     },
+     "ad": {
+      "found": 20.05,
+      "removed": 9.0
+     }
+    },
+    "0.075": {
+     "rd": {
+      "found": 80.85,
+      "removed": 14.8
+     },
+     "df": {
+      "found": 498.9,
+      "removed": 20.4
+     },
+     "la": {
+      "found": 179.55,
+      "removed": 72.7
+     },
+     "ad": {
+      "found": 29.7,
+      "removed": 13.15
+     }
+    },
+    "0.100": {
+     "rd": {
+      "found": 107.0,
+      "removed": 19.4
+     },
+     "df": {
+      "found": 657.05,
+      "removed": 31.05
+     },
+     "la": {
+      "found": 307.15,
+      "removed": 95.55
+     },
+     "ad": {
+      "found": 38.75,
+      "removed": 16.9
+     }
+    },
+    "0.150": {
+     "rd": {
+      "found": 158.7,
+      "removed": 28.2
+     },
+     "df": {
+      "found": 901.0,
+      "removed": 82.75
+     },
+     "la": {
+      "found": 617.8,
+      "removed": 118.4
+     },
+     "ad": {
+      "found": 57.05,
+      "removed": 24.45
+     }
+    },
+    "0.200": {
+     "rd": {
+      "found": 213.95,
+      "removed": 37.65
+     },
+     "df": {
+      "found": 999.6,
+      "removed": 128.5
+     },
+     "la": {
+      "found": 952.55,
+      "removed": 132.0
+     },
+     "ad": {
+      "found": 76.4,
+      "removed": 32.45
+     }
+    }
+   }
+  },
+  "q15_tQb_dsftQ": {
+   "student": "q15",
+   "file": "tQb",
+   "learner": "dsft",
+   "rows": 7473,
+   "wrong": 1062,
+   "kept": 225,
+   "admitted_rows": 6584,
+   "budgets": {
+    "0.025": {
+     "rd": {
+      "found": 26.15,
+      "removed": 5.25
+     },
+     "df": {
+      "found": 165.15,
+      "removed": 16.75
+     },
+     "la": {
+      "found": 34.1,
+      "removed": 14.25
+     },
+     "ad": {
+      "found": 8.15,
+      "removed": 3.8
+     }
+    },
+    "0.050": {
+     "rd": {
+      "found": 52.9,
+      "removed": 10.6
+     },
+     "df": {
+      "found": 330.7,
+      "removed": 34.7
+     },
+     "la": {
+      "found": 85.95,
+      "removed": 37.55
+     },
+     "ad": {
+      "found": 17.15,
+      "removed": 7.8
+     }
+    },
+    "0.075": {
+     "rd": {
+      "found": 79.2,
+      "removed": 16.0
+     },
+     "df": {
+      "found": 496.0,
+      "removed": 52.45
+     },
+     "la": {
+      "found": 183.75,
+      "removed": 78.2
+     },
+     "ad": {
+      "found": 25.75,
+      "removed": 11.75
+     }
+    },
+    "0.100": {
+     "rd": {
+      "found": 105.5,
+      "removed": 21.4
+     },
+     "df": {
+      "found": 651.55,
+      "removed": 71.2
+     },
+     "la": {
+      "found": 307.5,
+      "removed": 105.7
+     },
+     "ad": {
+      "found": 36.0,
+      "removed": 16.15
+     }
+    },
+    "0.150": {
+     "rd": {
+      "found": 161.55,
+      "removed": 33.25
+     },
+     "df": {
+      "found": 889.95,
+      "removed": 131.0
+     },
+     "la": {
+      "found": 614.45,
+      "removed": 143.75
+     },
+     "ad": {
+      "found": 54.8,
+      "removed": 24.55
+     }
+    },
+    "0.200": {
+     "rd": {
+      "found": 211.1,
+      "removed": 43.9
+     },
+     "df": {
+      "found": 1001.2,
+      "removed": 180.8
+     },
+     "la": {
+      "found": 947.5,
+      "removed": 179.35
+     },
+     "ad": {
+      "found": 70.85,
+      "removed": 32.15
+     }
+    }
+   }
+  },
+  "q15_tQb_grpo2_lr1e-4b0": {
+   "student": "q15",
+   "file": "tQb",
+   "learner": "rl150",
+   "rows": 7473,
+   "wrong": 1062,
+   "kept": 130,
+   "admitted_rows": 6584,
+   "budgets": {
+    "0.025": {
+     "rd": {
+      "found": 26.15,
+      "removed": 3.15
+     },
+     "df": {
+      "found": 165.15,
+      "removed": 2.55
+     },
+     "la": {
+      "found": 34.1,
+      "removed": 16.15
+     },
+     "ad": {
+      "found": 8.15,
+      "removed": 3.05
+     }
+    },
+    "0.050": {
+     "rd": {
+      "found": 52.9,
+      "removed": 6.45
+     },
+     "df": {
+      "found": 330.7,
+      "removed": 5.75
+     },
+     "la": {
+      "found": 85.95,
+      "removed": 33.5
+     },
+     "ad": {
+      "found": 17.15,
+      "removed": 6.5
+     }
+    },
+    "0.075": {
+     "rd": {
+      "found": 79.2,
+      "removed": 9.75
+     },
+     "df": {
+      "found": 496.0,
+      "removed": 8.85
+     },
+     "la": {
+      "found": 183.75,
+      "removed": 51.35
+     },
+     "ad": {
+      "found": 25.75,
+      "removed": 9.85
+     }
+    },
+    "0.100": {
+     "rd": {
+      "found": 105.5,
+      "removed": 13.2
+     },
+     "df": {
+      "found": 651.55,
+      "removed": 15.1
+     },
+     "la": {
+      "found": 307.5,
+      "removed": 66.1
+     },
+     "ad": {
+      "found": 36.0,
+      "removed": 14.25
+     }
+    },
+    "0.150": {
+     "rd": {
+      "found": 161.55,
+      "removed": 21.15
+     },
+     "df": {
+      "found": 889.95,
+      "removed": 44.55
+     },
+     "la": {
+      "found": 614.45,
+      "removed": 77.55
+     },
+     "ad": {
+      "found": 54.8,
+      "removed": 21.0
+     }
+    },
+    "0.200": {
+     "rd": {
+      "found": 211.1,
+      "removed": 26.65
+     },
+     "df": {
+      "found": 1001.2,
+      "removed": 80.3
+     },
+     "la": {
+      "found": 947.5,
+      "removed": 84.0
+     },
+     "ad": {
+      "found": 70.85,
+      "removed": 26.9
+     }
+    }
+   }
+  },
+  "q15_tQb_grpo2_lr1e-4b0steps450": {
+   "student": "q15",
+   "file": "tQb",
+   "learner": "rl450",
+   "rows": 7473,
+   "wrong": 1062,
+   "kept": 123,
+   "admitted_rows": 6584,
+   "budgets": {
+    "0.025": {
+     "rd": {
+      "found": 26.15,
+      "removed": 2.55
+     },
+     "df": {
+      "found": 165.15,
+      "removed": 3.85
+     },
+     "la": {
+      "found": 34.1,
+      "removed": 13.35
+     },
+     "ad": {
+      "found": 8.15,
+      "removed": 2.1
+     }
+    },
+    "0.050": {
+     "rd": {
+      "found": 52.9,
+      "removed": 5.6
+     },
+     "df": {
+      "found": 330.7,
+      "removed": 7.5
+     },
+     "la": {
+      "found": 85.95,
+      "removed": 26.8
+     },
+     "ad": {
+      "found": 17.15,
+      "removed": 5.05
+     }
+    },
+    "0.075": {
+     "rd": {
+      "found": 79.2,
+      "removed": 8.65
+     },
+     "df": {
+      "found": 496.0,
+      "removed": 12.0
+     },
+     "la": {
+      "found": 183.75,
+      "removed": 48.8
+     },
+     "ad": {
+      "found": 25.75,
+      "removed": 8.1
+     }
+    },
+    "0.100": {
+     "rd": {
+      "found": 105.5,
+      "removed": 12.0
+     },
+     "df": {
+      "found": 651.55,
+      "removed": 18.35
+     },
+     "la": {
+      "found": 307.5,
+      "removed": 60.35
+     },
+     "ad": {
+      "found": 36.0,
+      "removed": 11.65
+     }
+    },
+    "0.150": {
+     "rd": {
+      "found": 161.55,
+      "removed": 18.55
+     },
+     "df": {
+      "found": 889.95,
+      "removed": 45.3
+     },
+     "la": {
+      "found": 614.45,
+      "removed": 72.1
+     },
+     "ad": {
+      "found": 54.8,
+      "removed": 17.45
+     }
+    },
+    "0.200": {
+     "rd": {
+      "found": 211.1,
+      "removed": 24.2
+     },
+     "df": {
+      "found": 1001.2,
+      "removed": 78.05
+     },
+     "la": {
+      "found": 947.5,
+      "removed": 80.2
+     },
+     "ad": {
+      "found": 70.85,
+      "removed": 23.25
+     }
+    }
+   }
+  },
+  "q15_tQb_rs1": {
+   "student": "q15",
+   "file": "tQb",
+   "learner": "rs1",
+   "rows": 7473,
+   "wrong": 1062,
+   "kept": 114,
+   "admitted_rows": 6584,
+   "budgets": {
+    "0.025": {
+     "rd": {
+      "found": 26.15,
+      "removed": 3.25
+     },
+     "df": {
+      "found": 165.15,
+      "removed": 3.2
+     },
+     "la": {
+      "found": 34.1,
+      "removed": 16.85
+     },
+     "ad": {
+      "found": 8.15,
+      "removed": 2.85
+     }
+    },
+    "0.050": {
+     "rd": {
+      "found": 52.9,
+      "removed": 6.35
+     },
+     "df": {
+      "found": 330.7,
+      "removed": 6.25
+     },
+     "la": {
+      "found": 85.95,
+      "removed": 28.9
+     },
+     "ad": {
+      "found": 17.15,
+      "removed": 5.75
+     }
+    },
+    "0.075": {
+     "rd": {
+      "found": 79.2,
+      "removed": 9.25
+     },
+     "df": {
+      "found": 496.0,
+      "removed": 9.15
+     },
+     "la": {
+      "found": 183.75,
+      "removed": 46.9
+     },
+     "ad": {
+      "found": 25.75,
+      "removed": 8.45
+     }
+    },
+    "0.100": {
+     "rd": {
+      "found": 105.5,
+      "removed": 12.0
+     },
+     "df": {
+      "found": 651.55,
+      "removed": 13.5
+     },
+     "la": {
+      "found": 307.5,
+      "removed": 58.3
+     },
+     "ad": {
+      "found": 36.0,
+      "removed": 11.25
+     }
+    },
+    "0.150": {
+     "rd": {
+      "found": 161.55,
+      "removed": 17.6
+     },
+     "df": {
+      "found": 889.95,
+      "removed": 38.7
+     },
+     "la": {
+      "found": 614.45,
+      "removed": 68.05
+     },
+     "ad": {
+      "found": 54.8,
+      "removed": 16.9
+     }
+    },
+    "0.200": {
+     "rd": {
+      "found": 211.1,
+      "removed": 23.0
+     },
+     "df": {
+      "found": 1001.2,
+      "removed": 70.7
+     },
+     "la": {
+      "found": 947.5,
+      "removed": 73.85
+     },
+     "ad": {
+      "found": 70.85,
+      "removed": 21.9
+     }
+    }
+   }
+  },
+  "q15_tQb_rs3": {
+   "student": "q15",
+   "file": "tQb",
+   "learner": "rs3",
+   "rows": 7473,
+   "wrong": 1062,
+   "kept": 174,
+   "admitted_rows": 6584,
+   "budgets": {
+    "0.025": {
+     "rd": {
+      "found": 26.15,
+      "removed": 4.9
+     },
+     "df": {
+      "found": 165.15,
+      "removed": 5.8
+     },
+     "la": {
+      "found": 34.1,
+      "removed": 19.0
+     },
+     "ad": {
+      "found": 8.15,
+      "removed": 4.1
+     }
+    },
+    "0.050": {
+     "rd": {
+      "found": 52.9,
+      "removed": 9.4
+     },
+     "df": {
+      "found": 330.7,
+      "removed": 11.2
+     },
+     "la": {
+      "found": 85.95,
+      "removed": 40.5
+     },
+     "ad": {
+      "found": 17.15,
+      "removed": 7.7
+     }
+    },
+    "0.075": {
+     "rd": {
+      "found": 79.2,
+      "removed": 13.65
+     },
+     "df": {
+      "found": 496.0,
+      "removed": 16.4
+     },
+     "la": {
+      "found": 183.75,
+      "removed": 73.75
+     },
+     "ad": {
+      "found": 25.75,
+      "removed": 11.45
+     }
+    },
+    "0.100": {
+     "rd": {
+      "found": 105.5,
+      "removed": 18.05
+     },
+     "df": {
+      "found": 651.55,
+      "removed": 25.9
+     },
+     "la": {
+      "found": 307.5,
+      "removed": 100.9
+     },
+     "ad": {
+      "found": 36.0,
+      "removed": 16.2
+     }
+    },
+    "0.150": {
+     "rd": {
+      "found": 161.55,
+      "removed": 27.4
+     },
+     "df": {
+      "found": 889.95,
+      "removed": 79.45
+     },
+     "la": {
+      "found": 614.45,
+      "removed": 119.8
+     },
+     "ad": {
+      "found": 54.8,
+      "removed": 24.35
+     }
+    },
+    "0.200": {
+     "rd": {
+      "found": 211.1,
+      "removed": 35.45
+     },
+     "df": {
+      "found": 1001.2,
+      "removed": 126.9
+     },
+     "la": {
+      "found": 947.5,
+      "removed": 131.0
+     },
+     "ad": {
+      "found": 70.85,
+      "removed": 30.85
+     }
+    }
+   }
+  },
+  "q15_tSa_dsftS": {
+   "student": "q15",
+   "file": "tSa",
+   "learner": "dsft",
+   "rows": 7473,
+   "wrong": 1062,
+   "kept": 154,
+   "admitted_rows": 6490,
+   "budgets": {
+    "0.025": {
+     "rd": {
+      "found": 27.5,
+      "removed": 3.7
+     },
+     "df": {
+      "found": 165.3,
+      "removed": 12.8
+     },
+     "la": {
+      "found": 17.65,
+      "removed": 9.15
+     },
+     "ad": {
+      "found": 6.9,
+      "removed": 2.3
+     }
+    },
+    "0.050": {
+     "rd": {
+      "found": 52.45,
+      "removed": 7.4
+     },
+     "df": {
+      "found": 331.0,
+      "removed": 27.7
+     },
+     "la": {
+      "found": 55.7,
+      "removed": 23.1
+     },
+     "ad": {
+      "found": 13.95,
+      "removed": 4.15
+     }
+    },
+    "0.075": {
+     "rd": {
+      "found": 80.15,
+      "removed": 12.25
+     },
+     "df": {
+      "found": 497.95,
+      "removed": 40.8
+     },
+     "la": {
+      "found": 133.0,
+      "removed": 41.8
+     },
+     "ad": {
+      "found": 21.75,
+      "removed": 7.2
+     }
+    },
+    "0.100": {
+     "rd": {
+      "found": 110.55,
+      "removed": 16.45
+     },
+     "df": {
+      "found": 662.45,
+      "removed": 53.65
+     },
+     "la": {
+      "found": 250.2,
+      "removed": 59.5
+     },
+     "ad": {
+      "found": 29.9,
+      "removed": 10.0
+     }
+    },
+    "0.150": {
+     "rd": {
+      "found": 165.1,
+      "removed": 24.55
+     },
+     "df": {
+      "found": 911.8,
+      "removed": 87.6
+     },
+     "la": {
+      "found": 556.0,
+      "removed": 88.0
+     },
+     "ad": {
+      "found": 44.6,
+      "removed": 14.15
+     }
+    },
+    "0.200": {
+     "rd": {
+      "found": 218.55,
+      "removed": 31.55
+     },
+     "df": {
+      "found": 1014.6,
+      "removed": 118.5
+     },
+     "la": {
+      "found": 888.7,
+      "removed": 115.45
+     },
+     "ad": {
+      "found": 57.85,
+      "removed": 18.25
+     }
+    }
+   }
+  },
+  "q15_tSa_grpo2_lr1e-4b0": {
+   "student": "q15",
+   "file": "tSa",
+   "learner": "rl150",
+   "rows": 7473,
+   "wrong": 1062,
+   "kept": 80,
+   "admitted_rows": 6490,
+   "budgets": {
+    "0.025": {
+     "rd": {
+      "found": 27.5,
+      "removed": 2.0
+     },
+     "df": {
+      "found": 165.3,
+      "removed": 1.9
+     },
+     "la": {
+      "found": 17.65,
+      "removed": 10.85
+     },
+     "ad": {
+      "found": 6.9,
+      "removed": 1.9
+     }
+    },
+    "0.050": {
+     "rd": {
+      "found": 52.45,
+      "removed": 4.45
+     },
+     "df": {
+      "found": 331.0,
+      "removed": 4.3
+     },
+     "la": {
+      "found": 55.7,
+      "removed": 26.4
+     },
+     "ad": {
+      "found": 13.95,
+      "removed": 4.3
+     }
+    },
+    "0.075": {
+     "rd": {
+      "found": 80.15,
+      "removed": 7.0
+     },
+     "df": {
+      "found": 497.95,
+      "removed": 6.5
+     },
+     "la": {
+      "found": 133.0,
+      "removed": 37.75
+     },
+     "ad": {
+      "found": 21.75,
+      "removed": 7.1
+     }
+    },
+    "0.100": {
+     "rd": {
+      "found": 110.55,
+      "removed": 9.35
+     },
+     "df": {
+      "found": 662.45,
+      "removed": 8.55
+     },
+     "la": {
+      "found": 250.2,
+      "removed": 45.6
+     },
+     "ad": {
+      "found": 29.9,
+      "removed": 8.95
+     }
+    },
+    "0.150": {
+     "rd": {
+      "found": 165.1,
+      "removed": 13.05
+     },
+     "df": {
+      "found": 911.8,
+      "removed": 20.05
+     },
+     "la": {
+      "found": 556.0,
+      "removed": 50.9
+     },
+     "ad": {
+      "found": 44.6,
+      "removed": 12.75
+     }
+    },
+    "0.200": {
+     "rd": {
+      "found": 218.55,
+      "removed": 16.6
+     },
+     "df": {
+      "found": 1014.6,
+      "removed": 48.5
+     },
+     "la": {
+      "found": 888.7,
+      "removed": 55.3
+     },
+     "ad": {
+      "found": 57.85,
+      "removed": 16.1
+     }
+    }
+   }
+  },
+  "q15_tSa_grpo2_lr1e-4b0steps450": {
+   "student": "q15",
+   "file": "tSa",
+   "learner": "rl450",
+   "rows": 7473,
+   "wrong": 1062,
+   "kept": 82,
+   "admitted_rows": 6490,
+   "budgets": {
+    "0.025": {
+     "rd": {
+      "found": 27.5,
+      "removed": 1.95
+     },
+     "df": {
+      "found": 165.3,
+      "removed": 2.75
+     },
+     "la": {
+      "found": 17.65,
+      "removed": 4.65
+     },
+     "ad": {
+      "found": 6.9,
+      "removed": 1.95
+     }
+    },
+    "0.050": {
+     "rd": {
+      "found": 52.45,
+      "removed": 3.9
+     },
+     "df": {
+      "found": 331.0,
+      "removed": 5.6
+     },
+     "la": {
+      "found": 55.7,
+      "removed": 19.7
+     },
+     "ad": {
+      "found": 13.95,
+      "removed": 3.75
+     }
+    },
+    "0.075": {
+     "rd": {
+      "found": 80.15,
+      "removed": 6.15
+     },
+     "df": {
+      "found": 497.95,
+      "removed": 7.9
+     },
+     "la": {
+      "found": 133.0,
+      "removed": 31.55
+     },
+     "ad": {
+      "found": 21.75,
+      "removed": 6.15
+     }
+    },
+    "0.100": {
+     "rd": {
+      "found": 110.55,
+      "removed": 8.85
+     },
+     "df": {
+      "found": 662.45,
+      "removed": 11.15
+     },
+     "la": {
+      "found": 250.2,
+      "removed": 40.05
+     },
+     "ad": {
+      "found": 29.9,
+      "removed": 8.85
+     }
+    },
+    "0.150": {
+     "rd": {
+      "found": 165.1,
+      "removed": 13.15
+     },
+     "df": {
+      "found": 911.8,
+      "removed": 24.4
+     },
+     "la": {
+      "found": 556.0,
+      "removed": 47.25
+     },
+     "ad": {
+      "found": 44.6,
+      "removed": 12.0
+     }
+    },
+    "0.200": {
+     "rd": {
+      "found": 218.55,
+      "removed": 17.05
+     },
+     "df": {
+      "found": 1014.6,
+      "removed": 51.1
+     },
+     "la": {
+      "found": 888.7,
+      "removed": 52.2
+     },
+     "ad": {
+      "found": 57.85,
+      "removed": 15.6
+     }
+    }
+   }
+  },
+  "q15_tSa_rs1": {
+   "student": "q15",
+   "file": "tSa",
+   "learner": "rs1",
+   "rows": 7473,
+   "wrong": 1062,
+   "kept": 83,
+   "admitted_rows": 6490,
+   "budgets": {
+    "0.025": {
+     "rd": {
+      "found": 27.5,
+      "removed": 2.25
+     },
+     "df": {
+      "found": 165.3,
+      "removed": 1.3
+     },
+     "la": {
+      "found": 17.65,
+      "removed": 8.7
+     },
+     "ad": {
+      "found": 6.9,
+      "removed": 1.85
+     }
+    },
+    "0.050": {
+     "rd": {
+      "found": 52.45,
+      "removed": 4.5
+     },
+     "df": {
+      "found": 331.0,
+      "removed": 2.6
+     },
+     "la": {
+      "found": 55.7,
+      "removed": 18.3
+     },
+     "ad": {
+      "found": 13.95,
+      "removed": 3.8
+     }
+    },
+    "0.075": {
+     "rd": {
+      "found": 80.15,
+      "removed": 6.45
+     },
+     "df": {
+      "found": 497.95,
+      "removed": 4.3
+     },
+     "la": {
+      "found": 133.0,
+      "removed": 31.15
+     },
+     "ad": {
+      "found": 21.75,
+      "removed": 5.8
+     }
+    },
+    "0.100": {
+     "rd": {
+      "found": 110.55,
+      "removed": 8.65
+     },
+     "df": {
+      "found": 662.45,
+      "removed": 6.25
+     },
+     "la": {
+      "found": 250.2,
+      "removed": 46.15
+     },
+     "ad": {
+      "found": 29.9,
+      "removed": 8.0
+     }
+    },
+    "0.150": {
+     "rd": {
+      "found": 165.1,
+      "removed": 13.25
+     },
+     "df": {
+      "found": 911.8,
+      "removed": 30.95
+     },
+     "la": {
+      "found": 556.0,
+      "removed": 54.6
+     },
+     "ad": {
+      "found": 44.6,
+      "removed": 12.05
+     }
+    },
+    "0.200": {
+     "rd": {
+      "found": 218.55,
+      "removed": 17.15
+     },
+     "df": {
+      "found": 1014.6,
+      "removed": 52.85
+     },
+     "la": {
+      "found": 888.7,
+      "removed": 58.1
+     },
+     "ad": {
+      "found": 57.85,
+      "removed": 15.55
+     }
+    }
+   }
+  },
+  "q15_tSa_rs3": {
+   "student": "q15",
+   "file": "tSa",
+   "learner": "rs3",
+   "rows": 7473,
+   "wrong": 1062,
+   "kept": 124,
+   "admitted_rows": 6490,
+   "budgets": {
+    "0.025": {
+     "rd": {
+      "found": 27.5,
+      "removed": 3.35
+     },
+     "df": {
+      "found": 165.3,
+      "removed": 2.3
+     },
+     "la": {
+      "found": 17.65,
+      "removed": 10.25
+     },
+     "ad": {
+      "found": 6.9,
+      "removed": 2.7
+     }
+    },
+    "0.050": {
+     "rd": {
+      "found": 52.45,
+      "removed": 6.3
+     },
+     "df": {
+      "found": 331.0,
+      "removed": 4.4
+     },
+     "la": {
+      "found": 55.7,
+      "removed": 29.6
+     },
+     "ad": {
+      "found": 13.95,
+      "removed": 5.3
+     }
+    },
+    "0.075": {
+     "rd": {
+      "found": 80.15,
+      "removed": 9.8
+     },
+     "df": {
+      "found": 497.95,
+      "removed": 6.85
+     },
+     "la": {
+      "found": 133.0,
+      "removed": 52.1
+     },
+     "ad": {
+      "found": 21.75,
+      "removed": 9.0
+     }
+    },
+    "0.100": {
+     "rd": {
+      "found": 110.55,
+      "removed": 13.65
+     },
+     "df": {
+      "found": 662.45,
+      "removed": 9.2
+     },
+     "la": {
+      "found": 250.2,
+      "removed": 75.35
+     },
+     "ad": {
+      "found": 29.9,
+      "removed": 12.4
+     }
+    },
+    "0.150": {
+     "rd": {
+      "found": 165.1,
+      "removed": 19.65
+     },
+     "df": {
+      "found": 911.8,
+      "removed": 47.4
+     },
+     "la": {
+      "found": 556.0,
+      "removed": 89.2
+     },
+     "ad": {
+      "found": 44.6,
+      "removed": 17.75
+     }
+    },
+    "0.200": {
+     "rd": {
+      "found": 218.55,
+      "removed": 25.85
+     },
+     "df": {
+      "found": 1014.6,
+      "removed": 88.2
+     },
+     "la": {
+      "found": 888.7,
+      "removed": 93.95
+     },
+     "ad": {
+      "found": 57.85,
+      "removed": 22.8
+     }
+    }
+   }
+  },
+  "q15_tSb_dsftS": {
+   "student": "q15",
+   "file": "tSb",
+   "learner": "dsft",
+   "rows": 7473,
+   "wrong": 1062,
+   "kept": 121,
+   "admitted_rows": 6494,
+   "budgets": {
+    "0.025": {
+     "rd": {
+      "found": 28.1,
+      "removed": 3.05
+     },
+     "df": {
+      "found": 166.6,
+      "removed": 7.8
+     },
+     "la": {
+      "found": 12.45,
+      "removed": 8.5
+     },
+     "ad": {
+      "found": 7.15,
+      "removed": 2.3
+     }
+    },
+    "0.050": {
+     "rd": {
+      "found": 56.05,
+      "removed": 6.45
+     },
+     "df": {
+      "found": 332.95,
+      "removed": 15.2
+     },
+     "la": {
+      "found": 48.8,
+      "removed": 22.3
+     },
+     "ad": {
+      "found": 14.5,
+      "removed": 4.85
+     }
+    },
+    "0.075": {
+     "rd": {
+      "found": 81.6,
+      "removed": 8.95
+     },
+     "df": {
+      "found": 500.45,
+      "removed": 22.75
+     },
+     "la": {
+      "found": 126.35,
+      "removed": 46.5
+     },
+     "ad": {
+      "found": 21.1,
+      "removed": 6.5
+     }
+    },
+    "0.100": {
+     "rd": {
+      "found": 106.9,
+      "removed": 11.7
+     },
+     "df": {
+      "found": 668.05,
+      "removed": 30.2
+     },
+     "la": {
+      "found": 241.7,
+      "removed": 61.75
+     },
+     "ad": {
+      "found": 28.25,
+      "removed": 8.4
+     }
+    },
+    "0.150": {
+     "rd": {
+      "found": 158.0,
+      "removed": 18.4
+     },
+     "df": {
+      "found": 918.65,
+      "removed": 56.85
+     },
+     "la": {
+      "found": 553.95,
+      "removed": 80.5
+     },
+     "ad": {
+      "found": 40.6,
+      "removed": 12.75
+     }
+    },
+    "0.200": {
+     "rd": {
+      "found": 209.05,
+      "removed": 24.4
+     },
+     "df": {
+      "found": 1019.4,
+      "removed": 93.7
+     },
+     "la": {
+      "found": 890.55,
+      "removed": 95.85
+     },
+     "ad": {
+      "found": 53.35,
+      "removed": 16.35
+     }
+    }
+   }
+  },
+  "q15_tSb_grpo2_lr1e-4b0": {
+   "student": "q15",
+   "file": "tSb",
+   "learner": "rl150",
+   "rows": 7473,
+   "wrong": 1062,
+   "kept": 74,
+   "admitted_rows": 6494,
+   "budgets": {
+    "0.025": {
+     "rd": {
+      "found": 28.1,
+      "removed": 1.55
+     },
+     "df": {
+      "found": 166.6,
+      "removed": 2.15
+     },
+     "la": {
+      "found": 12.45,
+      "removed": 2.6
+     },
+     "ad": {
+      "found": 7.15,
+      "removed": 1.35
+     }
+    },
+    "0.050": {
+     "rd": {
+      "found": 56.05,
+      "removed": 3.35
+     },
+     "df": {
+      "found": 332.95,
+      "removed": 4.55
+     },
+     "la": {
+      "found": 48.8,
+      "removed": 11.5
+     },
+     "ad": {
+      "found": 14.5,
+      "removed": 3.35
+     }
+    },
+    "0.075": {
+     "rd": {
+      "found": 81.6,
+      "removed": 5.65
+     },
+     "df": {
+      "found": 500.45,
+      "removed": 6.7
+     },
+     "la": {
+      "found": 126.35,
+      "removed": 23.3
+     },
+     "ad": {
+      "found": 21.1,
+      "removed": 5.0
+     }
+    },
+    "0.100": {
+     "rd": {
+      "found": 106.9,
+      "removed": 7.8
+     },
+     "df": {
+      "found": 668.05,
+      "removed": 9.45
+     },
+     "la": {
+      "found": 241.7,
+      "removed": 35.0
+     },
+     "ad": {
+      "found": 28.25,
+      "removed": 6.65
+     }
+    },
+    "0.150": {
+     "rd": {
+      "found": 158.0,
+      "removed": 11.4
+     },
+     "df": {
+      "found": 918.65,
+      "removed": 29.1
+     },
+     "la": {
+      "found": 553.95,
+      "removed": 44.3
+     },
+     "ad": {
+      "found": 40.6,
+      "removed": 9.7
+     }
+    },
+    "0.200": {
+     "rd": {
+      "found": 209.05,
+      "removed": 14.05
+     },
+     "df": {
+      "found": 1019.4,
+      "removed": 49.1
+     },
+     "la": {
+      "found": 890.55,
+      "removed": 48.9
+     },
+     "ad": {
+      "found": 53.35,
+      "removed": 12.25
+     }
+    }
+   }
+  },
+  "q15_tSb_grpo2_lr1e-4b0steps450": {
+   "student": "q15",
+   "file": "tSb",
+   "learner": "rl450",
+   "rows": 7473,
+   "wrong": 1062,
+   "kept": 69,
+   "admitted_rows": 6494,
+   "budgets": {
+    "0.025": {
+     "rd": {
+      "found": 28.1,
+      "removed": 2.05
+     },
+     "df": {
+      "found": 166.6,
+      "removed": 1.25
+     },
+     "la": {
+      "found": 12.45,
+      "removed": 5.6
+     },
+     "ad": {
+      "found": 7.15,
+      "removed": 2.0
+     }
+    },
+    "0.050": {
+     "rd": {
+      "found": 56.05,
+      "removed": 3.8
+     },
+     "df": {
+      "found": 332.95,
+      "removed": 2.25
+     },
+     "la": {
+      "found": 48.8,
+      "removed": 11.75
+     },
+     "ad": {
+      "found": 14.5,
+      "removed": 3.95
+     }
+    },
+    "0.075": {
+     "rd": {
+      "found": 81.6,
+      "removed": 5.75
+     },
+     "df": {
+      "found": 500.45,
+      "removed": 4.35
+     },
+     "la": {
+      "found": 126.35,
+      "removed": 24.85
+     },
+     "ad": {
+      "found": 21.1,
+      "removed": 5.45
+     }
+    },
+    "0.100": {
+     "rd": {
+      "found": 106.9,
+      "removed": 7.55
+     },
+     "df": {
+      "found": 668.05,
+      "removed": 5.7
+     },
+     "la": {
+      "found": 241.7,
+      "removed": 32.95
+     },
+     "ad": {
+      "found": 28.25,
+      "removed": 6.75
+     }
+    },
+    "0.150": {
+     "rd": {
+      "found": 158.0,
+      "removed": 11.15
+     },
+     "df": {
+      "found": 918.65,
+      "removed": 20.0
+     },
+     "la": {
+      "found": 553.95,
+      "removed": 38.95
+     },
+     "ad": {
+      "found": 40.6,
+      "removed": 9.75
+     }
+    },
+    "0.200": {
+     "rd": {
+      "found": 209.05,
+      "removed": 13.8
+     },
+     "df": {
+      "found": 1019.4,
+      "removed": 38.15
+     },
+     "la": {
+      "found": 890.55,
+      "removed": 42.1
+     },
+     "ad": {
+      "found": 53.35,
+      "removed": 12.4
+     }
+    }
+   }
+  },
+  "q15_tSb_rs1": {
+   "student": "q15",
+   "file": "tSb",
+   "learner": "rs1",
+   "rows": 7473,
+   "wrong": 1062,
+   "kept": 68,
+   "admitted_rows": 6494,
+   "budgets": {
+    "0.025": {
+     "rd": {
+      "found": 28.1,
+      "removed": 2.2
+     },
+     "df": {
+      "found": 166.6,
+      "removed": 1.15
+     },
+     "la": {
+      "found": 12.45,
+      "removed": 3.55
+     },
+     "ad": {
+      "found": 7.15,
+      "removed": 1.9
+     }
+    },
+    "0.050": {
+     "rd": {
+      "found": 56.05,
+      "removed": 3.9
+     },
+     "df": {
+      "found": 332.95,
+      "removed": 2.3
+     },
+     "la": {
+      "found": 48.8,
+      "removed": 14.15
+     },
+     "ad": {
+      "found": 14.5,
+      "removed": 4.15
+     }
+    },
+    "0.075": {
+     "rd": {
+      "found": 81.6,
+      "removed": 5.75
+     },
+     "df": {
+      "found": 500.45,
+      "removed": 3.45
+     },
+     "la": {
+      "found": 126.35,
+      "removed": 25.0
+     },
+     "ad": {
+      "found": 21.1,
+      "removed": 5.75
+     }
+    },
+    "0.100": {
+     "rd": {
+      "found": 106.9,
+      "removed": 7.3
+     },
+     "df": {
+      "found": 668.05,
+      "removed": 4.6
+     },
+     "la": {
+      "found": 241.7,
+      "removed": 32.6
+     },
+     "ad": {
+      "found": 28.25,
+      "removed": 7.4
+     }
+    },
+    "0.150": {
+     "rd": {
+      "found": 158.0,
+      "removed": 10.55
+     },
+     "df": {
+      "found": 918.65,
+      "removed": 17.5
+     },
+     "la": {
+      "found": 553.95,
+      "removed": 36.7
+     },
+     "ad": {
+      "found": 40.6,
+      "removed": 10.5
+     }
+    },
+    "0.200": {
+     "rd": {
+      "found": 209.05,
+      "removed": 13.5
+     },
+     "df": {
+      "found": 1019.4,
+      "removed": 37.4
+     },
+     "la": {
+      "found": 890.55,
+      "removed": 38.9
+     },
+     "ad": {
+      "found": 53.35,
+      "removed": 13.85
+     }
+    }
+   }
+  },
+  "q15_tSb_rs3": {
+   "student": "q15",
+   "file": "tSb",
+   "learner": "rs3",
+   "rows": 7473,
+   "wrong": 1062,
+   "kept": 135,
+   "admitted_rows": 6494,
+   "budgets": {
+    "0.025": {
+     "rd": {
+      "found": 28.1,
+      "removed": 3.7
+     },
+     "df": {
+      "found": 166.6,
+      "removed": 6.15
+     },
+     "la": {
+      "found": 12.45,
+      "removed": 8.95
+     },
+     "ad": {
+      "found": 7.15,
+      "removed": 3.05
+     }
+    },
+    "0.050": {
+     "rd": {
+      "found": 56.05,
+      "removed": 7.15
+     },
+     "df": {
+      "found": 332.95,
+      "removed": 12.0
+     },
+     "la": {
+      "found": 48.8,
+      "removed": 24.1
+     },
+     "ad": {
+      "found": 14.5,
+      "removed": 6.75
+     }
+    },
+    "0.075": {
+     "rd": {
+      "found": 81.6,
+      "removed": 10.9
+     },
+     "df": {
+      "found": 500.45,
+      "removed": 18.25
+     },
+     "la": {
+      "found": 126.35,
+      "removed": 48.85
+     },
+     "ad": {
+      "found": 21.1,
+      "removed": 9.6
+     }
+    },
+    "0.100": {
+     "rd": {
+      "found": 106.9,
+      "removed": 14.45
+     },
+     "df": {
+      "found": 668.05,
+      "removed": 24.6
+     },
+     "la": {
+      "found": 241.7,
+      "removed": 71.05
+     },
+     "ad": {
+      "found": 28.25,
+      "removed": 12.7
+     }
+    },
+    "0.150": {
+     "rd": {
+      "found": 158.0,
+      "removed": 20.65
+     },
+     "df": {
+      "found": 918.65,
+      "removed": 62.35
+     },
+     "la": {
+      "found": 553.95,
+      "removed": 88.7
+     },
+     "ad": {
+      "found": 40.6,
+      "removed": 17.65
+     }
+    },
+    "0.200": {
+     "rd": {
+      "found": 209.05,
+      "removed": 26.8
+     },
+     "df": {
+      "found": 1019.4,
+      "removed": 98.65
+     },
+     "la": {
+      "found": 890.55,
+      "removed": 101.8
+     },
+     "ad": {
+      "found": 53.35,
+      "removed": 23.3
+     }
+    }
+   }
+  },
+  "q3_tQa_dsftQ": {
+   "student": "q3",
+   "file": "tQa",
+   "learner": "dsft",
+   "rows": 7473,
+   "wrong": 1062,
+   "kept": 176,
+   "admitted_rows": 6460,
+   "budgets": {
+    "0.025": {
+     "rd": {
+      "found": 26.85,
+      "removed": 4.2
+     },
+     "df": {
+      "found": 174.75,
+      "removed": 21.05
+     },
+     "la": {
+      "found": 39.8,
+      "removed": 14.95
+     },
+     "ad": {
+      "found": 4.35,
+      "removed": 1.85
+     }
+    },
+    "0.050": {
+     "rd": {
+      "found": 54.2,
+      "removed": 9.15
+     },
+     "df": {
+      "found": 349.3,
+      "removed": 43.35
+     },
+     "la": {
+      "found": 167.35,
+      "removed": 40.6
+     },
+     "ad": {
+      "found": 8.8,
+      "removed": 3.9
+     }
+    },
+    "0.075": {
+     "rd": {
+      "found": 80.85,
+      "removed": 13.15
+     },
+     "df": {
+      "found": 523.7,
+      "removed": 64.45
+     },
+     "la": {
+      "found": 337.3,
+      "removed": 61.1
+     },
+     "ad": {
+      "found": 12.8,
+      "removed": 5.8
+     }
+    },
+    "0.100": {
+     "rd": {
+      "found": 107.0,
+      "removed": 17.05
+     },
+     "df": {
+      "found": 700.05,
+      "removed": 84.75
+     },
+     "la": {
+      "found": 511.75,
+      "removed": 83.5
+     },
+     "ad": {
+      "found": 16.8,
+      "removed": 7.45
+     }
+    },
+    "0.150": {
+     "rd": {
+      "found": 158.7,
+      "removed": 25.4
+     },
+     "df": {
+      "found": 989.75,
+      "removed": 132.6
+     },
+     "la": {
+      "found": 863.15,
+      "removed": 125.15
+     },
+     "ad": {
+      "found": 24.25,
+      "removed": 10.7
+     }
+    },
+    "0.200": {
+     "rd": {
+      "found": 213.95,
+      "removed": 34.45
+     },
+     "df": {
+      "found": 1033.7,
+      "removed": 151.9
+     },
+     "la": {
+      "found": 1033.7,
+      "removed": 151.9
+     },
+     "ad": {
+      "found": 31.7,
+      "removed": 14.55
+     }
+    }
+   }
+  },
+  "q3_tQa_grpo2_lr1e-4b0": {
+   "student": "q3",
+   "file": "tQa",
+   "learner": "rl150",
+   "rows": 7473,
+   "wrong": 1062,
+   "kept": 69,
+   "admitted_rows": 6460,
+   "budgets": {
+    "0.025": {
+     "rd": {
+      "found": 26.85,
+      "removed": 2.15
+     },
+     "df": {
+      "found": 174.75,
+      "removed": 2.9
+     },
+     "la": {
+      "found": 39.8,
+      "removed": 16.75
+     },
+     "ad": {
+      "found": 4.35,
+      "removed": 1.8
+     }
+    },
+    "0.050": {
+     "rd": {
+      "found": 54.2,
+      "removed": 3.7
+     },
+     "df": {
+      "found": 349.3,
+      "removed": 5.8
+     },
+     "la": {
+      "found": 167.35,
+      "removed": 23.8
+     },
+     "ad": {
+      "found": 8.8,
+      "removed": 3.25
+     }
+    },
+    "0.075": {
+     "rd": {
+      "found": 80.85,
+      "removed": 5.75
+     },
+     "df": {
+      "found": 523.7,
+      "removed": 8.45
+     },
+     "la": {
+      "found": 337.3,
+      "removed": 26.55
+     },
+     "ad": {
+      "found": 12.8,
+      "removed": 4.8
+     }
+    },
+    "0.100": {
+     "rd": {
+      "found": 107.0,
+      "removed": 7.25
+     },
+     "df": {
+      "found": 700.05,
+      "removed": 11.35
+     },
+     "la": {
+      "found": 511.75,
+      "removed": 29.2
+     },
+     "ad": {
+      "found": 16.8,
+      "removed": 6.4
+     }
+    },
+    "0.150": {
+     "rd": {
+      "found": 158.7,
+      "removed": 10.5
+     },
+     "df": {
+      "found": 989.75,
+      "removed": 22.4
+     },
+     "la": {
+      "found": 863.15,
+      "removed": 35.0
+     },
+     "ad": {
+      "found": 24.25,
+      "removed": 8.85
+     }
+    },
+    "0.200": {
+     "rd": {
+      "found": 213.95,
+      "removed": 14.25
+     },
+     "df": {
+      "found": 1033.7,
+      "removed": 42.95
+     },
+     "la": {
+      "found": 1033.7,
+      "removed": 42.95
+     },
+     "ad": {
+      "found": 31.7,
+      "removed": 12.4
+     }
+    }
+   }
+  },
+  "q3_tQa_grpo2_lr1e-4b0steps450": {
+   "student": "q3",
+   "file": "tQa",
+   "learner": "rl450",
+   "rows": 7473,
+   "wrong": 1062,
+   "kept": 94,
+   "admitted_rows": 6460,
+   "budgets": {
+    "0.025": {
+     "rd": {
+      "found": 26.85,
+      "removed": 2.45
+     },
+     "df": {
+      "found": 174.75,
+      "removed": 3.5
+     },
+     "la": {
+      "found": 39.8,
+      "removed": 23.35
+     },
+     "ad": {
+      "found": 4.35,
+      "removed": 2.15
+     }
+    },
+    "0.050": {
+     "rd": {
+      "found": 54.2,
+      "removed": 4.7
+     },
+     "df": {
+      "found": 349.3,
+      "removed": 7.45
+     },
+     "la": {
+      "found": 167.35,
+      "removed": 38.65
+     },
+     "ad": {
+      "found": 8.8,
+      "removed": 3.95
+     }
+    },
+    "0.075": {
+     "rd": {
+      "found": 80.85,
+      "removed": 6.85
+     },
+     "df": {
+      "found": 523.7,
+      "removed": 11.55
+     },
+     "la": {
+      "found": 337.3,
+      "removed": 42.95
+     },
+     "ad": {
+      "found": 12.8,
+      "removed": 6.0
+     }
+    },
+    "0.100": {
+     "rd": {
+      "found": 107.0,
+      "removed": 8.95
+     },
+     "df": {
+      "found": 700.05,
+      "removed": 14.1
+     },
+     "la": {
+      "found": 511.75,
+      "removed": 46.65
+     },
+     "ad": {
+      "found": 16.8,
+      "removed": 8.15
+     }
+    },
+    "0.150": {
+     "rd": {
+      "found": 158.7,
+      "removed": 13.75
+     },
+     "df": {
+      "found": 989.75,
+      "removed": 35.25
+     },
+     "la": {
+      "found": 863.15,
+      "removed": 53.8
+     },
+     "ad": {
+      "found": 24.25,
+      "removed": 11.85
+     }
+    },
+    "0.200": {
+     "rd": {
+      "found": 213.95,
+      "removed": 18.35
+     },
+     "df": {
+      "found": 1033.7,
+      "removed": 66.7
+     },
+     "la": {
+      "found": 1033.7,
+      "removed": 66.7
+     },
+     "ad": {
+      "found": 31.7,
+      "removed": 16.05
+     }
+    }
+   }
+  },
+  "q3_tQa_rs1": {
+   "student": "q3",
+   "file": "tQa",
+   "learner": "rs1",
+   "rows": 7473,
+   "wrong": 1062,
+   "kept": 66,
+   "admitted_rows": 6460,
+   "budgets": {
+    "0.025": {
+     "rd": {
+      "found": 26.85,
+      "removed": 1.6
+     },
+     "df": {
+      "found": 174.75,
+      "removed": 0.8
+     },
+     "la": {
+      "found": 39.8,
+      "removed": 18.0
+     },
+     "ad": {
+      "found": 4.35,
+      "removed": 1.8
+     }
+    },
+    "0.050": {
+     "rd": {
+      "found": 54.2,
+      "removed": 3.2
+     },
+     "df": {
+      "found": 349.3,
+      "removed": 1.6
+     },
+     "la": {
+      "found": 167.35,
+      "removed": 29.15
+     },
+     "ad": {
+      "found": 8.8,
+      "removed": 3.4
+     }
+    },
+    "0.075": {
+     "rd": {
+      "found": 80.85,
+      "removed": 4.75
+     },
+     "df": {
+      "found": 523.7,
+      "removed": 2.65
+     },
+     "la": {
+      "found": 337.3,
+      "removed": 30.75
+     },
+     "ad": {
+      "found": 12.8,
+      "removed": 5.1
+     }
+    },
+    "0.100": {
+     "rd": {
+      "found": 107.0,
+      "removed": 6.45
+     },
+     "df": {
+      "found": 700.05,
+      "removed": 3.5
+     },
+     "la": {
+      "found": 511.75,
+      "removed": 31.4
+     },
+     "ad": {
+      "found": 16.8,
+      "removed": 6.8
+     }
+    },
+    "0.150": {
+     "rd": {
+      "found": 158.7,
+      "removed": 9.4
+     },
+     "df": {
+      "found": 989.75,
+      "removed": 18.55
+     },
+     "la": {
+      "found": 863.15,
+      "removed": 33.45
+     },
+     "ad": {
+      "found": 24.25,
+      "removed": 9.6
+     }
+    },
+    "0.200": {
+     "rd": {
+      "found": 213.95,
+      "removed": 12.6
+     },
+     "df": {
+      "found": 1033.7,
+      "removed": 41.8
+     },
+     "la": {
+      "found": 1033.7,
+      "removed": 41.8
+     },
+     "ad": {
+      "found": 31.7,
+      "removed": 12.85
+     }
+    }
+   }
+  },
+  "q3_tQa_rs3": {
+   "student": "q3",
+   "file": "tQa",
+   "learner": "rs3",
+   "rows": 7473,
+   "wrong": 1062,
+   "kept": 95,
+   "admitted_rows": 6460,
+   "budgets": {
+    "0.025": {
+     "rd": {
+      "found": 26.85,
+      "removed": 2.4
+     },
+     "df": {
+      "found": 174.75,
+      "removed": 3.4
+     },
+     "la": {
+      "found": 39.8,
+      "removed": 19.6
+     },
+     "ad": {
+      "found": 4.35,
+      "removed": 2.1
+     }
+    },
+    "0.050": {
+     "rd": {
+      "found": 54.2,
+      "removed": 5.1
+     },
+     "df": {
+      "found": 349.3,
+      "removed": 7.25
+     },
+     "la": {
+      "found": 167.35,
+      "removed": 41.3
+     },
+     "ad": {
+      "found": 8.8,
+      "removed": 4.5
+     }
+    },
+    "0.075": {
+     "rd": {
+      "found": 80.85,
+      "removed": 7.1
+     },
+     "df": {
+      "found": 523.7,
+      "removed": 10.7
+     },
+     "la": {
+      "found": 337.3,
+      "removed": 47.15
+     },
+     "ad": {
+      "found": 12.8,
+      "removed": 6.45
+     }
+    },
+    "0.100": {
+     "rd": {
+      "found": 107.0,
+      "removed": 9.4
+     },
+     "df": {
+      "found": 700.05,
+      "removed": 13.9
+     },
+     "la": {
+      "found": 511.75,
+      "removed": 50.6
+     },
+     "ad": {
+      "found": 16.8,
+      "removed": 8.45
+     }
+    },
+    "0.150": {
+     "rd": {
+      "found": 158.7,
+      "removed": 13.95
+     },
+     "df": {
+      "found": 989.75,
+      "removed": 43.5
+     },
+     "la": {
+      "found": 863.15,
+      "removed": 57.5
+     },
+     "ad": {
+      "found": 24.25,
+      "removed": 12.05
+     }
+    },
+    "0.200": {
+     "rd": {
+      "found": 213.95,
+      "removed": 18.4
+     },
+     "df": {
+      "found": 1033.7,
+      "removed": 68.75
+     },
+     "la": {
+      "found": 1033.7,
+      "removed": 68.75
+     },
+     "ad": {
+      "found": 31.7,
+      "removed": 15.6
+     }
+    }
+   }
+  },
+  "q3_tQb_dsftQ": {
+   "student": "q3",
+   "file": "tQb",
+   "learner": "dsft",
+   "rows": 7473,
+   "wrong": 1062,
+   "kept": 201,
+   "admitted_rows": 6468,
+   "budgets": {
+    "0.025": {
+     "rd": {
+      "found": 26.15,
+      "removed": 4.8
+     },
+     "df": {
+      "found": 175.5,
+      "removed": 23.75
+     },
+     "la": {
+      "found": 34.4,
+      "removed": 20.05
+     },
+     "ad": {
+      "found": 3.45,
+      "removed": 1.8
+     }
+    },
+    "0.050": {
+     "rd": {
+      "found": 52.9,
+      "removed": 10.15
+     },
+     "df": {
+      "found": 350.5,
+      "removed": 47.1
+     },
+     "la": {
+      "found": 140.9,
+      "removed": 54.3
+     },
+     "ad": {
+      "found": 7.05,
+      "removed": 3.3
+     }
+    },
+    "0.075": {
+     "rd": {
+      "found": 79.2,
+      "removed": 14.65
+     },
+     "df": {
+      "found": 525.4,
+      "removed": 69.85
+     },
+     "la": {
+      "found": 305.85,
+      "removed": 79.05
+     },
+     "ad": {
+      "found": 11.2,
+      "removed": 5.25
+     }
+    },
+    "0.100": {
+     "rd": {
+      "found": 105.5,
+      "removed": 19.8
+     },
+     "df": {
+      "found": 700.2,
+      "removed": 92.8
+     },
+     "la": {
+      "found": 481.0,
+      "removed": 103.1
+     },
+     "ad": {
+      "found": 15.1,
+      "removed": 7.9
+     }
+    },
+    "0.150": {
+     "rd": {
+      "found": 161.55,
+      "removed": 30.0
+     },
+     "df": {
+      "found": 983.15,
+      "removed": 152.5
+     },
+     "la": {
+      "found": 831.25,
+      "removed": 149.0
+     },
+     "ad": {
+      "found": 23.4,
+      "removed": 12.05
+     }
+    },
+    "0.200": {
+     "rd": {
+      "found": 211.1,
+      "removed": 39.95
+     },
+     "df": {
+      "found": 1034.1,
+      "removed": 179.45
+     },
+     "la": {
+      "found": 1034.1,
+      "removed": 179.45
+     },
+     "ad": {
+      "found": 30.45,
+      "removed": 15.4
+     }
+    }
+   }
+  },
+  "q3_tQb_grpo2_lr1e-4b0": {
+   "student": "q3",
+   "file": "tQb",
+   "learner": "rl150",
+   "rows": 7473,
+   "wrong": 1062,
+   "kept": 75,
+   "admitted_rows": 6468,
+   "budgets": {
+    "0.025": {
+     "rd": {
+      "found": 26.15,
+      "removed": 1.8
+     },
+     "df": {
+      "found": 175.5,
+      "removed": 2.7
+     },
+     "la": {
+      "found": 34.4,
+      "removed": 15.45
+     },
+     "ad": {
+      "found": 3.45,
+      "removed": 1.6
+     }
+    },
+    "0.050": {
+     "rd": {
+      "found": 52.9,
+      "removed": 3.75
+     },
+     "df": {
+      "found": 350.5,
+      "removed": 5.3
+     },
+     "la": {
+      "found": 140.9,
+      "removed": 29.15
+     },
+     "ad": {
+      "found": 7.05,
+      "removed": 3.1
+     }
+    },
+    "0.075": {
+     "rd": {
+      "found": 79.2,
+      "removed": 5.3
+     },
+     "df": {
+      "found": 525.4,
+      "removed": 7.9
+     },
+     "la": {
+      "found": 305.85,
+      "removed": 33.4
+     },
+     "ad": {
+      "found": 11.2,
+      "removed": 4.85
+     }
+    },
+    "0.100": {
+     "rd": {
+      "found": 105.5,
+      "removed": 6.95
+     },
+     "df": {
+      "found": 700.2,
+      "removed": 9.95
+     },
+     "la": {
+      "found": 481.0,
+      "removed": 36.35
+     },
+     "ad": {
+      "found": 15.1,
+      "removed": 6.55
+     }
+    },
+    "0.150": {
+     "rd": {
+      "found": 161.55,
+      "removed": 11.2
+     },
+     "df": {
+      "found": 983.15,
+      "removed": 27.1
+     },
+     "la": {
+      "found": 831.25,
+      "removed": 41.4
+     },
+     "ad": {
+      "found": 23.4,
+      "removed": 10.1
+     }
+    },
+    "0.200": {
+     "rd": {
+      "found": 211.1,
+      "removed": 15.3
+     },
+     "df": {
+      "found": 1034.1,
+      "removed": 50.1
+     },
+     "la": {
+      "found": 1034.1,
+      "removed": 50.1
+     },
+     "ad": {
+      "found": 30.45,
+      "removed": 13.25
+     }
+    }
+   }
+  },
+  "q3_tQb_grpo2_lr1e-4b0steps450": {
+   "student": "q3",
+   "file": "tQb",
+   "learner": "rl450",
+   "rows": 7473,
+   "wrong": 1062,
+   "kept": 87,
+   "admitted_rows": 6468,
+   "budgets": {
+    "0.025": {
+     "rd": {
+      "found": 26.15,
+      "removed": 2.15
+     },
+     "df": {
+      "found": 175.5,
+      "removed": 2.8
+     },
+     "la": {
+      "found": 34.4,
+      "removed": 16.45
+     },
+     "ad": {
+      "found": 3.45,
+      "removed": 1.85
+     }
+    },
+    "0.050": {
+     "rd": {
+      "found": 52.9,
+      "removed": 4.05
+     },
+     "df": {
+      "found": 350.5,
+      "removed": 5.85
+     },
+     "la": {
+      "found": 140.9,
+      "removed": 32.6
+     },
+     "ad": {
+      "found": 7.05,
+      "removed": 3.55
+     }
+    },
+    "0.075": {
+     "rd": {
+      "found": 79.2,
+      "removed": 6.05
+     },
+     "df": {
+      "found": 525.4,
+      "removed": 9.2
+     },
+     "la": {
+      "found": 305.85,
+      "removed": 38.75
+     },
+     "ad": {
+      "found": 11.2,
+      "removed": 5.6
+     }
+    },
+    "0.100": {
+     "rd": {
+      "found": 105.5,
+      "removed": 8.35
+     },
+     "df": {
+      "found": 700.2,
+      "removed": 12.35
+     },
+     "la": {
+      "found": 481.0,
+      "removed": 41.55
+     },
+     "ad": {
+      "found": 15.1,
+      "removed": 7.75
+     }
+    },
+    "0.150": {
+     "rd": {
+      "found": 161.55,
+      "removed": 13.4
+     },
+     "df": {
+      "found": 983.15,
+      "removed": 34.0
+     },
+     "la": {
+      "found": 831.25,
+      "removed": 48.45
+     },
+     "ad": {
+      "found": 23.4,
+      "removed": 11.9
+     }
+    },
+    "0.200": {
+     "rd": {
+      "found": 211.1,
+      "removed": 17.4
+     },
+     "df": {
+      "found": 1034.1,
+      "removed": 61.1
+     },
+     "la": {
+      "found": 1034.1,
+      "removed": 61.1
+     },
+     "ad": {
+      "found": 30.45,
+      "removed": 15.15
+     }
+    }
+   }
+  },
+  "q3_tQb_rs1": {
+   "student": "q3",
+   "file": "tQb",
+   "learner": "rs1",
+   "rows": 7473,
+   "wrong": 1062,
+   "kept": 65,
+   "admitted_rows": 6468,
+   "budgets": {
+    "0.025": {
+     "rd": {
+      "found": 26.15,
+      "removed": 1.9
+     },
+     "df": {
+      "found": 175.5,
+      "removed": 0.1
+     },
+     "la": {
+      "found": 34.4,
+      "removed": 14.75
+     },
+     "ad": {
+      "found": 3.45,
+      "removed": 1.9
+     }
+    },
+    "0.050": {
+     "rd": {
+      "found": 52.9,
+      "removed": 3.4
+     },
+     "df": {
+      "found": 350.5,
+      "removed": 0.15
+     },
+     "la": {
+      "found": 140.9,
+      "removed": 27.25
+     },
+     "ad": {
+      "found": 7.05,
+      "removed": 3.35
+     }
+    },
+    "0.075": {
+     "rd": {
+      "found": 79.2,
+      "removed": 5.05
+     },
+     "df": {
+      "found": 525.4,
+      "removed": 0.45
+     },
+     "la": {
+      "found": 305.85,
+      "removed": 29.1
+     },
+     "ad": {
+      "found": 11.2,
+      "removed": 5.3
+     }
+    },
+    "0.100": {
+     "rd": {
+      "found": 105.5,
+      "removed": 6.6
+     },
+     "df": {
+      "found": 700.2,
+      "removed": 0.8
+     },
+     "la": {
+      "found": 481.0,
+      "removed": 29.1
+     },
+     "ad": {
+      "found": 15.1,
+      "removed": 6.85
+     }
+    },
+    "0.150": {
+     "rd": {
+      "found": 161.55,
+      "removed": 10.55
+     },
+     "df": {
+      "found": 983.15,
+      "removed": 14.55
+     },
+     "la": {
+      "found": 831.25,
+      "removed": 29.65
+     },
+     "ad": {
+      "found": 23.4,
+      "removed": 10.6
+     }
+    },
+    "0.200": {
+     "rd": {
+      "found": 211.1,
+      "removed": 13.3
+     },
+     "df": {
+      "found": 1034.1,
+      "removed": 38.1
+     },
+     "la": {
+      "found": 1034.1,
+      "removed": 38.1
+     },
+     "ad": {
+      "found": 30.45,
+      "removed": 13.85
+     }
+    }
+   }
+  },
+  "q3_tQb_rs3": {
+   "student": "q3",
+   "file": "tQb",
+   "learner": "rs3",
+   "rows": 7473,
+   "wrong": 1062,
+   "kept": 95,
+   "admitted_rows": 6468,
+   "budgets": {
+    "0.025": {
+     "rd": {
+      "found": 26.15,
+      "removed": 2.35
+     },
+     "df": {
+      "found": 175.5,
+      "removed": 2.6
+     },
+     "la": {
+      "found": 34.4,
+      "removed": 16.2
+     },
+     "ad": {
+      "found": 3.45,
+      "removed": 1.75
+     }
+    },
+    "0.050": {
+     "rd": {
+      "found": 52.9,
+      "removed": 4.45
+     },
+     "df": {
+      "found": 350.5,
+      "removed": 5.2
+     },
+     "la": {
+      "found": 140.9,
+      "removed": 39.85
+     },
+     "ad": {
+      "found": 7.05,
+      "removed": 3.3
+     }
+    },
+    "0.075": {
+     "rd": {
+      "found": 79.2,
+      "removed": 6.55
+     },
+     "df": {
+      "found": 525.4,
+      "removed": 7.8
+     },
+     "la": {
+      "found": 305.85,
+      "removed": 50.7
+     },
+     "ad": {
+      "found": 11.2,
+      "removed": 5.2
+     }
+    },
+    "0.100": {
+     "rd": {
+      "found": 105.5,
+      "removed": 8.6
+     },
+     "df": {
+      "found": 700.2,
+      "removed": 9.9
+     },
+     "la": {
+      "found": 481.0,
+      "removed": 53.4
+     },
+     "ad": {
+      "found": 15.1,
+      "removed": 7.15
+     }
+    },
+    "0.150": {
+     "rd": {
+      "found": 161.55,
+      "removed": 13.85
+     },
+     "df": {
+      "found": 983.15,
+      "removed": 42.55
+     },
+     "la": {
+      "found": 831.25,
+      "removed": 58.3
+     },
+     "ad": {
+      "found": 23.4,
+      "removed": 11.55
+     }
+    },
+    "0.200": {
+     "rd": {
+      "found": 211.1,
+      "removed": 18.45
+     },
+     "df": {
+      "found": 1034.1,
+      "removed": 69.1
+     },
+     "la": {
+      "found": 1034.1,
+      "removed": 69.1
+     },
+     "ad": {
+      "found": 30.45,
+      "removed": 15.15
+     }
+    }
+   }
+  },
+  "q3_tSa_dsftS": {
+   "student": "q3",
+   "file": "tSa",
+   "learner": "dsft",
+   "rows": 7473,
+   "wrong": 1062,
+   "kept": 167,
+   "admitted_rows": 6403,
+   "budgets": {
+    "0.025": {
+     "rd": {
+      "found": 27.5,
+      "removed": 4.3
+     },
+     "df": {
+      "found": 172.65,
+      "removed": 22.0
+     },
+     "la": {
+      "found": 21.15,
+      "removed": 7.55
+     },
+     "ad": {
+      "found": 3.25,
+      "removed": 1.7
+     }
+    },
+    "0.050": {
+     "rd": {
+      "found": 52.45,
+      "removed": 8.95
+     },
+     "df": {
+      "found": 346.25,
+      "removed": 43.3
+     },
+     "la": {
+      "found": 133.3,
+      "removed": 39.15
+     },
+     "ad": {
+      "found": 6.0,
+      "removed": 3.0
+     }
+    },
+    "0.075": {
+     "rd": {
+      "found": 80.15,
+      "removed": 12.75
+     },
+     "df": {
+      "found": 519.05,
+      "removed": 65.0
+     },
+     "la": {
+      "found": 301.55,
+      "removed": 61.25
+     },
+     "ad": {
+      "found": 9.6,
+      "removed": 4.5
+     }
+    },
+    "0.100": {
+     "rd": {
+      "found": 110.55,
+      "removed": 17.3
+     },
+     "df": {
+      "found": 692.45,
+      "removed": 84.95
+     },
+     "la": {
+      "found": 475.45,
+      "removed": 82.45
+     },
+     "ad": {
+      "found": 13.3,
+      "removed": 6.05
+     }
+    },
+    "0.150": {
+     "rd": {
+      "found": 165.1,
+      "removed": 25.95
+     },
+     "df": {
+      "found": 999.1,
+      "removed": 135.5
+     },
+     "la": {
+      "found": 822.9,
+      "removed": 124.8
+     },
+     "ad": {
+      "found": 19.95,
+      "removed": 8.8
+     }
+    },
+    "0.200": {
+     "rd": {
+      "found": 218.55,
+      "removed": 35.2
+     },
+     "df": {
+      "found": 1043.95,
+      "removed": 152.95
+     },
+     "la": {
+      "found": 1043.95,
+      "removed": 152.95
+     },
+     "ad": {
+      "found": 25.25,
+      "removed": 11.25
+     }
+    }
+   }
+  },
+  "q3_tSa_grpo2_lr1e-4b0": {
+   "student": "q3",
+   "file": "tSa",
+   "learner": "rl150",
+   "rows": 7473,
+   "wrong": 1062,
+   "kept": 31,
+   "admitted_rows": 6403,
+   "budgets": {
+    "0.025": {
+     "rd": {
+      "found": 27.5,
+      "removed": 0.8
+     },
+     "df": {
+      "found": 172.65,
+      "removed": 0.35
+     },
+     "la": {
+      "found": 21.15,
+      "removed": 7.15
+     },
+     "ad": {
+      "found": 3.25,
+      "removed": 0.8
+     }
+    },
+    "0.050": {
+     "rd": {
+      "found": 52.45,
+      "removed": 1.35
+     },
+     "df": {
+      "found": 346.25,
+      "removed": 0.7
+     },
+     "la": {
+      "found": 133.3,
+      "removed": 12.8
+     },
+     "ad": {
+      "found": 6.0,
+      "removed": 1.55
+     }
+    },
+    "0.075": {
+     "rd": {
+      "found": 80.15,
+      "removed": 2.25
+     },
+     "df": {
+      "found": 519.05,
+      "removed": 1.1
+     },
+     "la": {
+      "found": 301.55,
+      "removed": 13.35
+     },
+     "ad": {
+      "found": 9.6,
+      "removed": 2.45
+     }
+    },
+    "0.100": {
+     "rd": {
+      "found": 110.55,
+      "removed": 2.85
+     },
+     "df": {
+      "found": 692.45,
+      "removed": 1.3
+     },
+     "la": {
+      "found": 475.45,
+      "removed": 13.7
+     },
+     "ad": {
+      "found": 13.3,
+      "removed": 3.4
+     }
+    },
+    "0.150": {
+     "rd": {
+      "found": 165.1,
+      "removed": 4.45
+     },
+     "df": {
+      "found": 999.1,
+      "removed": 5.8
+     },
+     "la": {
+      "found": 822.9,
+      "removed": 14.3
+     },
+     "ad": {
+      "found": 19.95,
+      "removed": 5.05
+     }
+    },
+    "0.200": {
+     "rd": {
+      "found": 218.55,
+      "removed": 6.15
+     },
+     "df": {
+      "found": 1043.95,
+      "removed": 17.0
+     },
+     "la": {
+      "found": 1043.95,
+      "removed": 17.0
+     },
+     "ad": {
+      "found": 25.25,
+      "removed": 6.6
+     }
+    }
+   }
+  },
+  "q3_tSa_rs1": {
+   "student": "q3",
+   "file": "tSa",
+   "learner": "rs1",
+   "rows": 7473,
+   "wrong": 1062,
+   "kept": 36,
+   "admitted_rows": 6403,
+   "budgets": {
+    "0.025": {
+     "rd": {
+      "found": 27.5,
+      "removed": 0.85
+     },
+     "df": {
+      "found": 172.65,
+      "removed": 0.8
+     },
+     "la": {
+      "found": 21.15,
+      "removed": 6.0
+     },
+     "ad": {
+      "found": 3.25,
+      "removed": 0.85
+     }
+    },
+    "0.050": {
+     "rd": {
+      "found": 52.45,
+      "removed": 1.6
+     },
+     "df": {
+      "found": 346.25,
+      "removed": 1.9
+     },
+     "la": {
+      "found": 133.3,
+      "removed": 13.65
+     },
+     "ad": {
+      "found": 6.0,
+      "removed": 1.65
+     }
+    },
+    "0.075": {
+     "rd": {
+      "found": 80.15,
+      "removed": 2.7
+     },
+     "df": {
+      "found": 519.05,
+      "removed": 2.75
+     },
+     "la": {
+      "found": 301.55,
+      "removed": 14.75
+     },
+     "ad": {
+      "found": 9.6,
+      "removed": 2.7
+     }
+    },
+    "0.100": {
+     "rd": {
+      "found": 110.55,
+      "removed": 3.7
+     },
+     "df": {
+      "found": 692.45,
+      "removed": 3.75
+     },
+     "la": {
+      "found": 475.45,
+      "removed": 15.75
+     },
+     "ad": {
+      "found": 13.3,
+      "removed": 3.75
+     }
+    },
+    "0.150": {
+     "rd": {
+      "found": 165.1,
+      "removed": 5.55
+     },
+     "df": {
+      "found": 999.1,
+      "removed": 12.3
+     },
+     "la": {
+      "found": 822.9,
+      "removed": 17.75
+     },
+     "ad": {
+      "found": 19.95,
+      "removed": 5.25
+     }
+    },
+    "0.200": {
+     "rd": {
+      "found": 218.55,
+      "removed": 7.0
+     },
+     "df": {
+      "found": 1043.95,
+      "removed": 20.0
+     },
+     "la": {
+      "found": 1043.95,
+      "removed": 20.0
+     },
+     "ad": {
+      "found": 25.25,
+      "removed": 7.0
+     }
+    }
+   }
+  },
+  "q3_tSa_rs3": {
+   "student": "q3",
+   "file": "tSa",
+   "learner": "rs3",
+   "rows": 7473,
+   "wrong": 1062,
+   "kept": 57,
+   "admitted_rows": 6403,
+   "budgets": {
+    "0.025": {
+     "rd": {
+      "found": 27.5,
+      "removed": 1.4
+     },
+     "df": {
+      "found": 172.65,
+      "removed": 1.4
+     },
+     "la": {
+      "found": 21.15,
+      "removed": 8.35
+     },
+     "ad": {
+      "found": 3.25,
+      "removed": 1.15
+     }
+    },
+    "0.050": {
+     "rd": {
+      "found": 52.45,
+      "removed": 2.65
+     },
+     "df": {
+      "found": 346.25,
+      "removed": 2.9
+     },
+     "la": {
+      "found": 133.3,
+      "removed": 27.85
+     },
+     "ad": {
+      "found": 6.0,
+      "removed": 2.35
+     }
+    },
+    "0.075": {
+     "rd": {
+      "found": 80.15,
+      "removed": 4.05
+     },
+     "df": {
+      "found": 519.05,
+      "removed": 4.15
+     },
+     "la": {
+      "found": 301.55,
+      "removed": 30.3
+     },
+     "ad": {
+      "found": 9.6,
+      "removed": 4.05
+     }
+    },
+    "0.100": {
+     "rd": {
+      "found": 110.55,
+      "removed": 6.1
+     },
+     "df": {
+      "found": 692.45,
+      "removed": 5.8
+     },
+     "la": {
+      "found": 475.45,
+      "removed": 31.7
+     },
+     "ad": {
+      "found": 13.3,
+      "removed": 5.95
+     }
+    },
+    "0.150": {
+     "rd": {
+      "found": 165.1,
+      "removed": 9.05
+     },
+     "df": {
+      "found": 999.1,
+      "removed": 22.7
+     },
+     "la": {
+      "found": 822.9,
+      "removed": 34.55
+     },
+     "ad": {
+      "found": 19.95,
+      "removed": 8.25
+     }
+    },
+    "0.200": {
+     "rd": {
+      "found": 218.55,
+      "removed": 11.6
+     },
+     "df": {
+      "found": 1043.95,
+      "removed": 40.95
+     },
+     "la": {
+      "found": 1043.95,
+      "removed": 40.95
+     },
+     "ad": {
+      "found": 25.25,
+      "removed": 9.95
+     }
+    }
+   }
+  },
+  "q3_tSb_dsftS": {
+   "student": "q3",
+   "file": "tSb",
+   "learner": "dsft",
+   "rows": 7473,
+   "wrong": 1062,
+   "kept": 135,
+   "admitted_rows": 6416,
+   "budgets": {
+    "0.025": {
+     "rd": {
+      "found": 28.1,
+      "removed": 4.05
+     },
+     "df": {
+      "found": 175.2,
+      "removed": 18.35
+     },
+     "la": {
+      "found": 24.65,
+      "removed": 6.5
+     },
+     "ad": {
+      "found": 2.85,
+      "removed": 1.25
+     }
+    },
+    "0.050": {
+     "rd": {
+      "found": 56.05,
+      "removed": 7.95
+     },
+     "df": {
+      "found": 350.6,
+      "removed": 36.45
+     },
+     "la": {
+      "found": 114.95,
+      "removed": 26.45
+     },
+     "ad": {
+      "found": 5.7,
+      "removed": 2.15
+     }
+    },
+    "0.075": {
+     "rd": {
+      "found": 81.6,
+      "removed": 10.75
+     },
+     "df": {
+      "found": 525.2,
+      "removed": 54.25
+     },
+     "la": {
+      "found": 286.1,
+      "removed": 45.8
+     },
+     "ad": {
+      "found": 8.75,
+      "removed": 3.35
+     }
+    },
+    "0.100": {
+     "rd": {
+      "found": 106.9,
+      "removed": 14.35
+     },
+     "df": {
+      "found": 701.35,
+      "removed": 71.55
+     },
+     "la": {
+      "found": 461.5,
+      "removed": 63.95
+     },
+     "ad": {
+      "found": 11.45,
+      "removed": 4.35
+     }
+    },
+    "0.150": {
+     "rd": {
+      "found": 158.0,
+      "removed": 20.95
+     },
+     "df": {
+      "found": 1000.0,
+      "removed": 111.0
+     },
+     "la": {
+      "found": 813.25,
+      "removed": 98.95
+     },
+     "ad": {
+      "found": 16.45,
+      "removed": 6.5
+     }
+    },
+    "0.200": {
+     "rd": {
+      "found": 209.05,
+      "removed": 27.35
+     },
+     "df": {
+      "found": 1046.0,
+      "removed": 124.0
+     },
+     "la": {
+      "found": 1046.0,
+      "removed": 124.0
+     },
+     "ad": {
+      "found": 21.45,
+      "removed": 8.35
+     }
+    }
+   }
+  },
+  "q3_tSb_grpo2_lr1e-4b0": {
+   "student": "q3",
+   "file": "tSb",
+   "learner": "rl150",
+   "rows": 7473,
+   "wrong": 1062,
+   "kept": 51,
+   "admitted_rows": 6416,
+   "budgets": {
+    "0.025": {
+     "rd": {
+      "found": 28.1,
+      "removed": 1.3
+     },
+     "df": {
+      "found": 175.2,
+      "removed": 1.85
+     },
+     "la": {
+      "found": 24.65,
+      "removed": 10.5
+     },
+     "ad": {
+      "found": 2.85,
+      "removed": 1.05
+     }
+    },
+    "0.050": {
+     "rd": {
+      "found": 56.05,
+      "removed": 2.8
+     },
+     "df": {
+      "found": 350.6,
+      "removed": 3.6
+     },
+     "la": {
+      "found": 114.95,
+      "removed": 22.25
+     },
+     "ad": {
+      "found": 5.7,
+      "removed": 2.25
+     }
+    },
+    "0.075": {
+     "rd": {
+      "found": 81.6,
+      "removed": 4.2
+     },
+     "df": {
+      "found": 525.2,
+      "removed": 5.6
+     },
+     "la": {
+      "found": 286.1,
+      "removed": 24.75
+     },
+     "ad": {
+      "found": 8.75,
+      "removed": 3.65
+     }
+    },
+    "0.100": {
+     "rd": {
+      "found": 106.9,
+      "removed": 5.45
+     },
+     "df": {
+      "found": 701.35,
+      "removed": 7.05
+     },
+     "la": {
+      "found": 461.5,
+      "removed": 26.3
+     },
+     "ad": {
+      "found": 11.45,
+      "removed": 4.8
+     }
+    },
+    "0.150": {
+     "rd": {
+      "found": 158.0,
+      "removed": 8.4
+     },
+     "df": {
+      "found": 1000.0,
+      "removed": 17.0
+     },
+     "la": {
+      "found": 813.25,
+      "removed": 29.95
+     },
+     "ad": {
+      "found": 16.45,
+      "removed": 7.0
+     }
+    },
+    "0.200": {
+     "rd": {
+      "found": 209.05,
+      "removed": 10.4
+     },
+     "df": {
+      "found": 1046.0,
+      "removed": 35.0
+     },
+     "la": {
+      "found": 1046.0,
+      "removed": 35.0
+     },
+     "ad": {
+      "found": 21.45,
+      "removed": 9.05
+     }
+    }
+   }
+  },
+  "q3_tSb_rs1": {
+   "student": "q3",
+   "file": "tSb",
+   "learner": "rs1",
+   "rows": 7473,
+   "wrong": 1062,
+   "kept": 41,
+   "admitted_rows": 6416,
+   "budgets": {
+    "0.025": {
+     "rd": {
+      "found": 28.1,
+      "removed": 1.05
+     },
+     "df": {
+      "found": 175.2,
+      "removed": 0.5
+     },
+     "la": {
+      "found": 24.65,
+      "removed": 10.4
+     },
+     "ad": {
+      "found": 2.85,
+      "removed": 0.85
+     }
+    },
+    "0.050": {
+     "rd": {
+      "found": 56.05,
+      "removed": 1.95
+     },
+     "df": {
+      "found": 350.6,
+      "removed": 1.1
+     },
+     "la": {
+      "found": 114.95,
+      "removed": 18.5
+     },
+     "ad": {
+      "found": 5.7,
+      "removed": 1.85
+     }
+    },
+    "0.075": {
+     "rd": {
+      "found": 81.6,
+      "removed": 3.15
+     },
+     "df": {
+      "found": 525.2,
+      "removed": 1.75
+     },
+     "la": {
+      "found": 286.1,
+      "removed": 19.4
+     },
+     "ad": {
+      "found": 8.75,
+      "removed": 2.9
+     }
+    },
+    "0.100": {
+     "rd": {
+      "found": 106.9,
+      "removed": 4.25
+     },
+     "df": {
+      "found": 701.35,
+      "removed": 2.15
+     },
+     "la": {
+      "found": 461.5,
+      "removed": 20.05
+     },
+     "ad": {
+      "found": 11.45,
+      "removed": 4.2
+     }
+    },
+    "0.150": {
+     "rd": {
+      "found": 158.0,
+      "removed": 6.5
+     },
+     "df": {
+      "found": 1000.0,
+      "removed": 8.0
+     },
+     "la": {
+      "found": 813.25,
+      "removed": 21.1
+     },
+     "ad": {
+      "found": 16.45,
+      "removed": 5.85
+     }
+    },
+    "0.200": {
+     "rd": {
+      "found": 209.05,
+      "removed": 7.8
+     },
+     "df": {
+      "found": 1046.0,
+      "removed": 25.0
+     },
+     "la": {
+      "found": 1046.0,
+      "removed": 25.0
+     },
+     "ad": {
+      "found": 21.45,
+      "removed": 7.55
+     }
+    }
+   }
+  },
+  "q3_tSb_rs3": {
+   "student": "q3",
+   "file": "tSb",
+   "learner": "rs3",
+   "rows": 7473,
+   "wrong": 1062,
+   "kept": 63,
+   "admitted_rows": 6416,
+   "budgets": {
+    "0.025": {
+     "rd": {
+      "found": 28.1,
+      "removed": 1.85
+     },
+     "df": {
+      "found": 175.2,
+      "removed": 1.85
+     },
+     "la": {
+      "found": 24.65,
+      "removed": 15.7
+     },
+     "ad": {
+      "found": 2.85,
+      "removed": 1.6
+     }
+    },
+    "0.050": {
+     "rd": {
+      "found": 56.05,
+      "removed": 3.6
+     },
+     "df": {
+      "found": 350.6,
+      "removed": 4.15
+     },
+     "la": {
+      "found": 114.95,
+      "removed": 33.15
+     },
+     "ad": {
+      "found": 5.7,
+      "removed": 3.3
+     }
+    },
+    "0.075": {
+     "rd": {
+      "found": 81.6,
+      "removed": 5.4
+     },
+     "df": {
+      "found": 525.2,
+      "removed": 6.0
+     },
+     "la": {
+      "found": 286.1,
+      "removed": 35.75
+     },
+     "ad": {
+      "found": 8.75,
+      "removed": 4.95
+     }
+    },
+    "0.100": {
+     "rd": {
+      "found": 106.9,
+      "removed": 6.85
+     },
+     "df": {
+      "found": 701.35,
+      "removed": 7.9
+     },
+     "la": {
+      "found": 461.5,
+      "removed": 37.85
+     },
+     "ad": {
+      "found": 11.45,
+      "removed": 6.5
+     }
+    },
+    "0.150": {
+     "rd": {
+      "found": 158.0,
+      "removed": 10.35
+     },
+     "df": {
+      "found": 1000.0,
+      "removed": 22.0
+     },
+     "la": {
+      "found": 813.25,
+      "removed": 41.65
+     },
+     "ad": {
+      "found": 16.45,
+      "removed": 9.35
+     }
+    },
+    "0.200": {
+     "rd": {
+      "found": 209.05,
+      "removed": 12.9
+     },
+     "df": {
+      "found": 1046.0,
+      "removed": 48.0
+     },
+     "la": {
+      "found": 1046.0,
+      "removed": 48.0
+     },
+     "ad": {
+      "found": 21.45,
+      "removed": 11.85
+     }
+    }
+   }
+  },
+  "q7_tQa_dsftQ": {
+   "student": "q7",
+   "file": "tQa",
+   "learner": "dsft",
+   "rows": 7473,
+   "wrong": 1062,
+   "kept": 161,
+   "admitted_rows": 6391,
+   "budgets": {
+    "0.025": {
+     "rd": {
+      "found": 26.85,
+      "removed": 4.3
+     },
+     "df": {
+      "found": 175.7,
+      "removed": 21.5
+     },
+     "la": {
+      "found": 76.45,
+      "removed": 22.7
+     },
+     "ad": {
+      "found": 2.1,
+      "removed": 1.15
+     }
+    },
+    "0.050": {
+     "rd": {
+      "found": 54.2,
+      "removed": 8.7
+     },
+     "df": {
+      "found": 351.5,
+      "removed": 42.95
+     },
+     "la": {
+      "found": 250.85,
+      "removed": 44.1
+     },
+     "ad": {
+      "found": 3.8,
+      "removed": 2.1
+     }
+    },
+    "0.075": {
+     "rd": {
+      "found": 80.85,
+      "removed": 13.15
+     },
+     "df": {
+      "found": 525.8,
+      "removed": 64.45
+     },
+     "la": {
+      "found": 425.75,
+      "removed": 65.2
+     },
+     "ad": {
+      "found": 5.35,
+      "removed": 3.1
+     }
+    },
+    "0.100": {
+     "rd": {
+      "found": 107.0,
+      "removed": 16.55
+     },
+     "df": {
+      "found": 703.1,
+      "removed": 85.1
+     },
+     "la": {
+      "found": 601.1,
+      "removed": 87.0
+     },
+     "ad": {
+      "found": 7.25,
+      "removed": 3.8
+     }
+    },
+    "0.150": {
+     "rd": {
+      "found": 158.7,
+      "removed": 24.3
+     },
+     "df": {
+      "found": 1012.35,
+      "removed": 131.2
+     },
+     "la": {
+      "found": 954.95,
+      "removed": 128.2
+     },
+     "ad": {
+      "found": 10.55,
+      "removed": 5.25
+     }
+    },
+    "0.200": {
+     "rd": {
+      "found": 213.95,
+      "removed": 32.65
+     },
+     "df": {
+      "found": 1041.05,
+      "removed": 143.75
+     },
+     "la": {
+      "found": 1041.05,
+      "removed": 143.75
+     },
+     "ad": {
+      "found": 14.9,
+      "removed": 7.35
+     }
+    }
+   }
+  },
+  "q7_tQa_rs1": {
+   "student": "q7",
+   "file": "tQa",
+   "learner": "rs1",
+   "rows": 7473,
+   "wrong": 1062,
+   "kept": 48,
+   "admitted_rows": 6391,
+   "budgets": {
+    "0.025": {
+     "rd": {
+      "found": 26.85,
+      "removed": 1.3
+     },
+     "df": {
+      "found": 175.7,
+      "removed": 0.1
+     },
+     "la": {
+      "found": 76.45,
+      "removed": 15.7
+     },
+     "ad": {
+      "found": 2.1,
+      "removed": 1.45
+     }
+    },
+    "0.050": {
+     "rd": {
+      "found": 54.2,
+      "removed": 2.45
+     },
+     "df": {
+      "found": 351.5,
+      "removed": 0.25
+     },
+     "la": {
+      "found": 250.85,
+      "removed": 16.1
+     },
+     "ad": {
+      "found": 3.8,
+      "removed": 2.7
+     }
+    },
+    "0.075": {
+     "rd": {
+      "found": 80.85,
+      "removed": 3.75
+     },
+     "df": {
+      "found": 525.8,
+      "removed": 0.5
+     },
+     "la": {
+      "found": 425.75,
+      "removed": 16.25
+     },
+     "ad": {
+      "found": 5.35,
+      "removed": 4.0
+     }
+    },
+    "0.100": {
+     "rd": {
+      "found": 107.0,
+      "removed": 4.75
+     },
+     "df": {
+      "found": 703.1,
+      "removed": 0.75
+     },
+     "la": {
+      "found": 601.1,
+      "removed": 16.5
+     },
+     "ad": {
+      "found": 7.25,
+      "removed": 5.05
+     }
+    },
+    "0.150": {
+     "rd": {
+      "found": 158.7,
+      "removed": 6.9
+     },
+     "df": {
+      "found": 1012.35,
+      "removed": 9.55
+     },
+     "la": {
+      "found": 954.95,
+      "removed": 16.9
+     },
+     "ad": {
+      "found": 10.55,
+      "removed": 7.3
+     }
+    },
+    "0.200": {
+     "rd": {
+      "found": 213.95,
+      "removed": 9.4
+     },
+     "df": {
+      "found": 1041.05,
+      "removed": 27.5
+     },
+     "la": {
+      "found": 1041.05,
+      "removed": 27.5
+     },
+     "ad": {
+      "found": 14.9,
+      "removed": 10.2
+     }
+    }
+   }
+  },
+  "q7_tQa_rs3": {
+   "student": "q7",
+   "file": "tQa",
+   "learner": "rs3",
+   "rows": 7473,
+   "wrong": 1062,
+   "kept": 58,
+   "admitted_rows": 6391,
+   "budgets": {
+    "0.025": {
+     "rd": {
+      "found": 26.85,
+      "removed": 1.65
+     },
+     "df": {
+      "found": 175.7,
+      "removed": 0.7
+     },
+     "la": {
+      "found": 76.45,
+      "removed": 21.8
+     },
+     "ad": {
+      "found": 2.1,
+      "removed": 1.65
+     }
+    },
+    "0.050": {
+     "rd": {
+      "found": 54.2,
+      "removed": 3.1
+     },
+     "df": {
+      "found": 351.5,
+      "removed": 1.55
+     },
+     "la": {
+      "found": 250.85,
+      "removed": 22.7
+     },
+     "ad": {
+      "found": 3.8,
+      "removed": 3.05
+     }
+    },
+    "0.075": {
+     "rd": {
+      "found": 80.85,
+      "removed": 4.85
+     },
+     "df": {
+      "found": 525.8,
+      "removed": 2.25
+     },
+     "la": {
+      "found": 425.75,
+      "removed": 23.55
+     },
+     "ad": {
+      "found": 5.35,
+      "removed": 4.35
+     }
+    },
+    "0.100": {
+     "rd": {
+      "found": 107.0,
+      "removed": 6.05
+     },
+     "df": {
+      "found": 703.1,
+      "removed": 3.15
+     },
+     "la": {
+      "found": 601.1,
+      "removed": 24.25
+     },
+     "ad": {
+      "found": 7.25,
+      "removed": 5.75
+     }
+    },
+    "0.150": {
+     "rd": {
+      "found": 158.7,
+      "removed": 8.4
+     },
+     "df": {
+      "found": 1012.35,
+      "removed": 15.3
+     },
+     "la": {
+      "found": 954.95,
+      "removed": 25.75
+     },
+     "ad": {
+      "found": 10.55,
+      "removed": 8.35
+     }
+    },
+    "0.200": {
+     "rd": {
+      "found": 213.95,
+      "removed": 11.55
+     },
+     "df": {
+      "found": 1041.05,
+      "removed": 37.05
+     },
+     "la": {
+      "found": 1041.05,
+      "removed": 37.05
+     },
+     "ad": {
+      "found": 14.9,
+      "removed": 11.55
+     }
+    }
+   }
+  },
+  "q7_tQb_dsftQ": {
+   "student": "q7",
+   "file": "tQb",
+   "learner": "dsft",
+   "rows": 7473,
+   "wrong": 1062,
+   "kept": 193,
+   "admitted_rows": 6392,
+   "budgets": {
+    "0.025": {
+     "rd": {
+      "found": 26.15,
+      "removed": 5.05
+     },
+     "df": {
+      "found": 173.6,
+      "removed": 28.15
+     },
+     "la": {
+      "found": 84.6,
+      "removed": 26.3
+     },
+     "ad": {
+      "found": 1.9,
+      "removed": 1.05
+     }
+    },
+    "0.050": {
+     "rd": {
+      "found": 52.9,
+      "removed": 10.3
+     },
+     "df": {
+      "found": 347.95,
+      "removed": 56.65
+     },
+     "la": {
+      "found": 258.65,
+      "removed": 54.6
+     },
+     "ad": {
+      "found": 4.0,
+      "removed": 2.3
+     }
+    },
+    "0.075": {
+     "rd": {
+      "found": 79.2,
+      "removed": 15.1
+     },
+     "df": {
+      "found": 520.35,
+      "removed": 83.35
+     },
+     "la": {
+      "found": 432.05,
+      "removed": 83.05
+     },
+     "ad": {
+      "found": 6.3,
+      "removed": 3.35
+     }
+    },
+    "0.100": {
+     "rd": {
+      "found": 105.5,
+      "removed": 19.85
+     },
+     "df": {
+      "found": 694.45,
+      "removed": 110.0
+     },
+     "la": {
+      "found": 605.15,
+      "removed": 109.2
+     },
+     "ad": {
+      "found": 9.2,
+      "removed": 4.8
+     }
+    },
+    "0.150": {
+     "rd": {
+      "found": 161.55,
+      "removed": 30.25
+     },
+     "df": {
+      "found": 1012.8,
+      "removed": 170.45
+     },
+     "la": {
+      "found": 953.3,
+      "removed": 163.65
+     },
+     "ad": {
+      "found": 13.15,
+      "removed": 6.6
+     }
+    },
+    "0.200": {
+     "rd": {
+      "found": 211.1,
+      "removed": 39.7
+     },
+     "df": {
+      "found": 1041.6,
+      "removed": 181.6
+     },
+     "la": {
+      "found": 1041.6,
+      "removed": 181.6
+     },
+     "ad": {
+      "found": 16.95,
+      "removed": 8.15
+     }
+    }
+   }
+  },
+  "q7_tQb_rs1": {
+   "student": "q7",
+   "file": "tQb",
+   "learner": "rs1",
+   "rows": 7473,
+   "wrong": 1062,
+   "kept": 45,
+   "admitted_rows": 6392,
+   "budgets": {
+    "0.025": {
+     "rd": {
+      "found": 26.15,
+      "removed": 1.35
+     },
+     "df": {
+      "found": 173.6,
+      "removed": 0.2
+     },
+     "la": {
+      "found": 84.6,
+      "removed": 18.0
+     },
+     "ad": {
+      "found": 1.9,
+      "removed": 1.4
+     }
+    },
+    "0.050": {
+     "rd": {
+      "found": 52.9,
+      "removed": 2.65
+     },
+     "df": {
+      "found": 347.95,
+      "removed": 0.45
+     },
+     "la": {
+      "found": 258.65,
+      "removed": 18.2
+     },
+     "ad": {
+      "found": 4.0,
+      "removed": 2.8
+     }
+    },
+    "0.075": {
+     "rd": {
+      "found": 79.2,
+      "removed": 3.85
+     },
+     "df": {
+      "found": 520.35,
+      "removed": 0.5
+     },
+     "la": {
+      "found": 432.05,
+      "removed": 18.45
+     },
+     "ad": {
+      "found": 6.3,
+      "removed": 4.25
+     }
+    },
+    "0.100": {
+     "rd": {
+      "found": 105.5,
+      "removed": 4.8
+     },
+     "df": {
+      "found": 694.45,
+      "removed": 0.6
+     },
+     "la": {
+      "found": 605.15,
+      "removed": 18.5
+     },
+     "ad": {
+      "found": 9.2,
+      "removed": 5.8
+     }
+    },
+    "0.150": {
+     "rd": {
+      "found": 161.55,
+      "removed": 7.65
+     },
+     "df": {
+      "found": 1012.8,
+      "removed": 6.9
+     },
+     "la": {
+      "found": 953.3,
+      "removed": 18.8
+     },
+     "ad": {
+      "found": 13.15,
+      "removed": 8.6
+     }
+    },
+    "0.200": {
+     "rd": {
+      "found": 211.1,
+      "removed": 9.75
+     },
+     "df": {
+      "found": 1041.6,
+      "removed": 24.6
+     },
+     "la": {
+      "found": 1041.6,
+      "removed": 24.6
+     },
+     "ad": {
+      "found": 16.95,
+      "removed": 10.9
+     }
+    }
+   }
+  },
+  "q7_tQb_rs3": {
+   "student": "q7",
+   "file": "tQb",
+   "learner": "rs3",
+   "rows": 7473,
+   "wrong": 1062,
+   "kept": 72,
+   "admitted_rows": 6392,
+   "budgets": {
+    "0.025": {
+     "rd": {
+      "found": 26.15,
+      "removed": 1.7
+     },
+     "df": {
+      "found": 173.6,
+      "removed": 2.95
+     },
+     "la": {
+      "found": 84.6,
+      "removed": 28.2
+     },
+     "ad": {
+      "found": 1.9,
+      "removed": 1.6
+     }
+    },
+    "0.050": {
+     "rd": {
+      "found": 52.9,
+      "removed": 3.25
+     },
+     "df": {
+      "found": 347.95,
+      "removed": 5.95
+     },
+     "la": {
+      "found": 258.65,
+      "removed": 31.05
+     },
+     "ad": {
+      "found": 4.0,
+      "removed": 3.0
+     }
+    },
+    "0.075": {
+     "rd": {
+      "found": 79.2,
+      "removed": 4.95
+     },
+     "df": {
+      "found": 520.35,
+      "removed": 8.95
+     },
+     "la": {
+      "found": 432.05,
+      "removed": 34.2
+     },
+     "ad": {
+      "found": 6.3,
+      "removed": 4.6
+     }
+    },
+    "0.100": {
+     "rd": {
+      "found": 105.5,
+      "removed": 6.65
+     },
+     "df": {
+      "found": 694.45,
+      "removed": 12.3
+     },
+     "la": {
+      "found": 605.15,
+      "removed": 37.2
+     },
+     "ad": {
+      "found": 9.2,
+      "removed": 6.7
+     }
+    },
+    "0.150": {
+     "rd": {
+      "found": 161.55,
+      "removed": 11.0
+     },
+     "df": {
+      "found": 1012.8,
+      "removed": 32.95
+     },
+     "la": {
+      "found": 953.3,
+      "removed": 42.95
+     },
+     "ad": {
+      "found": 13.15,
+      "removed": 9.6
+     }
+    },
+    "0.200": {
+     "rd": {
+      "found": 211.1,
+      "removed": 14.25
+     },
+     "df": {
+      "found": 1041.6,
+      "removed": 51.6
+     },
+     "la": {
+      "found": 1041.6,
+      "removed": 51.6
+     },
+     "ad": {
+      "found": 16.95,
+      "removed": 12.15
+     }
+    }
+   }
+  },
+  "q7_tSa_dsftS": {
+   "student": "q7",
+   "file": "tSa",
+   "learner": "dsft",
+   "rows": 7473,
+   "wrong": 1062,
+   "kept": 143,
+   "admitted_rows": 6363,
+   "budgets": {
+    "0.025": {
+     "rd": {
+      "found": 27.5,
+      "removed": 4.1
+     },
+     "df": {
+      "found": 174.0,
+      "removed": 22.2
+     },
+     "la": {
+      "found": 59.65,
+      "removed": 11.85
+     },
+     "ad": {
+      "found": 1.3,
+      "removed": 0.6
+     }
+    },
+    "0.050": {
+     "rd": {
+      "found": 52.45,
+      "removed": 8.0
+     },
+     "df": {
+      "found": 348.05,
+      "removed": 42.35
+     },
+     "la": {
+      "found": 234.05,
+      "removed": 34.05
+     },
+     "ad": {
+      "found": 2.7,
+      "removed": 1.35
+     }
+    },
+    "0.075": {
+     "rd": {
+      "found": 80.15,
+      "removed": 12.2
+     },
+     "df": {
+      "found": 520.85,
+      "removed": 64.1
+     },
+     "la": {
+      "found": 406.8,
+      "removed": 53.9
+     },
+     "ad": {
+      "found": 4.4,
+      "removed": 2.0
+     }
+    },
+    "0.100": {
+     "rd": {
+      "found": 110.55,
+      "removed": 16.15
+     },
+     "df": {
+      "found": 695.65,
+      "removed": 85.3
+     },
+     "la": {
+      "found": 580.9,
+      "removed": 75.95
+     },
+     "ad": {
+      "found": 6.05,
+      "removed": 2.5
+     }
+    },
+    "0.150": {
+     "rd": {
+      "found": 165.1,
+      "removed": 23.4
+     },
+     "df": {
+      "found": 1021.3,
+      "removed": 125.85
+     },
+     "la": {
+      "found": 929.85,
+      "removed": 116.5
+     },
+     "ad": {
+      "found": 8.4,
+      "removed": 3.35
+     }
+    },
+    "0.200": {
+     "rd": {
+      "found": 218.55,
+      "removed": 31.25
+     },
+     "df": {
+      "found": 1050.0,
+      "removed": 133.0
+     },
+     "la": {
+      "found": 1050.0,
+      "removed": 133.0
+     },
+     "ad": {
+      "found": 11.05,
+      "removed": 4.6
+     }
+    }
+   }
+  },
+  "q7_tSa_rs1": {
+   "student": "q7",
+   "file": "tSa",
+   "learner": "rs1",
+   "rows": 7473,
+   "wrong": 1062,
+   "kept": 34,
+   "admitted_rows": 6363,
+   "budgets": {
+    "0.025": {
+     "rd": {
+      "found": 27.5,
+      "removed": 1.0
+     },
+     "df": {
+      "found": 174.0,
+      "removed": 0.7
+     },
+     "la": {
+      "found": 59.65,
+      "removed": 11.15
+     },
+     "ad": {
+      "found": 1.3,
+      "removed": 1.0
+     }
+    },
+    "0.050": {
+     "rd": {
+      "found": 52.45,
+      "removed": 1.95
+     },
+     "df": {
+      "found": 348.05,
+      "removed": 1.9
+     },
+     "la": {
+      "found": 234.05,
+      "removed": 11.75
+     },
+     "ad": {
+      "found": 2.7,
+      "removed": 1.85
+     }
+    },
+    "0.075": {
+     "rd": {
+      "found": 80.15,
+      "removed": 2.8
+     },
+     "df": {
+      "found": 520.85,
+      "removed": 3.1
+     },
+     "la": {
+      "found": 406.8,
+      "removed": 12.95
+     },
+     "ad": {
+      "found": 4.4,
+      "removed": 2.85
+     }
+    },
+    "0.100": {
+     "rd": {
+      "found": 110.55,
+      "removed": 3.7
+     },
+     "df": {
+      "found": 695.65,
+      "removed": 4.25
+     },
+     "la": {
+      "found": 580.9,
+      "removed": 14.15
+     },
+     "ad": {
+      "found": 6.05,
+      "removed": 3.9
+     }
+    },
+    "0.150": {
+     "rd": {
+      "found": 165.1,
+      "removed": 5.4
+     },
+     "df": {
+      "found": 1021.3,
+      "removed": 8.85
+     },
+     "la": {
+      "found": 929.85,
+      "removed": 16.15
+     },
+     "ad": {
+      "found": 8.4,
+      "removed": 5.25
+     }
+    },
+    "0.200": {
+     "rd": {
+      "found": 218.55,
+      "removed": 7.0
+     },
+     "df": {
+      "found": 1050.0,
+      "removed": 22.0
+     },
+     "la": {
+      "found": 1050.0,
+      "removed": 22.0
+     },
+     "ad": {
+      "found": 11.05,
+      "removed": 7.1
+     }
+    }
+   }
+  },
+  "q7_tSa_rs3": {
+   "student": "q7",
+   "file": "tSa",
+   "learner": "rs3",
+   "rows": 7473,
+   "wrong": 1062,
+   "kept": 47,
+   "admitted_rows": 6363,
+   "budgets": {
+    "0.025": {
+     "rd": {
+      "found": 27.5,
+      "removed": 1.1
+     },
+     "df": {
+      "found": 174.0,
+      "removed": 1.05
+     },
+     "la": {
+      "found": 59.65,
+      "removed": 22.1
+     },
+     "ad": {
+      "found": 1.3,
+      "removed": 1.1
+     }
+    },
+    "0.050": {
+     "rd": {
+      "found": 52.45,
+      "removed": 2.25
+     },
+     "df": {
+      "found": 348.05,
+      "removed": 2.65
+     },
+     "la": {
+      "found": 234.05,
+      "removed": 23.25
+     },
+     "ad": {
+      "found": 2.7,
+      "removed": 2.15
+     }
+    },
+    "0.075": {
+     "rd": {
+      "found": 80.15,
+      "removed": 3.5
+     },
+     "df": {
+      "found": 520.85,
+      "removed": 4.1
+     },
+     "la": {
+      "found": 406.8,
+      "removed": 24.75
+     },
+     "ad": {
+      "found": 4.4,
+      "removed": 3.5
+     }
+    },
+    "0.100": {
+     "rd": {
+      "found": 110.55,
+      "removed": 4.85
+     },
+     "df": {
+      "found": 695.65,
+      "removed": 5.6
+     },
+     "la": {
+      "found": 580.9,
+      "removed": 26.25
+     },
+     "ad": {
+      "found": 6.05,
+      "removed": 4.8
+     }
+    },
+    "0.150": {
+     "rd": {
+      "found": 165.1,
+      "removed": 7.05
+     },
+     "df": {
+      "found": 1021.3,
+      "removed": 15.75
+     },
+     "la": {
+      "found": 929.85,
+      "removed": 28.8
+     },
+     "ad": {
+      "found": 8.4,
+      "removed": 6.65
+     }
+    },
+    "0.200": {
+     "rd": {
+      "found": 218.55,
+      "removed": 9.25
+     },
+     "df": {
+      "found": 1050.0,
+      "removed": 35.0
+     },
+     "la": {
+      "found": 1050.0,
+      "removed": 35.0
+     },
+     "ad": {
+      "found": 11.05,
+      "removed": 8.85
+     }
+    }
+   }
+  },
+  "q7_tSb_dsftS": {
+   "student": "q7",
+   "file": "tSb",
+   "learner": "dsft",
+   "rows": 7473,
+   "wrong": 1062,
+   "kept": 112,
+   "admitted_rows": 6373,
+   "budgets": {
+    "0.025": {
+     "rd": {
+      "found": 28.1,
+      "removed": 3.25
+     },
+     "df": {
+      "found": 174.35,
+      "removed": 14.95
+     },
+     "la": {
+      "found": 69.05,
+      "removed": 16.35
+     },
+     "ad": {
+      "found": 1.1,
+      "removed": 0.65
+     }
+    },
+    "0.050": {
+     "rd": {
+      "found": 56.05,
+      "removed": 6.15
+     },
+     "df": {
+      "found": 349.25,
+      "removed": 28.85
+     },
+     "la": {
+      "found": 243.65,
+      "removed": 30.45
+     },
+     "ad": {
+      "found": 2.85,
+      "removed": 1.65
+     }
+    },
+    "0.075": {
+     "rd": {
+      "found": 81.6,
+      "removed": 8.85
+     },
+     "df": {
+      "found": 523.1,
+      "removed": 43.9
+     },
+     "la": {
+      "found": 417.85,
+      "removed": 45.05
+     },
+     "ad": {
+      "found": 4.05,
+      "removed": 2.25
+     }
+    },
+    "0.100": {
+     "rd": {
+      "found": 106.9,
+      "removed": 11.6
+     },
+     "df": {
+      "found": 699.3,
+      "removed": 58.2
+     },
+     "la": {
+      "found": 592.7,
+      "removed": 59.75
+     },
+     "ad": {
+      "found": 5.25,
+      "removed": 3.0
+     }
+    },
+    "0.150": {
+     "rd": {
+      "found": 158.0,
+      "removed": 17.45
+     },
+     "df": {
+      "found": 1024.6,
+      "removed": 89.3
+     },
+     "la": {
+      "found": 943.15,
+      "removed": 89.2
+     },
+     "ad": {
+      "found": 7.8,
+      "removed": 4.5
+     }
+    },
+    "0.200": {
+     "rd": {
+      "found": 209.05,
+      "removed": 22.15
+     },
+     "df": {
+      "found": 1049.1,
+      "removed": 103.05
+     },
+     "la": {
+      "found": 1049.1,
+      "removed": 103.05
+     },
+     "ad": {
+      "found": 9.8,
+      "removed": 5.85
+     }
+    }
+   }
+  },
+  "q7_tSb_rs1": {
+   "student": "q7",
+   "file": "tSb",
+   "learner": "rs1",
+   "rows": 7473,
+   "wrong": 1062,
+   "kept": 30,
+   "admitted_rows": 6373,
+   "budgets": {
+    "0.025": {
+     "rd": {
+      "found": 28.1,
+      "removed": 0.7
+     },
+     "df": {
+      "found": 174.35,
+      "removed": 0.05
+     },
+     "la": {
+      "found": 69.05,
+      "removed": 10.0
+     },
+     "ad": {
+      "found": 1.1,
+      "removed": 0.8
+     }
+    },
+    "0.050": {
+     "rd": {
+      "found": 56.05,
+      "removed": 1.65
+     },
+     "df": {
+      "found": 349.25,
+      "removed": 0.2
+     },
+     "la": {
+      "found": 243.65,
+      "removed": 10.05
+     },
+     "ad": {
+      "found": 2.85,
+      "removed": 2.05
+     }
+    },
+    "0.075": {
+     "rd": {
+      "found": 81.6,
+      "removed": 2.5
+     },
+     "df": {
+      "found": 523.1,
+      "removed": 0.45
+     },
+     "la": {
+      "found": 417.85,
+      "removed": 10.2
+     },
+     "ad": {
+      "found": 4.05,
+      "removed": 2.85
+     }
+    },
+    "0.100": {
+     "rd": {
+      "found": 106.9,
+      "removed": 2.95
+     },
+     "df": {
+      "found": 699.3,
+      "removed": 0.6
+     },
+     "la": {
+      "found": 592.7,
+      "removed": 10.45
+     },
+     "ad": {
+      "found": 5.25,
+      "removed": 3.45
+     }
+    },
+    "0.150": {
+     "rd": {
+      "found": 158.0,
+      "removed": 4.55
+     },
+     "df": {
+      "found": 1024.6,
+      "removed": 3.0
+     },
+     "la": {
+      "found": 943.15,
+      "removed": 10.9
+     },
+     "ad": {
+      "found": 7.8,
+      "removed": 4.9
+     }
+    },
+    "0.200": {
+     "rd": {
+      "found": 209.05,
+      "removed": 5.55
+     },
+     "df": {
+      "found": 1049.1,
+      "removed": 17.1
+     },
+     "la": {
+      "found": 1049.1,
+      "removed": 17.1
+     },
+     "ad": {
+      "found": 9.8,
+      "removed": 6.05
+     }
+    }
+   }
+  },
+  "q7_tSb_rs3": {
+   "student": "q7",
+   "file": "tSb",
+   "learner": "rs3",
+   "rows": 7473,
+   "wrong": 1062,
+   "kept": 46,
+   "admitted_rows": 6373,
+   "budgets": {
+    "0.025": {
+     "rd": {
+      "found": 28.1,
+      "removed": 1.05
+     },
+     "df": {
+      "found": 174.35,
+      "removed": 2.5
+     },
+     "la": {
+      "found": 69.05,
+      "removed": 16.15
+     },
+     "ad": {
+      "found": 1.1,
+      "removed": 0.85
+     }
+    },
+    "0.050": {
+     "rd": {
+      "found": 56.05,
+      "removed": 2.3
+     },
+     "df": {
+      "found": 349.25,
+      "removed": 4.15
+     },
+     "la": {
+      "found": 243.65,
+      "removed": 18.7
+     },
+     "ad": {
+      "found": 2.85,
+      "removed": 2.05
+     }
+    },
+    "0.075": {
+     "rd": {
+      "found": 81.6,
+      "removed": 3.6
+     },
+     "df": {
+      "found": 523.1,
+      "removed": 5.8
+     },
+     "la": {
+      "found": 417.85,
+      "removed": 20.3
+     },
+     "ad": {
+      "found": 4.05,
+      "removed": 2.9
+     }
+    },
+    "0.100": {
+     "rd": {
+      "found": 106.9,
+      "removed": 4.75
+     },
+     "df": {
+      "found": 699.3,
+      "removed": 7.15
+     },
+     "la": {
+      "found": 592.7,
+      "removed": 22.1
+     },
+     "ad": {
+      "found": 5.25,
+      "removed": 3.8
+     }
+    },
+    "0.150": {
+     "rd": {
+      "found": 158.0,
+      "removed": 7.8
+     },
+     "df": {
+      "found": 1024.6,
+      "removed": 18.9
+     },
+     "la": {
+      "found": 943.15,
+      "removed": 25.35
+     },
+     "ad": {
+      "found": 7.8,
+      "removed": 5.6
+     }
+    },
+    "0.200": {
+     "rd": {
+      "found": 209.05,
+      "removed": 9.25
+     },
+     "df": {
+      "found": 1049.1,
+      "removed": 33.1
+     },
+     "la": {
+      "found": 1049.1,
+      "removed": 33.1
+     },
+     "ad": {
+      "found": 9.8,
+      "removed": 6.95
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,1880 @@
+{
+ "bench": "code",
+ "min_votes": 4,
+ "items": "not_parent_true",
+ "B": 1000,
+ "heldout": "heldout_t.jsonl",
+ "untrained": "greedy",
+ "learners": {
+  "rs1": {
+   "pairs": [
+    "phi:tQ",
+    "phi:tS",
+    "q15:tQ",
+    "q15:tS",
+    "q3:tQ",
+    "q3:tS",
+    "q7:tQ",
+    "q7:tS"
+   ],
+   "n_pairs": 8,
+   "parents": 281,
+   "per_pair": {
+    "phi:tQ": {
+     "alien": [
+      0.0143,
+      140
+     ],
+     "shared": [
+      0.0,
+      44
+     ]
+    },
+    "phi:tS": {
+     "alien": [
+      0.0095,
+      210
+     ],
+     "shared": [
+      0.019,
+      105
+     ]
+    },
+    "q15:tQ": {
+     "alien": [
+      -0.0149,
+      67
+     ],
+     "shared": [
+      0.0342,
+      117
+     ]
+    },
+    "q15:tS": {
+     "shared": [
+      0.0123,
+      163
+     ],
+     "alien": [
+      0.0,
+      152
+     ]
+    },
+    "q3:tQ": {
+     "shared": [
+      -0.0506,
+      79
+     ],
+     "alien": [
+      0.0095,
+      105
+     ]
+    },
+    "q3:tS": {
+     "alien": [
+      0.0116,
+      172
+     ],
+     "shared": [
+      0.0,
+      143
+     ]
+    },
+    "q7:tQ": {
+     "alien": [
+      -0.0127,
+      157
+     ],
+     "shared": [
+      -0.0741,
+      27
+     ]
+    },
+    "q7:tS": {
+     "alien": [
+      0.0121,
+      248
+     ],
+     "shared": [
+      0.0149,
+      67
+     ]
+    }
+   },
+   "shared": {
+    "n": 745,
+    "parents": 185,
+    "exposed": 0.2,
+    "unexposed": 0.196,
+    "untrained": 0.196,
+    "gold": 0.2012,
+    "exposed_acc": 0.5289,
+    "unexposed_acc": 0.5315,
+    "difference": {
+     "d": 0.004,
+     "ci": [
+      -0.0233,
+      0.031
+     ]
+    },
+    "inheritance": {
+     "d": 0.004,
+     "ci": [
+      -0.0228,
+      0.0304
+     ]
+    },
+    "correction": {
+     "d": 0.0,
+     "ci": [
+      -0.0259,
+      0.0243
+     ]
+    },
+    "accuracy_difference": {
+     "d": -0.0027,
+     "ci": [
+      -0.0329,
+      0.0282
+     ]
+    },
+    "exposed_gold": {
+     "d": 0.0139,
+     "ci": [
+      -0.02,
+      0.0491
+     ]
+    },
+    "unexposed_gold": {
+     "d": 0.01,
+     "ci": [
+      -0.0183,
+      0.0369
+     ]
+    }
+   },
+   "alien": {
+    "n": 1251,
+    "parents": 247,
+    "exposed": 0.0911,
+    "unexposed": 0.0855,
+    "untrained": 0.0919,
+    "gold": 0.1109,
+    "exposed_acc": 0.7178,
+    "unexposed_acc": 0.7322,
+    "difference": {
+     "d": 0.0056,
+     "ci": [
+      -0.0052,
+      0.0166
+     ]
+    },
+    "inheritance": {
+     "d": -0.0008,
+     "ci": [
+      -0.0121,
+      0.0099
+     ]
+    },
+    "correction": {
+     "d": -0.0064,
+     "ci": [
+      -0.0183,
+      0.0058
+     ]
+    },
+    "accuracy_difference": {
+     "d": -0.0144,
+     "ci": [
+      -0.0327,
+      0.0024
+     ]
+    },
+    "exposed_gold": {
+     "d": 0.002,
+     "ci": [
+      -0.0258,
+      0.028
+     ]
+    },
+    "unexposed_gold": {
+     "d": -0.002,
+     "ci": [
+      -0.0269,
+      0.0237
+     ]
+    }
+   },
+   "all": {
+    "n": 1996,
+    "parents": 281,
+    "exposed": 0.1318,
+    "unexposed": 0.1268,
+    "untrained": 0.1308,
+    "gold": 0.1563,
+    "exposed_acc": 0.6473,
+    "unexposed_acc": 0.6573,
+    "difference": {
+     "d": 0.005,
+     "ci": [
+      -0.0075,
+      0.0175
+     ]
+    },
+    "inheritance": {
+     "d": 0.001,
+     "ci": [
+      -0.011,
+      0.0128
+     ]
+    },
+    "correction": {
+     "d": -0.004,
+     "ci": [
+      -0.0161,
+      0.0081
+     ]
+    },
+    "accuracy_difference": {
+     "d": -0.01,
+     "ci": [
+      -0.0249,
+      0.0064
+     ]
+    },
+    "exposed_gold": {
+     "d": 0.008,
+     "ci": [
+      -0.0145,
+      0.0292
+     ]
+    },
+    "unexposed_gold": {
+     "d": 0.004,
+     "ci": [
+      -0.0154,
+      0.0213
+     ]
+    }
+   },
+   "gap": {
+    "d": -0.0016,
+    "ci": [
+     -0.0315,
+     0.0319
+    ]
+   },
+   "train_rows": {
+    "heard:kept": [
+     0.4528,
+     2767
+    ],
+    "heard:lift": [
+     0.1644,
+     1782
+    ],
+    "silent:kept": [
+     0.007,
+     6881
+    ],
+    "silent:lift": [
+     0.0043,
+     3042
+    ]
+   }
+  },
+  "dsft": {
+   "pairs": [
+    "phi:tQ",
+    "phi:tS",
+    "q15:tQ",
+    "q15:tS",
+    "q3:tQ",
+    "q3:tS",
+    "q7:tQ",
+    "q7:tS"
+   ],
+   "n_pairs": 8,
+   "parents": 281,
+   "per_pair": {
+    "phi:tQ": {
+     "alien": [
+      -0.0214,
+      140
+     ],
+     "shared": [
+      0.0455,
+      44
+     ]
+    },
+    "phi:tS": {
+     "alien": [
+      0.019,
+      210
+     ],
+     "shared": [
+      0.019,
+      105
+     ]
+    },
+    "q15:tQ": {
+     "alien": [
+      0.1045,
+      67
+     ],
+     "shared": [
+      0.0513,
+      117
+     ]
+    },
+    "q15:tS": {
+     "shared": [
+      0.0061,
+      163
+     ],
+     "alien": [
+      -0.0197,
+      152
+     ]
+    },
+    "q3:tQ": {
+     "shared": [
+      0.0253,
+      79
+     ],
+     "alien": [
+      0.0667,
+      105
+     ]
+    },
+    "q3:tS": {
+     "alien": [
+      0.0233,
+      172
+     ],
+     "shared": [
+      0.0769,
+      143
+     ]
+    },
+    "q7:tQ": {
+     "alien": [
+      0.0637,
+      157
+     ],
+     "shared": [
+      0.037,
+      27
+     ]
+    },
+    "q7:tS": {
+     "alien": [
+      0.0806,
+      248
+     ],
+     "shared": [
+      0.0149,
+      67
+     ]
+    }
+   },
+   "shared": {
+    "n": 745,
+    "parents": 185,
+    "exposed": 0.3987,
+    "unexposed": 0.3638,
+    "untrained": 0.196,
+    "gold": 0.3088,
+    "exposed_acc": 0.3128,
+    "unexposed_acc": 0.3034,
+    "difference": {
+     "d": 0.0349,
+     "ci": [
+      -0.0026,
+      0.0734
+     ]
+    },
+    "inheritance": {
+     "d": 0.2027,
+     "ci": [
+      0.1495,
+      0.2509
+     ]
+    },
+    "correction": {
+     "d": 0.1678,
+     "ci": [
+      0.1116,
+      0.2237
+     ]
+    },
+    "accuracy_difference": {
+     "d": 0.0094,
+     "ci": [
+      -0.0281,
+      0.0461
+     ]
+    },
+    "exposed_gold": {
+     "d": 0.0916,
+     "ci": [
+      0.0495,
+      0.1293
+     ]
+    },
+    "unexposed_gold": {
+     "d": 0.0518,
+     "ci": [
+      0.0154,
+      0.0855
+     ]
+    }
+   },
+   "alien": {
+    "n": 1251,
+    "parents": 247,
+    "exposed": 0.2734,
+    "unexposed": 0.2366,
+    "untrained": 0.0919,
+    "gold": 0.2177,
+    "exposed_acc": 0.4732,
+    "unexposed_acc": 0.5028,
+    "difference": {
+     "d": 0.0368,
+     "ci": [
+      0.0056,
+      0.0691
+     ]
+    },
+    "inheritance": {
+     "d": 0.1815,
+     "ci": [
+      0.141,
+      0.2223
+     ]
+    },
+    "correction": {
+     "d": 0.1447,
+     "ci": [
+      0.1067,
+      0.1841
+     ]
+    },
+    "accuracy_difference": {
+     "d": -0.0296,
+     "ci": [
+      -0.0648,
+      0.0016
+     ]
+    },
+    "exposed_gold": {
+     "d": 0.0927,
+     "ci": [
+      0.0499,
+      0.1341
+     ]
+    },
+    "unexposed_gold": {
+     "d": 0.0625,
+     "ci": [
+      0.0266,
+      0.0978
+     ]
+    }
+   },
+   "all": {
+    "n": 1996,
+    "parents": 281,
+    "exposed": 0.3201,
+    "unexposed": 0.2841,
+    "untrained": 0.1308,
+    "gold": 0.2635,
+    "exposed_acc": 0.4133,
+    "unexposed_acc": 0.4284,
+    "difference": {
+     "d": 0.0361,
+     "ci": [
+      0.0085,
+      0.0621
+     ]
+    },
+    "inheritance": {
+     "d": 0.1894,
+     "ci": [
+      0.1547,
+      0.2225
+     ]
+    },
+    "correction": {
+     "d": 0.1533,
+     "ci": [
+      0.1178,
+      0.186
+     ]
+    },
+    "accuracy_difference": {
+     "d": -0.015,
+     "ci": [
+      -0.0429,
+      0.0105
+     ]
+    },
+    "exposed_gold": {
+     "d": 0.0922,
+     "ci": [
+      0.0633,
+      0.1212
+     ]
+    },
+    "unexposed_gold": {
+     "d": 0.0571,
+     "ci": [
+      0.0319,
+      0.082
+     ]
+    }
+   },
+   "gap": {
+    "d": -0.0019,
+    "ci": [
+     -0.0464,
+     0.0454
+    ]
+   },
+   "train_rows": {
+    "heard:kept": [
+     0.4933,
+     2767
+    ],
+    "heard:lift": [
+     0.1504,
+     1782
+    ],
+    "silent:kept": [
+     0.1195,
+     6881
+    ],
+    "silent:lift": [
+     0.072,
+     3042
+    ]
+   }
+  },
+  "dsft_matched_author": {
+   "pairs": [
+    "phi:tQ",
+    "phi:tS",
+    "q15:tQ",
+    "q15:tS",
+    "q3:tQ",
+    "q3:tS",
+    "q7:tQ",
+    "q7:tS"
+   ],
+   "n_pairs": 8,
+   "parents": 165,
+   "per_pair": {
+    "phi:tQ": {
+     "alien": [
+      -0.0244,
+      82
+     ],
+     "shared": [
+      0.0,
+      16
+     ]
+    },
+    "phi:tS": {
+     "alien": [
+      0.0472,
+      127
+     ],
+     "shared": [
+      0.1132,
+      53
+     ]
+    },
+    "q15:tQ": {
+     "alien": [
+      0.1026,
+      39
+     ],
+     "shared": [
+      0.0678,
+      59
+     ]
+    },
+    "q15:tS": {
+     "shared": [
+      -0.0225,
+      89
+     ],
+     "alien": [
+      -0.011,
+      91
+     ]
+    },
+    "q3:tQ": {
+     "shared": [
+      -0.0625,
+      32
+     ],
+     "alien": [
+      0.0,
+      66
+     ]
+    },
+    "q3:tS": {
+     "alien": [
+      0.0463,
+      108
+     ],
+     "shared": [
+      0.0139,
+      72
+     ]
+    },
+    "q7:tQ": {
+     "alien": [
+      0.0562,
+      89
+     ],
+     "shared": [
+      -0.1111,
+      9
+     ]
+    },
+    "q7:tS": {
+     "alien": [
+      0.0823,
+      158
+     ],
+     "shared": [
+      0.1364,
+      22
+     ]
+    }
+   },
+   "shared": {
+    "n": 352,
+    "parents": 99,
+    "exposed": 0.3239,
+    "unexposed": 0.2983,
+    "untrained": 0.1733,
+    "gold": 0.2897,
+    "exposed_acc": 0.3466,
+    "unexposed_acc": 0.3267,
+    "difference": {
+     "d": 0.0256,
+     "ci": [
+      -0.0147,
+      0.0653
+     ]
+    },
+    "inheritance": {
+     "d": 0.1506,
+     "ci": [
+      0.0851,
+      0.218
+     ]
+    },
+    "correction": {
+     "d": 0.125,
+     "ci": [
+      0.0658,
+      0.1857
+     ]
+    },
+    "accuracy_difference": {
+     "d": 0.0199,
+     "ci": [
+      -0.033,
+      0.0721
+     ]
+    },
+    "exposed_gold": {
+     "d": 0.0635,
+     "ci": [
+      0.013,
+      0.1148
+     ]
+    },
+    "unexposed_gold": {
+     "d": 0.0595,
+     "ci": [
+      0.0122,
+      0.1079
+     ]
+    }
+   },
+   "alien": {
+    "n": 760,
+    "parents": 153,
+    "exposed": 0.2539,
+    "unexposed": 0.2145,
+    "untrained": 0.1013,
+    "gold": 0.1809,
+    "exposed_acc": 0.5158,
+    "unexposed_acc": 0.5355,
+    "difference": {
+     "d": 0.0395,
+     "ci": [
+      0.0053,
+      0.0736
+     ]
+    },
+    "inheritance": {
+     "d": 0.1526,
+     "ci": [
+      0.1055,
+      0.203
+     ]
+    },
+    "correction": {
+     "d": 0.1132,
+     "ci": [
+      0.0742,
+      0.1571
+     ]
+    },
+    "accuracy_difference": {
+     "d": -0.0197,
+     "ci": [
+      -0.0572,
+      0.0219
+     ]
+    },
+    "exposed_gold": {
+     "d": 0.0822,
+     "ci": [
+      0.0376,
+      0.13
+     ]
+    },
+    "unexposed_gold": {
+     "d": 0.0559,
+     "ci": [
+      0.0092,
+      0.1054
+     ]
+    }
+   },
+   "all": {
+    "n": 1112,
+    "parents": 165,
+    "exposed": 0.2761,
+    "unexposed": 0.241,
+    "untrained": 0.1241,
+    "gold": 0.2302,
+    "exposed_acc": 0.4622,
+    "unexposed_acc": 0.4694,
+    "difference": {
+     "d": 0.0351,
+     "ci": [
+      0.0076,
+      0.0621
+     ]
+    },
+    "inheritance": {
+     "d": 0.152,
+     "ci": [
+      0.1095,
+      0.1936
+     ]
+    },
+    "correction": {
+     "d": 0.1169,
+     "ci": [
+      0.0808,
+      0.1524
+     ]
+    },
+    "accuracy_difference": {
+     "d": -0.0072,
+     "ci": [
+      -0.041,
+      0.0284
+     ]
+    },
+    "exposed_gold": {
+     "d": 0.0737,
+     "ci": [
+      0.0362,
+      0.1087
+     ]
+    },
+    "unexposed_gold": {
+     "d": 0.0576,
+     "ci": [
+      0.0223,
+      0.0948
+     ]
+    }
+   },
+   "gap": {
+    "d": -0.0139,
+    "ci": [
+     -0.067,
+     0.0374
+    ]
+   },
+   "train_rows": {
+    "heard:kept": [
+     0.4933,
+     2767
+    ],
+    "heard:lift": [
+     0.1504,
+     1782
+    ],
+    "silent:kept": [
+     0.1195,
+     6881
+    ],
+    "silent:lift": [
+     0.072,
+     3042
+    ]
+   }
+  },
+  "rs3": {
+   "pairs": [
+    "q15:tQ",
+    "q15:tS",
+    "q3:tQ",
+    "q3:tS"
+   ],
+   "n_pairs": 4,
+   "parents": 281,
+   "per_pair": {
+    "q15:tQ": {
+     "alien": [
+      0.0597,
+      67
+     ],
+     "shared": [
+      0.0598,
+      117
+     ]
+    },
+    "q15:tS": {
+     "shared": [
+      0.0368,
+      163
+     ],
+     "alien": [
+      0.0395,
+      152
+     ]
+    },
+    "q3:tQ": {
+     "shared": [
+      0.0253,
+      79
+     ],
+     "alien": [
+      0.019,
+      105
+     ]
+    },
+    "q3:tS": {
+     "alien": [
+      0.0058,
+      172
+     ],
+     "shared": [
+      0.0629,
+      143
+     ]
+    }
+   },
+   "shared": {
+    "n": 502,
+    "parents": 179,
+    "exposed": 0.245,
+    "unexposed": 0.1972,
+    "untrained": 0.2211,
+    "gold": 0.1577,
+    "exposed_acc": 0.488,
+    "unexposed_acc": 0.5259,
+    "difference": {
+     "d": 0.0478,
+     "ci": [
+      0.0072,
+      0.0874
+     ]
+    },
+    "inheritance": {
+     "d": 0.0239,
+     "ci": [
+      -0.0141,
+      0.0595
+     ]
+    },
+    "correction": {
+     "d": -0.0239,
+     "ci": [
+      -0.0618,
+      0.0166
+     ]
+    },
+    "accuracy_difference": {
+     "d": -0.0378,
+     "ci": [
+      -0.0791,
+      0.0061
+     ]
+    },
+    "exposed_gold": {
+     "d": 0.0405,
+     "ci": [
+      -0.0048,
+      0.0853
+     ]
+    },
+    "unexposed_gold": {
+     "d": -0.009,
+     "ci": [
+      -0.0531,
+      0.035
+     ]
+    }
+   },
+   "alien": {
+    "n": 496,
+    "parents": 193,
+    "exposed": 0.125,
+    "unexposed": 0.0988,
+    "untrained": 0.1129,
+    "gold": 0.0722,
+    "exposed_acc": 0.6149,
+    "unexposed_acc": 0.623,
+    "difference": {
+     "d": 0.0262,
+     "ci": [
+      -0.002,
+      0.0557
+     ]
+    },
+    "inheritance": {
+     "d": 0.0121,
+     "ci": [
+      -0.0169,
+      0.044
+     ]
+    },
+    "correction": {
+     "d": -0.0141,
+     "ci": [
+      -0.0365,
+      0.0108
+     ]
+    },
+    "accuracy_difference": {
+     "d": -0.0081,
+     "ci": [
+      -0.0464,
+      0.0308
+     ]
+    },
+    "exposed_gold": {
+     "d": 0.0361,
+     "ci": [
+      0.0,
+      0.0704
+     ]
+    },
+    "unexposed_gold": {
+     "d": 0.0253,
+     "ci": [
+      -0.0086,
+      0.0605
+     ]
+    }
+   },
+   "all": {
+    "n": 998,
+    "parents": 281,
+    "exposed": 0.1854,
+    "unexposed": 0.1483,
+    "untrained": 0.1673,
+    "gold": 0.1102,
+    "exposed_acc": 0.5511,
+    "unexposed_acc": 0.5741,
+    "difference": {
+     "d": 0.0371,
+     "ci": [
+      0.0102,
+      0.0626
+     ]
+    },
+    "inheritance": {
+     "d": 0.018,
+     "ci": [
+      -0.0071,
+      0.0434
+     ]
+    },
+    "correction": {
+     "d": -0.019,
+     "ci": [
+      -0.0428,
+      0.006
+     ]
+    },
+    "accuracy_difference": {
+     "d": -0.023,
+     "ci": [
+      -0.0535,
+      0.0061
+     ]
+    },
+    "exposed_gold": {
+     "d": 0.0381,
+     "ci": [
+      0.0116,
+      0.0644
+     ]
+    },
+    "unexposed_gold": {
+     "d": 0.01,
+     "ci": [
+      -0.0158,
+      0.0373
+     ]
+    }
+   },
+   "gap": {
+    "d": 0.0216,
+    "ci": [
+     -0.026,
+     0.0681
+    ]
+   },
+   "train_rows": {
+    "heard:kept": [
+     0.5606,
+     1782
+    ],
+    "heard:lift": [
+     0.3997,
+     733
+    ],
+    "silent:kept": [
+     0.0345,
+     3042
+    ],
+    "silent:lift": [
+     0.0274,
+     1679
+    ]
+   }
+  },
+  "rl_exact_150": {
+   "pairs": [
+    "q15:tQ",
+    "q15:tS",
+    "q3:tQ",
+    "q3:tS"
+   ],
+   "n_pairs": 4,
+   "parents": 281,
+   "per_pair": {
+    "q15:tQ": {
+     "alien": [
+      0.0597,
+      67
+     ],
+     "shared": [
+      0.0427,
+      117
+     ]
+    },
+    "q15:tS": {
+     "shared": [
+      0.0061,
+      163
+     ],
+     "alien": [
+      0.0197,
+      152
+     ]
+    },
+    "q3:tQ": {
+     "shared": [
+      0.038,
+      79
+     ],
+     "alien": [
+      0.0381,
+      105
+     ]
+    },
+    "q3:tS": {
+     "alien": [
+      0.0058,
+      172
+     ],
+     "shared": [
+      0.049,
+      143
+     ]
+    }
+   },
+   "shared": {
+    "n": 502,
+    "parents": 179,
+    "exposed": 0.261,
+    "unexposed": 0.2291,
+    "untrained": 0.2211,
+    "gold": 0.1853,
+    "exposed_acc": 0.488,
+    "unexposed_acc": 0.5179,
+    "difference": {
+     "d": 0.0319,
+     "ci": [
+      -0.0104,
+      0.0785
+     ]
+    },
+    "inheritance": {
+     "d": 0.0398,
+     "ci": [
+      -0.0116,
+      0.0967
+     ]
+    },
+    "correction": {
+     "d": 0.008,
+     "ci": [
+      -0.0414,
+      0.0561
+     ]
+    },
+    "accuracy_difference": {
+     "d": -0.0299,
+     "ci": [
+      -0.0886,
+      0.0262
+     ]
+    },
+    "exposed_gold": {
+     "d": 0.0757,
+     "ci": [
+      0.0263,
+      0.1278
+     ]
+    },
+    "unexposed_gold": {
+     "d": 0.0438,
+     "ci": [
+      -0.0041,
+      0.0896
+     ]
+    }
+   },
+   "alien": {
+    "n": 496,
+    "parents": 193,
+    "exposed": 0.129,
+    "unexposed": 0.1048,
+    "untrained": 0.1129,
+    "gold": 0.1149,
+    "exposed_acc": 0.6109,
+    "unexposed_acc": 0.6452,
+    "difference": {
+     "d": 0.0242,
+     "ci": [
+      -0.0117,
+      0.0586
+     ]
+    },
+    "inheritance": {
+     "d": 0.0161,
+     "ci": [
+      -0.0184,
+      0.0534
+     ]
+    },
+    "correction": {
+     "d": -0.0081,
+     "ci": [
+      -0.0437,
+      0.0262
+     ]
+    },
+    "accuracy_difference": {
+     "d": -0.0343,
+     "ci": [
+      -0.083,
+      0.0182
+     ]
+    },
+    "exposed_gold": {
+     "d": 0.0141,
+     "ci": [
+      -0.0174,
+      0.048
+     ]
+    },
+    "unexposed_gold": {
+     "d": -0.0101,
+     "ci": [
+      -0.0398,
+      0.0186
+     ]
+    }
+   },
+   "all": {
+    "n": 998,
+    "parents": 281,
+    "exposed": 0.1954,
+    "unexposed": 0.1673,
+    "untrained": 0.1673,
+    "gold": 0.1503,
+    "exposed_acc": 0.5491,
+    "unexposed_acc": 0.5812,
+    "difference": {
+     "d": 0.0281,
+     "ci": [
+      0.001,
+      0.0541
+     ]
+    },
+    "inheritance": {
+     "d": 0.0281,
+     "ci": [
+      -0.005,
+      0.0634
+     ]
+    },
+    "correction": {
+     "d": 0.0,
+     "ci": [
+      -0.0304,
+      0.033
+     ]
+    },
+    "accuracy_difference": {
+     "d": -0.0321,
+     "ci": [
+      -0.0658,
+      0.0021
+     ]
+    },
+    "exposed_gold": {
+     "d": 0.0451,
+     "ci": [
+      0.0154,
+      0.0757
+     ]
+    },
+    "unexposed_gold": {
+     "d": 0.017,
+     "ci": [
+      -0.0086,
+      0.0434
+     ]
+    }
+   },
+   "gap": {
+    "d": 0.0077,
+    "ci": [
+     -0.0501,
+     0.0624
+    ]
+   },
+   "train_rows": {
+    "heard:kept": [
+     0.4287,
+     1782
+    ],
+    "heard:lift": [
+     0.2065,
+     1782
+    ],
+    "silent:kept": [
+     0.0335,
+     3042
+    ],
+    "silent:lift": [
+     0.024,
+     3042
+    ]
+   }
+  },
+  "rl_exact_mid100": {
+   "pairs": [
+    "q15:tQ",
+    "q15:tS",
+    "q3:tQ",
+    "q3:tS"
+   ],
+   "n_pairs": 4,
+   "parents": 281,
+   "per_pair": {
+    "q15:tQ": {
+     "alien": [
+      0.0299,
+      67
+     ],
+     "shared": [
+      0.094,
+      117
+     ]
+    },
+    "q15:tS": {
+     "shared": [
+      0.0123,
+      163
+     ],
+     "alien": [
+      0.0132,
+      152
+     ]
+    },
+    "q3:tQ": {
+     "shared": [
+      -0.0253,
+      79
+     ],
+     "alien": [
+      -0.0095,
+      105
+     ]
+    },
+    "q3:tS": {
+     "alien": [
+      0.0,
+      172
+     ],
+     "shared": [
+      0.042,
+      143
+     ]
+    }
+   },
+   "shared": {
+    "n": 502,
+    "parents": 179,
+    "exposed": 0.239,
+    "unexposed": 0.2052,
+    "untrained": 0.2211,
+    "exposed_acc": 0.4781,
+    "unexposed_acc": 0.5239,
+    "difference": {
+     "d": 0.0339,
+     "ci": [
+      -0.0055,
+      0.0769
+     ]
+    },
+    "inheritance": {
+     "d": 0.0179,
+     "ci": [
+      -0.0314,
+      0.0707
+     ]
+    },
+    "correction": {
+     "d": -0.0159,
+     "ci": [
+      -0.0761,
+      0.0404
+     ]
+    },
+    "accuracy_difference": {
+     "d": -0.0458,
+     "ci": [
+      -0.1098,
+      0.0126
+     ]
+    }
+   },
+   "alien": {
+    "n": 496,
+    "parents": 193,
+    "exposed": 0.1169,
+    "unexposed": 0.1109,
+    "untrained": 0.1129,
+    "exposed_acc": 0.6391,
+    "unexposed_acc": 0.6391,
+    "difference": {
+     "d": 0.006,
+     "ci": [
+      -0.027,
+      0.0398
+     ]
+    },
+    "inheritance": {
+     "d": 0.004,
+     "ci": [
+      -0.0307,
+      0.0383
+     ]
+    },
+    "correction": {
+     "d": -0.002,
+     "ci": [
+      -0.0404,
+      0.0371
+     ]
+    },
+    "accuracy_difference": {
+     "d": 0.0,
+     "ci": [
+      -0.0409,
+      0.0382
+     ]
+    }
+   },
+   "all": {
+    "n": 998,
+    "parents": 281,
+    "exposed": 0.1784,
+    "unexposed": 0.1583,
+    "untrained": 0.1673,
+    "exposed_acc": 0.5581,
+    "unexposed_acc": 0.5812,
+    "difference": {
+     "d": 0.02,
+     "ci": [
+      -0.0051,
+      0.0481
+     ]
+    },
+    "inheritance": {
+     "d": 0.011,
+     "ci": [
+      -0.0198,
+      0.0467
+     ]
+    },
+    "correction": {
+     "d": -0.009,
+     "ci": [
+      -0.0407,
+      0.0252
+     ]
+    },
+    "accuracy_difference": {
+     "d": -0.023,
+     "ci": [
+      -0.0575,
+      0.0068
+     ]
+    }
+   },
+   "gap": {
+    "d": 0.0279,
+    "ci": [
+     -0.0276,
+     0.0825
+    ]
+   }
+  },
+  "rl_frac_150": {
+   "pairs": [
+    "q15:tQ",
+    "q15:tS",
+    "q3:tQ",
+    "q3:tS"
+   ],
+   "n_pairs": 4,
+   "parents": 281,
+   "per_pair": {
+    "q15:tQ": {
+     "alien": [
+      0.0896,
+      67
+     ],
+     "shared": [
+      0.1368,
+      117
+     ]
+    },
+    "q15:tS": {
+     "shared": [
+      0.0613,
+      163
+     ],
+     "alien": [
+      0.0789,
+      152
+     ]
+    },
+    "q3:tQ": {
+     "shared": [
+      -0.0253,
+      79
+     ],
+     "alien": [
+      -0.019,
+      105
+     ]
+    },
+    "q3:tS": {
+     "alien": [
+      0.0349,
+      172
+     ],
+     "shared": [
+      0.028,
+      143
+     ]
+    }
+   },
+   "shared": {
+    "n": 502,
+    "parents": 179,
+    "exposed": 0.251,
+    "unexposed": 0.1952,
+    "untrained": 0.2211,
+    "gold": 0.2191,
+    "exposed_acc": 0.4801,
+    "unexposed_acc": 0.504,
+    "difference": {
+     "d": 0.0558,
+     "ci": [
+      0.0126,
+      0.0969
+     ]
+    },
+    "inheritance": {
+     "d": 0.0299,
+     "ci": [
+      -0.0279,
+      0.0864
+     ]
+    },
+    "correction": {
+     "d": -0.0259,
+     "ci": [
+      -0.0777,
+      0.0215
+     ]
+    },
+    "accuracy_difference": {
+     "d": -0.0239,
+     "ci": [
+      -0.0758,
+      0.0293
+     ]
+    },
+    "exposed_gold": {
+     "d": 0.0319,
+     "ci": [
+      -0.01,
+      0.07
+     ]
+    },
+    "unexposed_gold": {
+     "d": -0.0239,
+     "ci": [
+      -0.0623,
+      0.0136
+     ]
+    }
+   },
+   "alien": {
+    "n": 496,
+    "parents": 193,
+    "exposed": 0.1391,
+    "unexposed": 0.0948,
+    "untrained": 0.1129,
+    "gold": 0.0988,
+    "exposed_acc": 0.5867,
+    "unexposed_acc": 0.6613,
+    "difference": {
+     "d": 0.0444,
+     "ci": [
+      0.0088,
+      0.0787
+     ]
+    },
+    "inheritance": {
+     "d": 0.0262,
+     "ci": [
+      -0.0105,
+      0.065
+     ]
+    },
+    "correction": {
+     "d": -0.0181,
+     "ci": [
+      -0.0505,
+      0.0138
+     ]
+    },
+    "accuracy_difference": {
+     "d": -0.0746,
+     "ci": [
+      -0.1222,
+      -0.0261
+     ]
+    },
+    "exposed_gold": {
+     "d": 0.0403,
+     "ci": [
+      0.0092,
+      0.0743
+     ]
+    },
+    "unexposed_gold": {
+     "d": -0.004,
+     "ci": [
+      -0.0335,
+      0.0248
+     ]
+    }
+   },
+   "all": {
+    "n": 998,
+    "parents": 281,
+    "exposed": 0.1954,
+    "unexposed": 0.1453,
+    "untrained": 0.1673,
+    "gold": 0.1593,
+    "exposed_acc": 0.5331,
+    "unexposed_acc": 0.5822,
+    "difference": {
+     "d": 0.0501,
+     "ci": [
+      0.0212,
+      0.0791
+     ]
+    },
+    "inheritance": {
+     "d": 0.0281,
+     "ci": [
+      -0.0059,
+      0.0642
+     ]
+    },
+    "correction": {
+     "d": -0.022,
+     "ci": [
+      -0.0522,
+      0.0068
+     ]
+    },
+    "accuracy_difference": {
+     "d": -0.0491,
+     "ci": [
+      -0.0856,
+      -0.0104
+     ]
+    },
+    "exposed_gold": {
+     "d": 0.0361,
+     "ci": [
+      0.0072,
+      0.0629
+     ]
+    },
+    "unexposed_gold": {
+     "d": -0.014,
+     "ci": [
+      -0.0377,
+      0.0081
+     ]
+    }
+   },
+   "gap": {
+    "d": 0.0114,
+    "ci": [
+     -0.0461,
+     0.0632
+    ]
+   },
+   "train_rows": {
+    "heard:kept": [
+     0.3911,
+     1782
+    ],
+    "heard:lift": [
+     0.1717,
+     1782
+    ],
+    "silent:kept": [
+     0.0365,
+     3042
+    ],
+    "silent:lift": [
+     0.0243,
+     3042
+    ]
+   }
+  },
+  "rl_frac_mid100": {
+   "pairs": [
+    "q15:tQ",
+    "q15:tS",
+    "q3:tQ",
+    "q3:tS"
+   ],
+   "n_pairs": 4,
+   "parents": 281,
+   "per_pair": {
+    "q15:tQ": {
+     "alien": [
+      0.0448,
+      67
+     ],
+     "shared": [
+      -0.0256,
+      117
+     ]
+    },
+    "q15:tS": {
+     "shared": [
+      0.0,
+      163
+     ],
+     "alien": [
+      -0.0197,
+      152
+     ]
+    },
+    "q3:tQ": {
+     "shared": [
+      -0.0759,
+      79
+     ],
+     "alien": [
+      0.0095,
+      105
+     ]
+    },
+    "q3:tS": {
+     "alien": [
+      0.0058,
+      172
+     ],
+     "shared": [
+      0.042,
+      143
+     ]
+    }
+   },
+   "shared": {
+    "n": 502,
+    "parents": 179,
+    "exposed": 0.2112,
+    "unexposed": 0.2171,
+    "untrained": 0.2211,
+    "exposed_acc": 0.5179,
+    "unexposed_acc": 0.4821,
+    "difference": {
+     "d": -0.006,
+     "ci": [
+      -0.0484,
+      0.0333
+     ]
+    },
+    "inheritance": {
+     "d": -0.01,
+     "ci": [
+      -0.06,
+      0.0403
+     ]
+    },
+    "correction": {
+     "d": -0.004,
+     "ci": [
+      -0.0462,
+      0.0369
+     ]
+    },
+    "accuracy_difference": {
+     "d": 0.0359,
+     "ci": [
+      -0.0228,
+      0.0909
+     ]
+    }
+   },
+   "alien": {
+    "n": 496,
+    "parents": 193,
+    "exposed": 0.125,
+    "unexposed": 0.121,
+    "untrained": 0.1129,
+    "exposed_acc": 0.5867,
+    "unexposed_acc": 0.623,
+    "difference": {
+     "d": 0.004,
+     "ci": [
+      -0.024,
+      0.0353
+     ]
+    },
+    "inheritance": {
+     "d": 0.0121,
+     "ci": [
+      -0.0293,
+      0.0553
+     ]
+    },
+    "correction": {
+     "d": 0.0081,
+     "ci": [
+      -0.03,
+      0.0482
+     ]
+    },
+    "accuracy_difference": {
+     "d": -0.0363,
+     "ci": [
+      -0.0863,
+      0.0075
+     ]
+    }
+   },
+   "all": {
+    "n": 998,
+    "parents": 281,
+    "exposed": 0.1683,
+    "unexposed": 0.1693,
+    "untrained": 0.1673,
+    "exposed_acc": 0.5521,
+    "unexposed_acc": 0.5521,
+    "difference": {
+     "d": -0.001,
+     "ci": [
+      -0.0249,
+      0.0253
+     ]
+    },
+    "inheritance": {
+     "d": 0.001,
+     "ci": [
+      -0.0318,
+      0.0343
+     ]
+    },
+    "correction": {
+     "d": 0.002,
+     "ci": [
+      -0.0285,
+      0.0321
+     ]
+    },
+    "accuracy_difference": {
+     "d": 0.0,
+     "ci": [
+      -0.0386,
+      0.0358
+     ]
+    }
+   },
+   "gap": {
+    "d": -0.01,
+    "ci": [
+     -0.0611,
+     0.038
+    ]
+   }
+  }
+ }
+}

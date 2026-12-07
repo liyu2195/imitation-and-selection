@@ -1,0 +1,304 @@
+{
+ "bench": "gsm",
+ "min_votes": 4,
+ "items": "all",
+ "B": 1000,
+ "heldout": "heldout.jsonl",
+ "untrained": "greedy",
+ "learners": {
+  "q15tQ_rs1full": {
+   "pairs": [
+    "q15:tQ"
+   ],
+   "n_pairs": 1,
+   "parents": 459,
+   "per_pair": {
+    "q15:tQ": {
+     "alien": [
+      -0.0075,
+      265
+     ],
+     "shared": [
+      0.1571,
+      401
+     ]
+    }
+   },
+   "shared": {
+    "n": 401,
+    "parents": 257,
+    "exposed": 0.3666,
+    "unexposed": 0.2095,
+    "untrained": 0.3342,
+    "exposed_acc": 0.3791,
+    "unexposed_acc": 0.5387,
+    "difference": {
+     "d": 0.1571,
+     "ci": [
+      0.0938,
+      0.2172
+     ]
+    },
+    "inheritance": {
+     "d": 0.0324,
+     "ci": [
+      -0.0362,
+      0.1046
+     ]
+    },
+    "correction": {
+     "d": -0.1247,
+     "ci": [
+      -0.1809,
+      -0.0642
+     ]
+    },
+    "accuracy_difference": {
+     "d": -0.1596,
+     "ci": [
+      -0.2302,
+      -0.0928
+     ]
+    }
+   },
+   "alien": {
+    "n": 265,
+    "parents": 202,
+    "exposed": 0.117,
+    "unexposed": 0.1245,
+    "untrained": 0.1132,
+    "exposed_acc": 0.634,
+    "unexposed_acc": 0.6528,
+    "difference": {
+     "d": -0.0075,
+     "ci": [
+      -0.053,
+      0.0389
+     ]
+    },
+    "inheritance": {
+     "d": 0.0038,
+     "ci": [
+      -0.0451,
+      0.0522
+     ]
+    },
+    "correction": {
+     "d": 0.0113,
+     "ci": [
+      -0.0409,
+      0.0609
+     ]
+    },
+    "accuracy_difference": {
+     "d": -0.0189,
+     "ci": [
+      -0.0824,
+      0.0449
+     ]
+    }
+   },
+   "all": {
+    "n": 666,
+    "parents": 459,
+    "exposed": 0.2673,
+    "unexposed": 0.1757,
+    "untrained": 0.2462,
+    "exposed_acc": 0.4805,
+    "unexposed_acc": 0.5841,
+    "difference": {
+     "d": 0.0916,
+     "ci": [
+      0.0518,
+      0.1327
+     ]
+    },
+    "inheritance": {
+     "d": 0.021,
+     "ci": [
+      -0.0265,
+      0.0704
+     ]
+    },
+    "correction": {
+     "d": -0.0706,
+     "ci": [
+      -0.1139,
+      -0.0281
+     ]
+    },
+    "accuracy_difference": {
+     "d": -0.1036,
+     "ci": [
+      -0.149,
+      -0.054
+     ]
+    }
+   },
+   "gap": {
+    "d": 0.1646,
+    "ci": [
+     0.0895,
+     0.2434
+    ]
+   },
+   "train_rows": {
+    "heard:kept": [
+     0.3396,
+     907
+    ],
+    "silent:kept": [
+     0.0288,
+     1217
+    ]
+   }
+  },
+  "q15tQ_dsftfull": {
+   "pairs": [
+    "q15:tQ"
+   ],
+   "n_pairs": 1,
+   "parents": 459,
+   "per_pair": {
+    "q15:tQ": {
+     "alien": [
+      0.1925,
+      265
+     ],
+     "shared": [
+      0.1571,
+      401
+     ]
+    }
+   },
+   "shared": {
+    "n": 401,
+    "parents": 257,
+    "exposed": 0.5337,
+    "unexposed": 0.3766,
+    "untrained": 0.3342,
+    "exposed_acc": 0.182,
+    "unexposed_acc": 0.3591,
+    "difference": {
+     "d": 0.1571,
+     "ci": [
+      0.0817,
+      0.2267
+     ]
+    },
+    "inheritance": {
+     "d": 0.1995,
+     "ci": [
+      0.1371,
+      0.2625
+     ]
+    },
+    "correction": {
+     "d": 0.0424,
+     "ci": [
+      -0.015,
+      0.1078
+     ]
+    },
+    "accuracy_difference": {
+     "d": -0.1771,
+     "ci": [
+      -0.2419,
+      -0.1097
+     ]
+    }
+   },
+   "alien": {
+    "n": 265,
+    "parents": 202,
+    "exposed": 0.3698,
+    "unexposed": 0.1774,
+    "untrained": 0.1132,
+    "exposed_acc": 0.2792,
+    "unexposed_acc": 0.4906,
+    "difference": {
+     "d": 0.1925,
+     "ci": [
+      0.1132,
+      0.2731
+     ]
+    },
+    "inheritance": {
+     "d": 0.2566,
+     "ci": [
+      0.1729,
+      0.3382
+     ]
+    },
+    "correction": {
+     "d": 0.0642,
+     "ci": [
+      0.011,
+      0.1264
+     ]
+    },
+    "accuracy_difference": {
+     "d": -0.2113,
+     "ci": [
+      -0.2917,
+      -0.1364
+     ]
+    }
+   },
+   "all": {
+    "n": 666,
+    "parents": 459,
+    "exposed": 0.4685,
+    "unexposed": 0.2973,
+    "untrained": 0.2462,
+    "exposed_acc": 0.2207,
+    "unexposed_acc": 0.4114,
+    "difference": {
+     "d": 0.1712,
+     "ci": [
+      0.1186,
+      0.2231
+     ]
+    },
+    "inheritance": {
+     "d": 0.2222,
+     "ci": [
+      0.1715,
+      0.2736
+     ]
+    },
+    "correction": {
+     "d": 0.0511,
+     "ci": [
+      0.0075,
+      0.0971
+     ]
+    },
+    "accuracy_difference": {
+     "d": -0.1907,
+     "ci": [
+      -0.2423,
+      -0.1413
+     ]
+    }
+   },
+   "gap": {
+    "d": -0.0354,
+    "ci": [
+     -0.1322,
+     0.0709
+    ]
+   },
+   "train_rows": {
+    "heard:kept": [
+     0.3804,
+     907
+    ],
+    "silent:kept": [
+     0.2128,
+     1217
+    ]
+   }
+  }
+ }
+}

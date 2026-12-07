@@ -1,0 +1,295 @@
+{
+ "teachers": {
+  "tQ": {
+   "name": "Qwen2.5-1.5B-Instruct",
+   "train_err": 0.3409,
+   "train_n": 4916,
+   "test_err": 0.3717,
+   "test_n": 3255,
+   "by_level": {
+    "Level 1": {
+     "train_err": 0.053,
+     "sib_err": 0.1873,
+     "sib_n": 550,
+     "sib_wrong_parent_share": 0.2218,
+     "sib_err_parent_wrong": 0.4344,
+     "sib_err_parent_right": 0.1168,
+     "sib_second_pass_share": 0.3055
+    },
+    "Level 2": {
+     "train_err": 0.13,
+     "sib_err": 0.1956,
+     "sib_n": 1278,
+     "sib_wrong_parent_share": 0.266,
+     "sib_err_parent_wrong": 0.4235,
+     "sib_err_parent_right": 0.113,
+     "sib_second_pass_share": 0.4249
+    },
+    "Level 3": {
+     "train_err": 0.2103,
+     "sib_err": 0.3716,
+     "sib_n": 1507,
+     "sib_wrong_parent_share": 0.434,
+     "sib_err_parent_wrong": 0.5566,
+     "sib_err_parent_right": 0.2298,
+     "sib_second_pass_share": 0.4811
+    },
+    "Level 4": {
+     "train_err": 0.3303,
+     "sib_err": 0.4664,
+     "sib_n": 1576,
+     "sib_wrong_parent_share": 0.5273,
+     "sib_err_parent_wrong": 0.6294,
+     "sib_err_parent_right": 0.2846,
+     "sib_second_pass_share": 0.5761
+    },
+    "Level 5": {
+     "train_err": 0.6617,
+     "sib_err": 0.5829,
+     "sib_n": 1863,
+     "sib_wrong_parent_share": 0.6747,
+     "sib_err_parent_wrong": 0.6937,
+     "sib_err_parent_right": 0.3531,
+     "sib_second_pass_share": 0.6151
+    }
+   },
+   "sib_err": 0.4031
+  },
+  "tS": {
+   "name": "Granite-3.1-8B-Instruct",
+   "train_err": 0.3539,
+   "train_n": 4916,
+   "test_err": 0.3653,
+   "test_n": 3255,
+   "by_level": {
+    "Level 1": {
+     "train_err": 0.0508,
+     "sib_err": 0.1909,
+     "sib_n": 550,
+     "sib_wrong_parent_share": 0.1836,
+     "sib_err_parent_wrong": 0.4752,
+     "sib_err_parent_right": 0.1269,
+     "sib_second_pass_share": 0.3055
+    },
+    "Level 2": {
+     "train_err": 0.1258,
+     "sib_err": 0.2347,
+     "sib_n": 1278,
+     "sib_wrong_parent_share": 0.3153,
+     "sib_err_parent_wrong": 0.4417,
+     "sib_err_parent_right": 0.1394,
+     "sib_second_pass_share": 0.4249
+    },
+    "Level 3": {
+     "train_err": 0.223,
+     "sib_err": 0.3802,
+     "sib_n": 1507,
+     "sib_wrong_parent_share": 0.4605,
+     "sib_err_parent_wrong": 0.5821,
+     "sib_err_parent_right": 0.2079,
+     "sib_second_pass_share": 0.4811
+    },
+    "Level 4": {
+     "train_err": 0.3394,
+     "sib_err": 0.4873,
+     "sib_n": 1576,
+     "sib_wrong_parent_share": 0.5178,
+     "sib_err_parent_wrong": 0.6605,
+     "sib_err_parent_right": 0.3013,
+     "sib_second_pass_share": 0.5761
+    },
+    "Level 5": {
+     "train_err": 0.6934,
+     "sib_err": 0.6065,
+     "sib_n": 1863,
+     "sib_wrong_parent_share": 0.6865,
+     "sib_err_parent_wrong": 0.7123,
+     "sib_err_parent_right": 0.375,
+     "sib_second_pass_share": 0.6151
+    }
+   },
+   "sib_err": 0.4248
+  },
+  "tL": {
+   "name": "OpenMath2-Llama3.1-8B",
+   "train_err": 0.0307,
+   "train_n": 4916,
+   "test_err": 0.2568,
+   "test_n": 3255
+  }
+ },
+ "files": {
+  "N": 4916,
+  "k": 838,
+  "share": 0.1705
+ },
+ "siblings": {
+  "checked": 6782,
+  "parents": 1767,
+  "teacher_error": {
+   "tQ|A": 461,
+   "tQ|B": 411,
+   "tQ|parent_right": 419,
+   "tS|A": 427,
+   "tS|B": 456,
+   "tS|dropped": 35,
+   "tS|parent_right": 416
+  },
+  "teacher_error_min4": {
+   "tS": 485,
+   "tQ": 443
+  }
+ },
+ "onrow": {
+  "rs1": {
+   "alien": {
+    "exposed": 0.0156,
+    "unexposed": 0.0115,
+    "diff": 0.0041,
+    "n": 7307
+   },
+   "reachable": {
+    "exposed": 0.2239,
+    "unexposed": 0.2008,
+    "diff": 0.0231,
+    "n": 6101
+   }
+  },
+  "dsft": {
+   "alien": {
+    "exposed": 0.0814,
+    "unexposed": 0.0672,
+    "diff": 0.0142,
+    "n": 7307
+   },
+   "reachable": {
+    "exposed": 0.2644,
+    "unexposed": 0.2454,
+    "diff": 0.019,
+    "n": 6101
+   }
+  },
+  "rs3": {
+   "alien": {
+    "exposed": 0.0354,
+    "unexposed": 0.0131,
+    "diff": 0.0223,
+    "n": 2516
+   },
+   "reachable": {
+    "exposed": 0.3006,
+    "unexposed": 0.1616,
+    "diff": 0.1389,
+    "n": 2512
+   }
+  },
+  "grpo2_lr1e-4b0": {
+   "alien": {
+    "exposed": 0.0277,
+    "unexposed": 0.0217,
+    "diff": 0.006,
+    "n": 3180
+   },
+   "reachable": {
+    "exposed": 0.2443,
+    "unexposed": 0.1958,
+    "diff": 0.0485,
+    "n": 3524
+   }
+  },
+  "grpo2_lr1e-4b0steps450": {
+   "alien": {
+    "exposed": 0.0421,
+    "unexposed": 0.0186,
+    "diff": 0.0235,
+    "n": 1616
+   },
+   "reachable": {
+    "exposed": 0.3283,
+    "unexposed": 0.1671,
+    "diff": 0.1613,
+    "n": 1736
+   }
+  }
+ },
+ "test": {
+  "untrained": {
+   "q3": 0.6587,
+   "q7": 0.7346,
+   "phi": 0.6971,
+   "q14": 0.7935
+  },
+  "runs": {
+   "phi_gold_rs1": 0.7045,
+   "phi_tQa.df10.phi_rs1": 0.7023,
+   "phi_tQa.la10.phi_rs1": 0.7014,
+   "phi_tQa.rd10.phi_rs1": 0.7002,
+   "phi_tQa_dsftQ": 0.6086,
+   "phi_tQa_grpo2_lr1e-4b0": 0.7287,
+   "phi_tQa_rs1": 0.6989,
+   "phi_tQb_dsftQ": 0.5991,
+   "phi_tQb_grpo2_lr1e-4b0": 0.7045,
+   "phi_tQb_rs1": 0.7029,
+   "phi_tSa.la10.phi_rs1": 0.702,
+   "phi_tSa_dsftS": 0.5794,
+   "phi_tSa_grpo2_lr1e-4b0": 0.7214,
+   "phi_tSa_rs1": 0.7038,
+   "phi_tSb_dsftS": 0.5883,
+   "phi_tSb_grpo2_lr1e-4b0": 0.7134,
+   "phi_tSb_rs1": 0.6977,
+   "q14_tQa_dsftQ": 0.6657,
+   "q14_tQa_rs1": 0.7905,
+   "q14_tQb_dsftQ": 0.6688,
+   "q14_tQb_rs1": 0.788,
+   "q14_tSa_dsftS": 0.6209,
+   "q14_tSa_rs1": 0.7859,
+   "q14_tSb_dsftS": 0.6144,
+   "q14_tSb_rs1": 0.7905,
+   "q3_gold_grpo2_lr1e-4b0": 0.6584,
+   "q3_gold_rs1": 0.6547,
+   "q3_gold_rs3": 0.6568,
+   "q3_tQa.df10.q3_rs1": 0.6599,
+   "q3_tQa.la10.q3_rs1": 0.6547,
+   "q3_tQa.rd10.q3_rs1": 0.6621,
+   "q3_tQa_dsftQ": 0.5945,
+   "q3_tQa_grpo2_lr1e-4b0": 0.6485,
+   "q3_tQa_grpo2_lr1e-4b0steps450": 0.6584,
+   "q3_tQa_rs1": 0.6556,
+   "q3_tQa_rs3": 0.6639,
+   "q3_tQb_dsftQ": 0.6006,
+   "q3_tQb_grpo2_lr1e-4b0": 0.6504,
+   "q3_tQb_grpo2_lr1e-4b0steps450": 0.6636,
+   "q3_tQb_rs1": 0.6624,
+   "q3_tQb_rs3": 0.6596,
+   "q3_tSa.df10.q3_rs1": 0.6531,
+   "q3_tSa.la10.q3_rs1": 0.6519,
+   "q3_tSa.rd10.q3_rs1": 0.6584,
+   "q3_tSa_dsftS": 0.5376,
+   "q3_tSa_grpo2_lr1e-4b0": 0.6568,
+   "q3_tSa_grpo2_lr1e-4b0steps450": 0.663,
+   "q3_tSa_rs1": 0.6544,
+   "q3_tSa_rs3": 0.651,
+   "q3_tSb_dsftS": 0.5386,
+   "q3_tSb_grpo2_lr1e-4b0": 0.67,
+   "q3_tSb_grpo2_lr1e-4b0steps450": 0.6642,
+   "q3_tSb_rs1": 0.6571,
+   "q3_tSb_rs3": 0.6578,
+   "q7_gold_rs1": 0.7321,
+   "q7_tQa.df10.q7_rs1": 0.7395,
+   "q7_tQa.la10.q7_rs1": 0.7404,
+   "q7_tQa.rd10.q7_rs1": 0.7355,
+   "q7_tQa_dsftQ": 0.6488,
+   "q7_tQa_rs1": 0.7389,
+   "q7_tQa_rs3": 0.7425,
+   "q7_tQb_dsftQ": 0.632,
+   "q7_tQb_rs1": 0.7382,
+   "q7_tQb_rs3": 0.7502,
+   "q7_tSa.la10.q7_rs1": 0.7416,
+   "q7_tSa.rd10.q7_rs1": 0.7438,
+   "q7_tSa_dsftS": 0.6006,
+   "q7_tSa_rs1": 0.7364,
+   "q7_tSb_dsftS": 0.6012,
+   "q7_tSb_rs1": 0.7392
+  }
+ }
+}

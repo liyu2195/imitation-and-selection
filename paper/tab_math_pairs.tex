@@ -1,0 +1,36 @@
+\begin{table}[!htbp]\centering\small
+\caption{Per-pair exposed minus unexposed rate of the teacher's exact wrong answer on teacher-error siblings (points; in parentheses, siblings scored), MATH. Pooled values with intervals are in \cref{tab:math}.}\label{tab:mathpairs}
+\begin{tabular}{lllcc}\toprule Learner & Student & Teacher & Reachable mistakes & Alien mistakes \\\midrule
+Rejection sampling, 1 round & Phi-4-mini & Qwen2.5-1.5B & 0.0 (351) & +6.5 (92) \\
+ & Phi-4-mini & Granite-3.1-8B & \textminus2.3 (351) & +3.7 (134) \\
+ & Qwen2.5-3B & Qwen2.5-1.5B & +6.4 (329) & +8.8 (114) \\
+ & Qwen2.5-3B & Granite-3.1-8B & +1.4 (280) & \textminus3.4 (205) \\
+ & Qwen2.5-7B & Qwen2.5-1.5B & +5.0 (260) & \textminus0.5 (183) \\
+ & Qwen2.5-7B & Granite-3.1-8B & \textminus5.7 (246) & \textminus1.7 (239) \\
+ & Qwen2.5-14B & Qwen2.5-1.5B & +3.2 (189) & +0.8 (254) \\
+ & Qwen2.5-14B & Granite-3.1-8B & +8.8 (228) & 0.0 (257) \\
+\midrule
+Rejection sampling, 3 rounds & Qwen2.5-3B & Qwen2.5-1.5B & +10.6 (329) & 0.0 (114) \\
+ & Qwen2.5-3B & Granite-3.1-8B & +9.6 (280) & +6.3 (205) \\
+ & Qwen2.5-7B & Qwen2.5-1.5B & +0.4 (260) & +1.6 (183) \\
+\midrule
+RL, high rate, 150 steps & Phi-4-mini & Qwen2.5-1.5B & +3.7 (351) & \textminus3.3 (92) \\
+ & Phi-4-mini & Granite-3.1-8B & +6.3 (351) & +2.2 (134) \\
+ & Qwen2.5-3B & Qwen2.5-1.5B & +11.8 (329) & +9.7 (114) \\
+ & Qwen2.5-3B & Granite-3.1-8B & +7.5 (280) & +1.9 (205) \\
+\midrule
+RL, high rate, 450-step run at step 150 & Qwen2.5-3B & Qwen2.5-1.5B & +9.4 (329) & +2.6 (114) \\
+ & Qwen2.5-3B & Granite-3.1-8B & +8.2 (280) & 0.0 (205) \\
+\midrule
+RL, high rate, 450 steps & Qwen2.5-3B & Qwen2.5-1.5B & +10.6 (329) & \textminus4.4 (114) \\
+ & Qwen2.5-3B & Granite-3.1-8B & +10.7 (280) & \textminus0.5 (205) \\
+\midrule
+Distillation & Phi-4-mini & Qwen2.5-1.5B & \textminus3.1 (351) & +2.2 (92) \\
+ & Phi-4-mini & Granite-3.1-8B & +1.4 (351) & +3.0 (134) \\
+ & Qwen2.5-3B & Qwen2.5-1.5B & \textminus3.6 (329) & +9.7 (114) \\
+ & Qwen2.5-3B & Granite-3.1-8B & \textminus4.3 (280) & +1.5 (205) \\
+ & Qwen2.5-7B & Qwen2.5-1.5B & +5.8 (260) & +8.7 (183) \\
+ & Qwen2.5-7B & Granite-3.1-8B & \textminus4.5 (246) & +5.4 (239) \\
+ & Qwen2.5-14B & Qwen2.5-1.5B & +6.3 (189) & 0.0 (254) \\
+ & Qwen2.5-14B & Granite-3.1-8B & +9.7 (228) & +3.9 (257) \\
+\bottomrule\end{tabular}\end{table}

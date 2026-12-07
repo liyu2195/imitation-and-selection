@@ -1,0 +1,3 @@
+{"q15tQ_nostd_450": {"Q": "grpo2_lr2.25e-4b0adv_normnonesteps450", "students": ["q15"], "teachers": ["tQ"]},
+ "q15tQ_nostd_mid150": {"Q": "grpo2_lr2.25e-4b0adv_normnonesteps450", "students": ["q15"], "teachers": ["tQ"], "eval": "eval_mid_heldout.jsonl", "train_rows": false},
+ "q3tQ_nostd_mid150": {"Q": "grpo2_lr2.25e-4b0adv_normnonesteps450", "students": ["q3"], "teachers": ["tQ"], "eval": "eval_mid_heldout.jsonl", "train_rows": false}}

@@ -1,0 +1,15 @@
+\begin{table}[t]
+  \caption{\textbf{Wrong label, removed row, true label.} Differences in the rate of the teacher's wrong answer on siblings between students whose file carried the parent's wrong label, had no row for it, or carried its true label (the all-true file). GSM8K, Qwen2.5-0.5B's files; points; 95\% intervals over parents.}
+  \label{tab:dropped}
+  \centering\small
+  \begin{tabular}{lccccc}
+    \toprule
+     & & \multicolumn{3}{c}{Reachable parents} & Alien parents \\
+    Learner & Pairs & Wrong $-$ removed & Removed $-$ true & Wrong $-$ true & Wrong $-$ removed \\
+    \midrule
+    Rejection sampling, 1 round & 2 & +1.0 [\textminus3.2, 5.2] & +5.8 [1.8, 9.5] & +6.8 [3.0, 11.0] & \textminus0.4 [\textminus2.0, 1.1] \\
+    Rejection sampling, 3 rounds & 2 & +11.9 [7.1, 16.4] & +1.0 [\textminus2.8, 4.6] & +12.9 [8.6, 17.0] & +0.9 [\textminus0.8, 3.0] \\
+    RL, high rate, 450 steps & 1 & +18.7 [12.8, 24.8] & +5.2 [0.0, 10.1] & +23.9 [17.0, 30.6] & +4.2 [\textminus0.8, 9.0] \\
+    \bottomrule
+  \end{tabular}
+\end{table}

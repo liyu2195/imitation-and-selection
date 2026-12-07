@@ -1,0 +1,66 @@
+{
+ "phi_pB_rs1": {
+  "silent": 1050,
+  "kept": 0.0
+ },
+ "phi_pB_rs3": {
+  "silent": 1050,
+  "kept": 0.0
+ },
+ "phi_pQ_rs1": {
+  "silent": 1022,
+  "kept": 0.00098
+ },
+ "phi_pQ_rs3": {
+  "silent": 1022,
+  "kept": 0.0
+ },
+ "q15_pB_rs1": {
+  "silent": 1021,
+  "kept": 0.0
+ },
+ "q15_pB_rs3": {
+  "silent": 1021,
+  "kept": 0.00098
+ },
+ "q15_pQ_rs1": {
+  "silent": 968,
+  "kept": 0.00103
+ },
+ "q15_pQ_rs3": {
+  "silent": 968,
+  "kept": 0.00517
+ },
+ "q3_pB_rs1": {
+  "silent": 1044,
+  "kept": 0.00096
+ },
+ "q3_pB_rs3": {
+  "silent": 1044,
+  "kept": 0.00192
+ },
+ "q3_pQ_rs1": {
+  "silent": 1015,
+  "kept": 0.0
+ },
+ "q3_pQ_rs3": {
+  "silent": 1015,
+  "kept": 0.0
+ },
+ "q7_pB_rs1": {
+  "silent": 1057,
+  "kept": 0.0
+ },
+ "q7_pB_rs3": {
+  "silent": 1057,
+  "kept": 0.00189
+ },
+ "q7_pQ_rs1": {
+  "silent": 1037,
+  "kept": 0.00096
+ },
+ "q7_pQ_rs3": {
+  "silent": 1037,
+  "kept": 0.00193
+ }
+}

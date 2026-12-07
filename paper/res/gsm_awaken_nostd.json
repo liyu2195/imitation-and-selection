@@ -1,0 +1,27 @@
+{
+ "nostd_450": {
+  "pairs": [
+   "q15:tQ"
+  ],
+  "woken": {
+   "parents": 78,
+   "pair_parents": 78,
+   "siblings": 110,
+   "d": 0.1364,
+   "ci": [
+    0.036,
+    0.2411
+   ]
+  },
+  "never": {
+   "parents": 124,
+   "pair_parents": 124,
+   "siblings": 155,
+   "d": 0.0258,
+   "ci": [
+    -0.051,
+    0.0994
+   ]
+  }
+ }
+}

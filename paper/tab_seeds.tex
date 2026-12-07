@@ -1,0 +1,29 @@
+\begin{table}[!htbp]\centering\small
+\caption{One pair in detail: Qwen2.5-1.5B with the Qwen2.5-0.5B teacher's files, across learner settings and seeds; all runs use LoRA except the two marked full fine-tuning. Points; 95\% intervals over parents.}\label{tab:seeds}
+\fitbox{\begin{tabular}{lcccc}\toprule Setting & Reachable: transfer & Inheritance & Correction & Alien: transfer \\\midrule
+RL, low rate (lr $3\times10^{-5}$, KL 0.04), 150 steps & +2.7 [\textminus1.0, 6.6] & \textminus2.0 [\textminus6.5, 2.1] & \textminus4.7 [\textminus9.4, \textminus0.2] & +0.4 [\textminus2.6, 3.0] \\
+RL, low rate, 450 steps & +1.5 [\textminus2.5, 5.6] & \textminus3.2 [\textminus7.8, 1.0] & \textminus4.7 [\textminus8.9, \textminus0.3] & +2.3 [\textminus0.4, 5.0] \\
+lr $10^{-4}$, KL 0.2, 150 steps & +0.2 [\textminus3.9, 4.4] & \textminus2.2 [\textminus6.0, 1.2] & \textminus2.5 [\textminus6.2, 1.2] & +1.5 [\textminus1.5, 4.4] \\
+lr $10^{-4}$, KL 0.04, 150 steps & +4.7 [0.0, 9.4] & \textminus2.0 [\textminus7.1, 2.9] & \textminus6.7 [\textminus11.9, \textminus1.6] & +5.3 [2.4, 8.6] \\
+RL, high rate (lr $10^{-4}$, no KL), 150 steps, seed 1 & +10.5 [5.1, 15.6] & \textminus3.5 [\textminus9.8, 2.4] & \textminus14.0 [\textminus19.7, \textminus8.7] & +0.4 [\textminus3.7, 4.4] \\
+RL, high rate, 150 steps, seed 2 & +4.7 [\textminus1.0, 10.4] & \textminus6.5 [\textminus12.6, \textminus0.5] & \textminus11.2 [\textminus17.4, \textminus5.1] & +3.4 [\textminus0.7, 7.3] \\
+RL, high rate, 150 steps, seed 3 & +4.0 [\textminus1.7, 10.0] & \textminus7.7 [\textminus14.4, \textminus1.3] & \textminus11.7 [\textminus17.9, \textminus5.8] & +0.8 [\textminus3.8, 5.2] \\
+RL, high rate, 150 steps, seed 4 & +5.2 [\textminus0.3, 11.1] & \textminus8.5 [\textminus14.7, \textminus2.3] & \textminus13.7 [\textminus19.9, \textminus8.1] & \textminus0.4 [\textminus4.2, 3.8] \\
+RL, high rate, 450 steps, seed 1 & +18.4 [12.2, 24.6] & +4.2 [\textminus2.3, 10.5] & \textminus14.2 [\textminus19.9, \textminus8.6] & +5.3 [0.8, 9.8] \\
+RL, high rate, 450 steps, seed 2 & +14.7 [8.7, 20.5] & +3.2 [\textminus3.4, 10.0] & \textminus11.5 [\textminus17.4, \textminus5.5] & +3.8 [\textminus1.6, 8.8] \\
+RL, high rate, 900 steps, seed 1 & +19.4 [13.0, 25.2] & +1.8 [\textminus4.8, 8.1] & \textminus17.7 [\textminus23.9, \textminus11.9] & +4.9 [0.0, 10.4] \\
+RL, high rate, 900 steps, seed 2 & +19.7 [14.1, 25.2] & +1.8 [\textminus4.5, 8.0] & \textminus18.0 [\textminus23.2, \textminus12.0] & +6.4 [2.3, 10.9] \\
+\midrule
+Rejection sampling, 1 round, seed 1 & +6.2 [1.8, 10.9] & \textminus2.2 [\textminus7.3, 2.8] & \textminus8.5 [\textminus13.2, \textminus3.3] & \textminus1.5 [\textminus5.2, 2.3] \\
+Rejection sampling, 1 round, seed 2 & +8.0 [3.1, 12.7] & +0.2 [\textminus5.0, 5.1] & \textminus7.7 [\textminus12.8, \textminus2.5] & \textminus3.0 [\textminus7.1, 1.1] \\
+Rejection sampling, 3 rounds, seed 1 & +9.5 [4.0, 14.6] & +1.5 [\textminus3.5, 6.7] & \textminus8.0 [\textminus13.3, \textminus2.9] & +4.2 [\textminus0.8, 8.9] \\
+Rejection sampling, 3 rounds, seed 2 & +6.7 [1.2, 12.3] & \textminus1.2 [\textminus6.4, 4.0] & \textminus8.0 [\textminus13.8, \textminus2.3] & \textminus0.4 [\textminus4.2, 3.8] \\
+Distillation, seed 1 & +3.5 [\textminus1.8, 8.6] & +20.9 [14.1, 27.5] & +17.5 [11.3, 23.7] & +5.3 [\textminus1.1, 11.8] \\
+Distillation, seed 2 & +3.2 [\textminus2.0, 8.5] & +22.7 [15.9, 29.3] & +19.4 [12.8, 25.8] & +6.8 [0.8, 13.8] \\
+\midrule
+Centred advantages only, lr $2.25\times10^{-4}$, 150 steps & +5.0 [\textminus1.5, 11.5] & \textminus0.2 [\textminus7.0, 6.2] & \textminus5.2 [\textminus12.1, 1.2] & \textminus0.4 [\textminus6.2, 6.2] \\
+Centred advantages only, lr $2.25\times10^{-4}$, 450 steps & +13.0 [6.9, 19.6] & \textminus1.2 [\textminus8.3, 5.4] & \textminus14.2 [\textminus20.4, \textminus7.9] & +7.2 [1.1, 13.4] \\
+\midrule
+Rejection sampling, 1 round, full fine-tuning & +15.7 [9.4, 21.7] & +3.2 [\textminus3.6, 10.5] & \textminus12.5 [\textminus18.1, \textminus6.4] & \textminus0.8 [\textminus5.3, 3.9] \\
+Distillation, full fine-tuning & +15.7 [8.2, 22.7] & +20.0 [13.7, 26.2] & +4.2 [\textminus1.5, 10.8] & +19.2 [11.3, 27.3] \\
+\bottomrule\end{tabular}}\end{table}

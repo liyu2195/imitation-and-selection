@@ -1,0 +1,26 @@
+\begin{table}[!htbp]
+  \caption{\textbf{Teachers far stronger than the student.} Phi-4-mini and Granite-3.1-8B teach Qwen2.5-0.5B and SmolLM2-1.7B on GSM8K by full fine-tuning: distillation on the teacher's reasoning, and one round of rejection sampling. Four student-teacher pairs, pooled; points; 95\% intervals over parents (siblings) and over rows (training rows). A wrong label is alien if the untrained student never gives it on its training problem in 16 tries. Exposed and unexposed are the two files of the crossover; the all-true twin is the same learner on the file with every label true.}
+  \label{tab:strong}
+  \centering\small
+  \begin{tabular}{lcc}
+    \toprule
+    Contrast & Alien & Reachable \\
+    \midrule
+    \multicolumn{3}{l}{\emph{New problems: rate of the teacher's wrong answer on siblings}} \\
+    Distillation, exposed $-$ unexposed & \textminus1.9 [\textminus8.3, 4.1] & +13.1 [5.9, 21.1] \\
+    Distillation, exposed $-$ untrained & +2.8 [\textminus5.2, 9.8] & +13.7 [6.9, 20.9] \\
+    Distillation, exposed $-$ all-true twin & +2.4 [\textminus6.0, 9.4] & +14.9 [7.1, 22.4] \\
+    Distillation, all-true twin $-$ untrained & +0.5 [\textminus7.7, 8.6] & \textminus1.3 [\textminus7.4, 5.2] \\
+    Rejection sampling, exposed $-$ unexposed & +1.9 [\textminus2.1, 6.2] & +5.7 [\textminus1.0, 12.4] \\
+    Rejection sampling, exposed $-$ untrained & \textminus2.8 [\textminus7.1, 2.0] & +4.9 [\textminus0.8, 11.0] \\
+    Distillation $-$ rejection sampling, both exposed & +5.7 [\textminus0.5, 11.9] & +8.8 [2.9, 14.5] \\
+    \quad items (parents) & 212 (94) & 388 (130) \\
+    \midrule
+    \multicolumn{3}{l}{\emph{Training rows: the wrong label on its own problem}} \\
+    Distillation, exposed $-$ unexposed & +5.9 [3.2, 8.7] & +11.8 [8.0, 15.4] \\
+    Rejection sampling, exposed $-$ unexposed & \textminus0.2 [\textminus2.1, 1.6] & +9.8 [6.1, 13.2] \\
+    Distillation $-$ rejection sampling & +6.1 [2.7, 9.8] & +2.0 [\textminus2.8, 6.8] \\
+    \quad wrong rows & 561 & 897 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
