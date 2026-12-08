@@ -1,5 +1,11 @@
 # Imitation Imports a Teacher's Mistakes; Selection Entrenches the Student's Own
 
+[![arXiv:2612.11691](https://img.shields.io/badge/arXiv-2612.11691-B31B1B)](https://arxiv.org/abs/2612.11691)
+[![HF Paper](https://img.shields.io/badge/HF-Paper-FFD21E?logo=huggingface&logoColor=FFD21E)](https://huggingface.co/papers/2612.11691)
+[![Release draft20](https://img.shields.io/badge/Release-draft20-22685B)](https://github.com/liyu2195/imitation-and-selection/releases/tag/draft20)
+
+![Distillation pulls with weight 1 − p, while rejection sampling and GRPO have zero weight at p = 0. With a 10% audit budget on GSM8K, reachable-first auditing removed 79% of excess wrong answers on training items after one rejection-sampling round, versus 21% for disagreement-first auditing.](paper/figs/mechanism-and-audit.svg)
+
 Code, run plans and stored outputs for the paper by Liang Yue, Lekai Chen, Eric A. Vance, Alvaro Velasquez and Ashutosh Trivedi
 (University of Colorado Boulder).
 
