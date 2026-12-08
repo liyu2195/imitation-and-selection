@@ -17,8 +17,14 @@ if __name__ == "__main__":
             parts = []
             for learner in ("rs1", "dsftC"):
                 name, s = tc(st, h, learner); open(f"plans/{name}.sh", "w").write(s); parts.append(name)
-            q = (f"# code benchmark, strong coder teacher, {st} on file tC{h} (Claude for Liang, 5 Dec 2026): one round of rejection sampling, then\n"
-                 "# distillation of the teacher's programs; runs one after another; each sub-plan skips itself when its RUN.done exists.\n"
+            if st == "q15":
+                description = ("one round of rejection sampling, then\n"
+                               "# distillation of the teacher's programs")
+            else:
+                description = ("distillation of the teacher's programs, then one round of\n"
+                               "# rejection sampling (after the shared round-1 samples exist)")
+            q = (f"# code benchmark, strong coder teacher, {st} on file tC{h} (Claude for Liang, 5 Dec 2026): "
+                 f"{description}; runs one after another; each sub-plan skips itself when its RUN.done exists.\n"
                  f"for R in {' '.join(parts if st == 'q15' else parts[::-1])}; do\n"
                  "  gcloud storage cp -q $C/plans/$R.sh $D/sub_$R.sh > /dev/null 2>&1 && bash $D/sub_$R.sh || echo \"$R plan missing\"\ndone\n")
             open(f"plans/cC_{st}{h}.sh", "w").write(q); print(f"cC_{st}{h}", parts)

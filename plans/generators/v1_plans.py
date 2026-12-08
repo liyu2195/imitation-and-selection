@@ -1,14 +1,19 @@
 # Plans for the arXiv v1 runs (Claude for Liang, 5 Dec 2026 03:55 UTC): MATH v2 gold RS1 + matched 10% audits (q3, phi, q7 on tQa / tSa),
 # RS3 (q3 x 4 files, q7 tQ pair), uninterrupted 450-step strong RL for q3 (x 4; mid eval at 150 plus a checkpoint eval at 300; trainer
-# timeout raised to 70,000 s since MATH steps take ~2 min), and the GSM8K seed-2 strong-RL continuation 450 -> 900 (q15 tQ pair).
-import math2_plans as M, cont_plans2 as CP
+# timeout raised to 70,000 s since MATH steps take ~2 min).
+import math2_plans as M
 out = []
 def w(name, s):
     open(f"plans/{name}.sh", "w").write(s); out.append(name)
 for st in ("q3", "phi", "q7"):
     w(*M.math2_plan(st, "gold", "rs1"))
     for f in ("tQa", "tSa"):
-        for a in ("la10", "df10", "rd10"):
+        audits = ("la10", "df10", "rd10")
+        if f == "tSa" and st == "phi":
+            audits = ("la10",)
+        if f == "tSa" and st == "q7":
+            audits = ("la10", "rd10")
+        for a in audits:
             w(*M.math2_plan(st, f"{f}.{a}.{st}", "rs1"))
 for st, fs in (("q3", ("tQa", "tQb", "tSa", "tSb")), ("q7", ("tQa", "tQb"))):
     for f in fs:
@@ -23,7 +28,4 @@ for f in ("tQa", "tQb", "tSa", "tSb"):
     i = s.index("gcloud storage cp -q -r $W/* $C/math2/out/runs/$R/")
     s = s[:i] + add + "\n" + s[i:]
     w(name, s)
-for f in ("tQa", "tQb"):
-    w(*CP.cont_plan2("q15", f, "--lr,1e-4,--kl_beta,0,--seed,2", 450, 900, mid=675, every=75,
-                     src=f"q15_{f}_grpo2_lr1e-4b0s2steps450", ck_evals=(525, 600, 750, 825), mid_test=True))
 print(len(out)); print(" ".join(out))

@@ -34,3 +34,4 @@ the model that produced them; see each model card on Hugging Face.
 - Llama-3.1-8B-Instruct (Meta), DeepSeek-R1-Distill-Llama-8B (DeepSeek), OpenMath2-Llama3.1-8B (NVIDIA): the MATH siblings were
   written and checked with these models, and Llama-3.1-8B-Instruct wrote the code siblings. Built with Llama.
 - DeepSeek-Coder-6.7B-Instruct (DeepSeek): checked the code siblings.
+- 01-ai/Yi-1.5-9B-Chat (01.AI): its sampled answers contributed to the MATH problem pool used to generate variants. The two crossover teachers for MATH are Qwen2.5-1.5B-Instruct and Granite-3.1-8B-Instruct.

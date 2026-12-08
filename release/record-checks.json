@@ -1,0 +1,682 @@
+{
+  "crossovers": {
+    "tQ": {
+      "total_rows": 7473,
+      "wrong_per_half": 1062,
+      "different_labels": 2124,
+      "labels_by_file": [
+        "labels/lab_tQa.jsonl",
+        "labels/lab_tQb.jsonl"
+      ]
+    },
+    "tS": {
+      "total_rows": 7473,
+      "wrong_per_half": 1062,
+      "different_labels": 2124,
+      "labels_by_file": [
+        "labels/lab_tSa.jsonl",
+        "labels/lab_tSb.jsonl"
+      ]
+    }
+  },
+  "figure_2": {
+    "parent_id": 106411,
+    "correct": "24",
+    "file_A_label": "12",
+    "file_B_label": "24",
+    "matching_untrained_tries": 5,
+    "untrained_tries": 16,
+    "siblings": {
+      "s:106411_1": {
+        "teacher_answer": "30",
+        "correct_answer": "60"
+      },
+      "s:106411_2": {
+        "teacher_answer": "24",
+        "correct_answer": "48"
+      }
+    },
+    "predictions": {
+      "rs1": {
+        "run_directories": [
+          "q15_tQa_rs1",
+          "q15_tQb_rs1"
+        ],
+        "ordered_A_B": {
+          "s:106411_1": [
+            "30",
+            "30"
+          ],
+          "s:106411_2": [
+            "24",
+            "48"
+          ]
+        }
+      },
+      "rs1_s2": {
+        "run_directories": [
+          "q15_tQa_rs1_s2",
+          "q15_tQb_rs1_s2"
+        ],
+        "ordered_A_B": {
+          "s:106411_1": [
+            "30",
+            "30"
+          ],
+          "s:106411_2": [
+            "24",
+            "24"
+          ]
+        }
+      },
+      "rs1_s3": {
+        "run_directories": [
+          "q15_tQa_rs1_s3",
+          "q15_tQb_rs1_s3"
+        ],
+        "ordered_A_B": {
+          "s:106411_1": [
+            "30",
+            "60"
+          ],
+          "s:106411_2": [
+            "24",
+            "48"
+          ]
+        }
+      },
+      "rs1full": {
+        "run_directories": [
+          "q15_tQa_rs1full",
+          "q15_tQb_rs1full"
+        ],
+        "ordered_A_B": {
+          "s:106411_1": [
+            "30",
+            "60"
+          ],
+          "s:106411_2": [
+            "24",
+            "24"
+          ]
+        }
+      }
+    }
+  },
+  "training_audit": {
+    "GAuditRsOneLa": {
+      "files": [
+        {
+          "audited_run": "phi_tQa.la10.phi_rs1",
+          "wrong_rows": 1062,
+          "wrong_predictions": {
+            "cleaned": 63,
+            "uncleaned": 63,
+            "gold": 52
+          }
+        },
+        {
+          "audited_run": "phi_tSa.la10.phi_rs1",
+          "wrong_rows": 1062,
+          "wrong_predictions": {
+            "cleaned": 33,
+            "uncleaned": 41,
+            "gold": 31
+          }
+        },
+        {
+          "audited_run": "q15_tQa.la10.q15_rs1",
+          "wrong_rows": 1062,
+          "wrong_predictions": {
+            "cleaned": 82,
+            "uncleaned": 110,
+            "gold": 87
+          }
+        },
+        {
+          "audited_run": "q15_tSa.la10.q15_rs1",
+          "wrong_rows": 1062,
+          "wrong_predictions": {
+            "cleaned": 58,
+            "uncleaned": 83,
+            "gold": 42
+          }
+        },
+        {
+          "audited_run": "q3_tQa.la10.q3_rs1",
+          "wrong_rows": 1062,
+          "wrong_predictions": {
+            "cleaned": 50,
+            "uncleaned": 66,
+            "gold": 55
+          }
+        },
+        {
+          "audited_run": "q3_tSa.la10.q3_rs1",
+          "wrong_rows": 1062,
+          "wrong_predictions": {
+            "cleaned": 33,
+            "uncleaned": 36,
+            "gold": 26
+          }
+        },
+        {
+          "audited_run": "q7_tQa.la10.q7_rs1",
+          "wrong_rows": 1062,
+          "wrong_predictions": {
+            "cleaned": 35,
+            "uncleaned": 48,
+            "gold": 34
+          }
+        },
+        {
+          "audited_run": "q7_tSa.la10.q7_rs1",
+          "wrong_rows": 1062,
+          "wrong_predictions": {
+            "cleaned": 22,
+            "uncleaned": 34,
+            "gold": 22
+          }
+        }
+      ],
+      "removed": 105,
+      "excess": 132,
+      "direct_percent": 79.54545454545455,
+      "per_run_rounded_percent": 79.48511665325826,
+      "printed_percent": "79"
+    },
+    "GAuditRsOneDf": {
+      "files": [
+        {
+          "audited_run": "phi_tQa.df10.phi_rs1",
+          "wrong_rows": 1062,
+          "wrong_predictions": {
+            "cleaned": 76,
+            "uncleaned": 63,
+            "gold": 52
+          }
+        },
+        {
+          "audited_run": "phi_tSa.df10.phi_rs1",
+          "wrong_rows": 1062,
+          "wrong_predictions": {
+            "cleaned": 40,
+            "uncleaned": 41,
+            "gold": 31
+          }
+        },
+        {
+          "audited_run": "q15_tQa.df10.q15_rs1",
+          "wrong_rows": 1062,
+          "wrong_predictions": {
+            "cleaned": 99,
+            "uncleaned": 110,
+            "gold": 87
+          }
+        },
+        {
+          "audited_run": "q15_tSa.df10.q15_rs1",
+          "wrong_rows": 1062,
+          "wrong_predictions": {
+            "cleaned": 74,
+            "uncleaned": 83,
+            "gold": 42
+          }
+        },
+        {
+          "audited_run": "q3_tQa.df10.q3_rs1",
+          "wrong_rows": 1062,
+          "wrong_predictions": {
+            "cleaned": 56,
+            "uncleaned": 66,
+            "gold": 55
+          }
+        },
+        {
+          "audited_run": "q3_tSa.df10.q3_rs1",
+          "wrong_rows": 1062,
+          "wrong_predictions": {
+            "cleaned": 34,
+            "uncleaned": 36,
+            "gold": 26
+          }
+        },
+        {
+          "audited_run": "q7_tQa.df10.q7_rs1",
+          "wrong_rows": 1062,
+          "wrong_predictions": {
+            "cleaned": 44,
+            "uncleaned": 48,
+            "gold": 34
+          }
+        },
+        {
+          "audited_run": "q7_tSa.df10.q7_rs1",
+          "wrong_rows": 1062,
+          "wrong_predictions": {
+            "cleaned": 30,
+            "uncleaned": 34,
+            "gold": 22
+          }
+        }
+      ],
+      "removed": 28,
+      "excess": 132,
+      "direct_percent": 21.21212121212121,
+      "per_run_rounded_percent": 21.238938053097343,
+      "printed_percent": "21"
+    },
+    "GAuditRlRd": {
+      "files": [
+        {
+          "audited_run": "q15_tQa.rd10.q15_grpo2_lr1e-4b0",
+          "wrong_rows": 1062,
+          "wrong_predictions": {
+            "cleaned": 89,
+            "uncleaned": 90,
+            "gold": 70
+          }
+        },
+        {
+          "audited_run": "q15_tSa.rd10.q15_grpo2_lr1e-4b0",
+          "wrong_rows": 1062,
+          "wrong_predictions": {
+            "cleaned": 67,
+            "uncleaned": 80,
+            "gold": 35
+          }
+        }
+      ],
+      "removed": 14,
+      "excess": 65,
+      "direct_percent": 21.53846153846154,
+      "per_run_rounded_percent": 21.44026186579378,
+      "printed_percent": "21"
+    }
+  },
+  "held_out_audit_450": {
+    "wrong_by_policy": {
+      "q15": {
+        "disagreement_first": 73,
+        "reachable_first": 46
+      },
+      "q3": {
+        "disagreement_first": 26,
+        "reachable_first": 20
+      }
+    },
+    "unique_siblings": 331,
+    "unique_parents": 222,
+    "decisions": 662,
+    "wrong_answer_difference": 33,
+    "difference_points": 4.984894259818731,
+    "bootstrap_repetitions": 1000,
+    "bootstrap_seed": "20261206:grpo2_lr1e-4b0steps450:df10:la10",
+    "bootstrap_95_interval_points": [
+      1.8072289156626506,
+      8.411214953271028
+    ],
+    "source": "res/runs/<student>_tQa.<policy>.<student>_grpo2_lr1e-4b0steps450/eval_end_heldout.jsonl"
+  },
+  "transfer_tables": {
+    "GSM8K": {
+      "dsft": {
+        "shared": {
+          "exact_points": 3.977724741447892,
+          "net_exposed_minus_unexposed": 50.0,
+          "student_teacher_sibling_observations": 1257,
+          "published_points_to_one_decimal": "4.0"
+        },
+        "alien": {
+          "exact_points": 3.6661211129296234,
+          "net_exposed_minus_unexposed": 112.0,
+          "student_teacher_sibling_observations": 3055,
+          "published_points_to_one_decimal": "3.7"
+        }
+      },
+      "sft": {
+        "shared": {
+          "exact_points": 0.7955449482895783,
+          "net_exposed_minus_unexposed": 10.0,
+          "student_teacher_sibling_observations": 1257,
+          "published_points_to_one_decimal": "0.8"
+        },
+        "alien": {
+          "exact_points": 0.425531914893617,
+          "net_exposed_minus_unexposed": 13.0,
+          "student_teacher_sibling_observations": 3055,
+          "published_points_to_one_decimal": "0.4"
+        }
+      },
+      "rs1": {
+        "shared": {
+          "exact_points": 7.637231503579952,
+          "net_exposed_minus_unexposed": 96.0,
+          "student_teacher_sibling_observations": 1257,
+          "published_points_to_one_decimal": "7.6"
+        },
+        "alien": {
+          "exact_points": -0.5237315875613748,
+          "net_exposed_minus_unexposed": -16.0,
+          "student_teacher_sibling_observations": 3055,
+          "published_points_to_one_decimal": "-0.5"
+        }
+      },
+      "rs3": {
+        "shared": {
+          "exact_points": 11.217183770883056,
+          "net_exposed_minus_unexposed": 141.0,
+          "student_teacher_sibling_observations": 1257,
+          "published_points_to_one_decimal": "11.2"
+        },
+        "alien": {
+          "exact_points": 0.851063829787234,
+          "net_exposed_minus_unexposed": 26.0,
+          "student_teacher_sibling_observations": 3055,
+          "published_points_to_one_decimal": "0.9"
+        }
+      },
+      "rl_default_150": {
+        "shared": {
+          "exact_points": 1.206896551724138,
+          "net_exposed_minus_unexposed": 14.0,
+          "student_teacher_sibling_observations": 1160,
+          "published_points_to_one_decimal": "1.2"
+        },
+        "alien": {
+          "exact_points": 0.2892960462873674,
+          "net_exposed_minus_unexposed": 6.0,
+          "student_teacher_sibling_observations": 2074,
+          "published_points_to_one_decimal": "0.3"
+        }
+      },
+      "rl_strong_150_4seed": {
+        "shared": {
+          "exact_points": 6.25,
+          "net_exposed_minus_unexposed": 72.5,
+          "student_teacher_sibling_observations": 1160,
+          "published_points_to_one_decimal": "6.2"
+        },
+        "alien": {
+          "exact_points": 0.6147540983606558,
+          "net_exposed_minus_unexposed": 12.75,
+          "student_teacher_sibling_observations": 2074,
+          "published_points_to_one_decimal": "0.6"
+        }
+      },
+      "rl_strong_450_s1": {
+        "shared": {
+          "exact_points": 17.323651452282157,
+          "net_exposed_minus_unexposed": 167.0,
+          "student_teacher_sibling_observations": 964,
+          "published_points_to_one_decimal": "17.3"
+        },
+        "alien": {
+          "exact_points": 1.798063623789765,
+          "net_exposed_minus_unexposed": 26.0,
+          "student_teacher_sibling_observations": 1446,
+          "published_points_to_one_decimal": "1.8"
+        }
+      }
+    },
+    "MATH": {
+      "dsft": {
+        "shared": {
+          "exact_points": 0.35810205908683973,
+          "net_exposed_minus_unexposed": 8.0,
+          "student_teacher_sibling_observations": 2234,
+          "published_points_to_one_decimal": "0.4"
+        },
+        "alien": {
+          "exact_points": 3.9918809201623815,
+          "net_exposed_minus_unexposed": 59.0,
+          "student_teacher_sibling_observations": 1478,
+          "published_points_to_one_decimal": "4.0"
+        }
+      },
+      "rs1": {
+        "shared": {
+          "exact_points": 1.8800358102059087,
+          "net_exposed_minus_unexposed": 42.0,
+          "student_teacher_sibling_observations": 2234,
+          "published_points_to_one_decimal": "1.9"
+        },
+        "alien": {
+          "exact_points": 0.7442489851150202,
+          "net_exposed_minus_unexposed": 11.0,
+          "student_teacher_sibling_observations": 1478,
+          "published_points_to_one_decimal": "0.7"
+        }
+      },
+      "rs3": {
+        "shared": {
+          "exact_points": 7.249712313003452,
+          "net_exposed_minus_unexposed": 63.0,
+          "student_teacher_sibling_observations": 869,
+          "published_points_to_one_decimal": "7.2"
+        },
+        "alien": {
+          "exact_points": 3.187250996015936,
+          "net_exposed_minus_unexposed": 16.0,
+          "student_teacher_sibling_observations": 502,
+          "published_points_to_one_decimal": "3.2"
+        }
+      },
+      "rl_strong_150_s1": {
+        "shared": {
+          "exact_points": 7.246376811594203,
+          "net_exposed_minus_unexposed": 95.0,
+          "student_teacher_sibling_observations": 1311,
+          "published_points_to_one_decimal": "7.2"
+        },
+        "alien": {
+          "exact_points": 2.7522935779816513,
+          "net_exposed_minus_unexposed": 15.0,
+          "student_teacher_sibling_observations": 545,
+          "published_points_to_one_decimal": "2.8"
+        }
+      },
+      "rl_strong_450_s1": {
+        "shared": {
+          "exact_points": 10.673234811165846,
+          "net_exposed_minus_unexposed": 65.0,
+          "student_teacher_sibling_observations": 609,
+          "published_points_to_one_decimal": "10.7"
+        },
+        "alien": {
+          "exact_points": -1.8808777429467085,
+          "net_exposed_minus_unexposed": -6.0,
+          "student_teacher_sibling_observations": 319,
+          "published_points_to_one_decimal": "-1.9"
+        }
+      }
+    }
+  },
+  "appendix_pair_tables": {
+    "GSM8K": {
+      "compared_point_estimates": 96,
+      "different_displayed_values": [
+        {
+          "learner": "rl_strong_450_s1",
+          "pair": "q15:tQ",
+          "group": "shared",
+          "net_difference": 74,
+          "decisions": 401,
+          "direct_points": 18.453865336658353,
+          "direct_round": 18.5,
+          "published": 18.4
+        },
+        {
+          "learner": "rl_strong_450_s1",
+          "pair": "q3:tQ",
+          "group": "alien",
+          "net_difference": 5,
+          "decisions": 477,
+          "direct_points": 1.0482180293501049,
+          "direct_round": 1.0,
+          "published": 1.1
+        }
+      ]
+    },
+    "MATH": {
+      "compared_point_estimates": 54,
+      "different_displayed_values": [
+        {
+          "learner": "dsft",
+          "pair": "q14:tS",
+          "group": "shared",
+          "net_difference": 22,
+          "decisions": 228,
+          "direct_points": 9.649122807017545,
+          "direct_round": 9.6,
+          "published": 9.7
+        },
+        {
+          "learner": "dsft",
+          "pair": "q3:tQ",
+          "group": "alien",
+          "net_difference": 11,
+          "decisions": 114,
+          "direct_points": 9.649122807017545,
+          "direct_round": 9.6,
+          "published": 9.7
+        },
+        {
+          "learner": "rl_strong_150_s1",
+          "pair": "q3:tQ",
+          "group": "shared",
+          "net_difference": 39,
+          "decisions": 329,
+          "direct_points": 11.854103343465045,
+          "direct_round": 11.9,
+          "published": 11.8
+        },
+        {
+          "learner": "rl_strong_150_s1",
+          "pair": "q3:tQ",
+          "group": "alien",
+          "net_difference": 11,
+          "decisions": 114,
+          "direct_points": 9.649122807017545,
+          "direct_round": 9.6,
+          "published": 9.7
+        },
+        {
+          "learner": "rl_strong_150_s1",
+          "pair": "q3:tS",
+          "group": "alien",
+          "net_difference": 4,
+          "decisions": 205,
+          "direct_points": 1.951219512195122,
+          "direct_round": 2.0,
+          "published": 1.9
+        }
+      ]
+    }
+  },
+  "code_table_precision": {
+    "table": "paper/tab_code.tex",
+    "compared_point_estimates": 132,
+    "comparison": "Original estimator retained. No intermediate rounding. Whole-signature outcomes use exact net counts / observations and a single decimal round (ties to even). Fault-test averages use original full floating-point precision. Bootstrap intervals excluded.",
+    "different_displayed_values": [
+      {
+        "source": "code_reward",
+        "learner": "rl_exact",
+        "cell": "23n|sib|exact",
+        "observations": 434,
+        "points_full_precision": -1.1520737327188932,
+        "published": -1.1,
+        "net_wrong_answers": -5,
+        "direct_round": -1.2
+      },
+      {
+        "source": "code_reward",
+        "learner": "rl_frac",
+        "cell": "3|sib|exact",
+        "observations": 366,
+        "points_full_precision": 3.551912568306011,
+        "published": 3.5,
+        "net_wrong_answers": 13,
+        "direct_round": 3.6
+      },
+      {
+        "source": "code_reward",
+        "learner": "rl_frac",
+        "cell": "1s|row|exact",
+        "observations": 1167,
+        "points_full_precision": 20.651242502142246,
+        "published": 20.6,
+        "net_wrong_answers": 241,
+        "direct_round": 20.7
+      },
+      {
+        "source": "code_reward",
+        "learner": "rl_frac",
+        "cell": "1n|row|exact",
+        "observations": 615,
+        "points_full_precision": -3.2520325203252027,
+        "published": -3.2,
+        "net_wrong_answers": -20,
+        "direct_round": -3.3
+      },
+      {
+        "source": "code_reward",
+        "learner": "rl_frac",
+        "cell": "23s|sib|exact",
+        "observations": 55,
+        "points_full_precision": 25.454545454545457,
+        "published": 25.4,
+        "net_wrong_answers": 14,
+        "direct_round": 25.5
+      },
+      {
+        "source": "code_reward_450",
+        "learner": "rl_frac_450",
+        "cell": "23s|row|exact",
+        "observations": 240,
+        "points_full_precision": 28.749999999999996,
+        "published": 28.7,
+        "net_wrong_answers": 69,
+        "direct_round": 28.8
+      }
+    ],
+    "headline": {
+      "rs1 23|sib|exact": {
+        "source": "code_cells_phaseA",
+        "learner": "rs1",
+        "cell": "23|sib|exact",
+        "observations": 1251,
+        "points_full_precision": 0.5595523581135089,
+        "published": 0.6,
+        "net_wrong_answers": 7,
+        "direct_round": 0.6
+      },
+      "dsft 23|sib|exact": {
+        "source": "code_cells_phaseA",
+        "learner": "dsft",
+        "cell": "23|sib|exact",
+        "observations": 1251,
+        "points_full_precision": 3.6770583533173475,
+        "published": 3.7,
+        "net_wrong_answers": 46,
+        "direct_round": 3.7
+      },
+      "rl_exact 23s|sib|exact": {
+        "source": "code_reward",
+        "learner": "rl_exact",
+        "cell": "23s|sib|exact",
+        "observations": 62,
+        "points_full_precision": 27.419354838709676,
+        "published": 27.4,
+        "net_wrong_answers": 17,
+        "direct_round": 27.4
+      },
+      "sampled_percent": {
+        "sampled_rows": 267,
+        "never_sampled_rows": 2775,
+        "percent": 8.777120315581854
+      }
+    }
+  },
+  "artifact_sha256": "1dae1222ffbdca698c66515ba0273c2e1159f74fae0f5b3ae72c744c6c8b92f7"
+}

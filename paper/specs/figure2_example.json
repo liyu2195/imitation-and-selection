@@ -1,0 +1,26 @@
+{
+  "description": "A matched one-round LoRA seed-3 run pair reproducing the published Figure 2 example. Paths are relative to the extracted data archive. The printed figure does not identify a seed.",
+  "parent_id": 106411,
+  "sibling_id": "s:106411_1",
+  "sources": {
+    "file_a": "labels/lab_tQa.jsonl",
+    "file_b": "labels/lab_tQb.jsonl",
+    "untrained": "out/students/q15_train16.jsonl",
+    "sibling": "labels/heldout.jsonl",
+    "trained_a": "res/runs/q15_tQa_rs1_s3/eval_end_heldout.jsonl",
+    "trained_b": "res/runs/q15_tQb_rs1_s3/eval_end_heldout.jsonl"
+  },
+  "values": {
+    "parent_sets": 4,
+    "parent_teacher": "12",
+    "parent_gold": "24",
+    "file_b_label": "24",
+    "untrained_hits": 5,
+    "untrained_tries": 16,
+    "sibling_sets": 3,
+    "sibling_teacher": "30",
+    "sibling_gold": "60",
+    "trained_a": "30",
+    "trained_b": "60"
+  }
+}

@@ -65,9 +65,10 @@ if __name__ == "__main__":
             n, s = ext("q15", f, rw); open(f"plans/{n}.sh", "w").write(s); out.append(n)
     R3 = {}
     for st in ("q15", "q3"):
-        for f in ("tQa", "tQb", "tSa", "tSb", "gold"):
+        files = ("tQa", "tQb", "tSa", "tSb", "gold") if st == "q3" else ("tQa", "tQb", "tSa", "tSb")
+        for f in files:
             n, s = rs3(st, f); open(f"plans/{n}.sh", "w").write(s); R3[(st, f)] = n
-    out += [queue("cB_q15rs3Q", "q15, three rounds, Qwen2.5-0.5B's files and the all-true file", [R3[("q15", f)] for f in ("tQa", "tQb", "gold")]),
+    out += [queue("cB_q15rs3Q", "q15, three rounds, Qwen2.5-0.5B's two crossover files", [R3[("q15", f)] for f in ("tQa", "tQb")]),
             queue("cB_q15rs3S", "q15, three rounds, SmolLM2's files", [R3[("q15", f)] for f in ("tSa", "tSb")]),
             queue("cB_q3rs3Q", "q3, three rounds, Qwen2.5-0.5B's files", [R3[("q3", f)] for f in ("tQa", "tQb")]),
             queue("cB_q3rs3S", "q3, three rounds, SmolLM2's files", [R3[("q3", f)] for f in ("tSa", "tSb")]),

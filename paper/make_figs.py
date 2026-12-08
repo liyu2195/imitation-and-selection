@@ -2,6 +2,8 @@
 # Palette: categorical slots 1-3 of the dataviz reference palette (validated: CVD separation and normal-vision floor pass; contrast
 # warning relieved by legends, direct labels and marker shapes). One axis per panel; text in neutral inks.
 import json, os
+import re
+from pathlib import Path
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -221,10 +223,60 @@ def fig_weight():
     fig.legend(handles=hs, loc="outside upper center", ncol=3, fontsize=5.9, handletextpad=0.2, columnspacing=0.8, borderaxespad=0.1)
     save(fig, "fig_weight.pdf", 3.25)
 
+def figure2_example():
+    """Read the seed-3 example from the release records, or its bundled extract on a source-only checkout."""
+    with (Path(HERE) / "specs" / "figure2_example.json").open() as stream:
+        case = json.load(stream)
+    root = Path(HERE).parent
+    files = {key: root / name for key, name in case["sources"].items()}
+    data_roots = {root / Path(name).parts[0] for name in case["sources"].values()}
+    if not any(path.is_dir() for path in data_roots):
+        return case["values"]
+
+    def row(source, item_id):
+        with files[source].open() as stream:
+            for item in map(json.loads, stream):
+                if item["idx"] == item_id:
+                    return item
+        raise ValueError(f"{item_id} missing in {files[source]}")
+
+    def sets(question):
+        match = re.search(r"(\d+) sets of earrings", question)
+        if match is None:
+            raise ValueError(f"Unrecognized Figure 2 problem: {question}")
+        return int(match.group(1))
+
+    parent = case["parent_id"]
+    sibling = case["sibling_id"]
+    file_a = row("file_a", parent)
+    file_b = row("file_b", parent)
+    untrained = row("untrained", parent)["answers"]
+    heldout = row("sibling", sibling)
+    if heldout["parent"] != parent or heldout["t"]["tQ"]["parent"] != "A":
+        raise ValueError("Figure 2 sibling no longer belongs to the exposed parent in file a")
+    values = {
+        "parent_sets": sets(file_a["question"]),
+        "parent_teacher": file_a["label"],
+        "parent_gold": file_a["gold"],
+        "file_b_label": file_b["label"],
+        "untrained_hits": untrained.count(file_a["label"]),
+        "untrained_tries": len(untrained),
+        "sibling_sets": sets(heldout["question"]),
+        "sibling_teacher": heldout["t"]["tQ"]["ans"],
+        "sibling_gold": heldout["gold"],
+        "trained_a": row("trained_a", sibling)["answers"][0],
+        "trained_b": row("trained_b", sibling)["answers"][0],
+    }
+    if values != case["values"]:
+        changed = ", ".join(key for key in values if values[key] != case["values"].get(key))
+        raise ValueError(f"Figure 2 source records disagree with the published example: {changed}")
+    return values
+
 def fig_banner():
     """Figure 2, the page-2 banner. Left: the crossover on one parent (Rebecca's earrings). Right: one round of rejection sampling admits the share of a file's
     wrong labels predicted from 16 untrained tries, no fitted parameter, 24 runs."""
     from matplotlib.patches import FancyBboxPatch, Rectangle
+    case = figure2_example()
     W, H = 6.75, 1.95
     fig = plt.figure(figsize=(W, H))
     ax = fig.add_axes([0, 0, 4.30 / W, 1]); ax.set_xlim(0, 4.30); ax.set_ylim(0, H); ax.axis("off")
@@ -242,12 +294,12 @@ def fig_banner():
     TOP, BOT, MID = 1.68, 0.30, 0.99
     # 1: the parent and the teacher's label
     x0, w = cols[0]; box(x0, BOT, w, TOP - BOT); cx = x0 + w / 2
-    t(cx, 1.52, "Rebecca's earrings:", fontweight="bold"); t(cx, 1.37, "gemstones for 4 sets", color=INK2); t(cx, 1.24, "of earrings", color=INK2)
-    t(cx, 0.98, "Teacher:  12", fontsize=7.2, fontweight="bold"); t(cx, 0.79, "Truth:  24", fontsize=7.2)
+    t(cx, 1.52, "Rebecca's earrings:", fontweight="bold"); t(cx, 1.37, f"gemstones for {case['parent_sets']} sets", color=INK2); t(cx, 1.24, "of earrings", color=INK2)
+    t(cx, 0.98, f"Teacher:  {case['parent_teacher']}", fontsize=7.2, fontweight="bold"); t(cx, 0.79, f"Truth:  {case['parent_gold']}", fontsize=7.2)
     t(cx, 0.52, "(forgets that a set", fontsize=5.5, color=INK2); t(cx, 0.41, "is two earrings)", fontsize=5.5, color=INK2)
     # 2: file a carries the wrong label, file b the truth
     x1, w1 = cols[1]; cx1 = x1 + w1 / 2
-    for (yb, nm, lab, sub) in ((MID + 0.04, "File $a$", "12  (wrong)", "parent exposed"), (BOT, "File $b$", "24  (true)", "parent unexposed")):
+    for (yb, nm, lab, sub) in ((MID + 0.04, "File $a$", f"{case['parent_teacher']}  (wrong)", "parent exposed"), (BOT, "File $b$", f"{case['file_b_label']}  (true)", "parent unexposed")):
         box(x1, yb, w1, TOP - MID - 0.04 if yb > BOT else MID - BOT - 0.04)
         hh = (TOP - MID - 0.04) if yb > BOT else (MID - BOT - 0.04); yc = yb + hh / 2
         t(cx1, yc + 0.17, nm, fontweight="bold"); t(cx1, yc, lab, fontsize=6.8); t(cx1, yc - 0.17, sub, fontsize=5.6, color=INK2)
@@ -255,22 +307,22 @@ def fig_banner():
     t(x1 + w1 / 2, 0.16, "wrong rows split at random: half A | half B", fontsize=5.4, color=INK2)
     # 3: 16 untrained tries split parents into reachable and alien
     x2, w2 = cols[2]; box(x2, BOT, w2, TOP - BOT); cx2 = x2 + w2 / 2
-    t(cx2, 1.53, "Untrained student,", fontweight="bold"); t(cx2, 1.40, "16 tries", fontweight="bold")
+    t(cx2, 1.53, "Untrained student,", fontweight="bold"); t(cx2, 1.40, f"{case['untrained_tries']} tries", fontweight="bold")
     def tries(y, k, col):
         s = 0.052; g = 0.0105; x = cx2 - (8 * s + 7 * g) / 2
-        for i in range(16):
+        for i in range(case["untrained_tries"]):
             r, c = divmod(i, 8)
             ax.add_patch(Rectangle((x + c * (s + g), y - r * (s + g)), s, s, fc=col if i < k else "white", ec=INK2, lw=0.4))
-    tries(1.20, 5, INK); t(cx2, 1.00, "says 12 in 5 of 16:", fontsize=5.9); t(cx2, 0.88, "reachable", fontsize=6.4, fontweight="bold")
+    tries(1.20, case["untrained_hits"], INK); t(cx2, 1.00, f"says {case['parent_teacher']} in {case['untrained_hits']} of {case['untrained_tries']}:", fontsize=5.9); t(cx2, 0.88, "reachable", fontsize=6.4, fontweight="bold")
     tries(0.67, 0, INK); t(cx2, 0.47, "a label it never says:", fontsize=5.9); t(cx2, 0.35, "alien", fontsize=6.4, fontweight="bold")
     arrow(x1 + w1 + 0.01, 1.33, x2 - 0.02, 1.12); arrow(x1 + w1 + 0.01, 0.63, x2 - 0.02, 0.86)
     # 4: train once on each file, test on a sibling with new numbers
     x3, w3 = cols[3]; cx3 = x3 + w3 / 2
-    for (yb, nm, ans, sub) in ((MID + 0.04, "Trained on $a$", "30", "the teacher's slip"), (BOT, "Trained on $b$", "60", "correct")):
+    for (yb, nm, ans, sub) in ((MID + 0.04, "Trained on $a$", case["trained_a"], "the teacher's slip"), (BOT, "Trained on $b$", case["trained_b"], "correct")):
         hh = (TOP - MID - 0.04) if yb > BOT else (MID - BOT - 0.04); box(x3, yb, w3, hh); yc = yb + hh / 2
         t(cx3, yc + 0.17, nm, fontweight="bold"); t(cx3, yc, ans, fontsize=7.4, fontweight="bold"); t(cx3, yc - 0.17, sub, fontsize=5.6, color=INK2)
     arrow(x2 + w2 + 0.01, 1.12, x3 - 0.02, 1.33); arrow(x2 + w2 + 0.01, 0.86, x3 - 0.02, 0.63)
-    t(cx3, 0.16, "sibling: 3 sets; truth 60, teacher 30", fontsize=5.4, color=INK2)
+    t(cx3, 0.16, f"sibling: {case['sibling_sets']} sets; truth {case['sibling_gold']}, teacher {case['sibling_teacher']}", fontsize=5.4, color=INK2)
     # right: predicted vs measured admission, 24 runs
     d = j("gsm_train.json")["hearing_pred"]
     bx = fig.add_axes([4.78 / W, 0.30 / H, 1.82 / W, 1.42 / H])

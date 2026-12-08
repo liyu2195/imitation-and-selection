@@ -33,5 +33,13 @@ $P/paper_compute.py --out paper/res/compute.json > /dev/null                  # 
 $P/paper_prop1.py --out paper/res/prop1.json > /dev/null                     # Proposition 1 in exact arithmetic, its weights, stored rollouts' advantages
 bash paper/code_rebuild.sh > /dev/null                                       # Code benchmark (main text and appendix)
 cd paper
-python3 gen_nums.py && python3 gen_tables.py && python3 make_figs.py
-command -v latexmk > /dev/null && latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex > /dev/null && echo "paper rebuilt: paper/main.pdf"
+python3 gen_nums.py
+python3 gen_tables.py
+python3 make_figs.py
+if [ -n "${FIG6_PYTHON:-}" ]; then
+  "$FIG6_PYTHON" -c 'from make_figs import fig_audit; fig_audit()'
+fi
+if command -v latexmk > /dev/null; then
+  latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex > /dev/null
+  echo "paper rebuilt: paper/main.pdf"
+fi

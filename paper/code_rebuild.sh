@@ -16,5 +16,5 @@ S="python3 code/paper_strong.py --students q15,q3 --learners rs1,dsftC,grpo2_lr1
 $S --out paper/res/code_strong.json > /tmp/cr_strong.log
 $S --items not_parent_true --out paper/res/code_strong_npt.json > /tmp/cr_strong_npt.log
 python3 code/paper_rollout_placebo.py --out paper/res/code_rollout_placebo.json > /tmp/cr_placebo.log                                  # selection check for the rollout split
-bash paper/code_stats.sh > /tmp/cr_stats.log 2>&1 || echo "code_stats.sh: see /tmp/cr_stats.log"
+bash paper/code_stats.sh > /tmp/cr_stats.log 2>&1 || { cat /tmp/cr_stats.log >&2; exit 1; }
 echo "code analyses written to paper/res/"
