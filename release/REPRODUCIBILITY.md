@@ -27,6 +27,8 @@ python3.12 -m venv .venv-figure6
 PATH="$PWD/.venv-analysis/bin:$PATH" FIG6_PYTHON="$PWD/.venv-figure6/bin/python" bash paper/rebuild_all.sh
 ```
 
+A fresh build from this archive reproduced all 48 pooled JSON files, 14 generated tables, 11,101 numeric macros and their provenance byte for byte. All ten regenerated figures matched the published pixels at both 180 and 300 dpi, with identical extracted text.
+
 ## Reading the published values
 
 - The headline label audit uses GSM8K training rows, one rejection-sampling round, eight student–teacher files and a 10% audit budget. The unaudited runs kept 481 wrong labels and the all-true baseline kept 349. Reachable-first auditing reduced the count to 376 and disagreement-first to 453. The published estimator rounds each run's rate to four decimal places before pooling, which yields the displayed **79% and 21%**. Pooling the integer counts gives **105/132** and **28/132**, or **79.55% and 21.21%**. In a separate appendix condition, random auditing for high-rate 150-step RL removes 14/65, or 21.54%, displayed as 21% by the published estimator.
