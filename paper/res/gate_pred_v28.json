@@ -1,0 +1,259 @@
+{
+ "note": "one round of rejection sampling, GSM8K; shares of a file's wrong labels; see code/paper_gate_pred.py",
+ "k": 8,
+ "base_samples": 16,
+ "n_runs": 24,
+ "n_teacher": 16,
+ "n_synthetic": 8,
+ "max_gap_points": 1.0999,
+ "mean_gap_points": 0.3378,
+ "max_gap_run": "q3_tQb_rs1",
+ "other_definitions": {
+  "stored_plugin_all_vs_finished": 2.4492,
+  "unbiased_all_vs_all": 1.6498,
+  "plugin_all_vs_all": 3.5061,
+  "plugin_finished_vs_finished": 3.746
+ },
+ "runs": {
+  "phi_pB_rs1": {
+   "wrong_labels": 1062,
+   "kind": "synthetic",
+   "predicted": 0.006599,
+   "measured": 0.00565,
+   "predicted_plugin_all": 0.006302,
+   "measured_all": 0.006591,
+   "predicted_unbiased_all": 0.00732,
+   "predicted_plugin_fin": 0.005684
+  },
+  "phi_pQ_rs1": {
+   "wrong_labels": 1062,
+   "kind": "synthetic",
+   "predicted": 0.023961,
+   "measured": 0.017891,
+   "predicted_plugin_all": 0.022013,
+   "measured_all": 0.017891,
+   "predicted_unbiased_all": 0.02528,
+   "predicted_plugin_fin": 0.020871
+  },
+  "phi_tQa_rs1": {
+   "wrong_labels": 1062,
+   "kind": "teacher",
+   "predicted": 0.139937,
+   "measured": 0.137476,
+   "predicted_plugin_all": 0.133173,
+   "measured_all": 0.141243,
+   "predicted_unbiased_all": 0.145613,
+   "predicted_plugin_fin": 0.128283
+  },
+  "phi_tQb_rs1": {
+   "wrong_labels": 1062,
+   "kind": "teacher",
+   "predicted": 0.136521,
+   "measured": 0.134652,
+   "predicted_plugin_all": 0.128369,
+   "measured_all": 0.140301,
+   "predicted_unbiased_all": 0.140947,
+   "predicted_plugin_fin": 0.12461
+  },
+  "phi_tSa_rs1": {
+   "wrong_labels": 1062,
+   "kind": "teacher",
+   "predicted": 0.110504,
+   "measured": 0.110169,
+   "predicted_plugin_all": 0.103026,
+   "measured_all": 0.114878,
+   "predicted_unbiased_all": 0.114373,
+   "predicted_plugin_fin": 0.099621
+  },
+  "phi_tSb_rs1": {
+   "wrong_labels": 1062,
+   "kind": "teacher",
+   "predicted": 0.092924,
+   "measured": 0.094162,
+   "predicted_plugin_all": 0.088292,
+   "measured_all": 0.095104,
+   "predicted_unbiased_all": 0.097915,
+   "predicted_plugin_fin": 0.084109
+  },
+  "q15_pB_rs1": {
+   "wrong_labels": 1062,
+   "kind": "synthetic",
+   "predicted": 0.020993,
+   "measured": 0.019774,
+   "predicted_plugin_all": 0.020182,
+   "measured_all": 0.020716,
+   "predicted_unbiased_all": 0.023939,
+   "predicted_plugin_fin": 0.017574
+  },
+  "q15_pQ_rs1": {
+   "wrong_labels": 1062,
+   "kind": "synthetic",
+   "predicted": 0.049678,
+   "measured": 0.055556,
+   "predicted_plugin_all": 0.048385,
+   "measured_all": 0.060264,
+   "predicted_unbiased_all": 0.056392,
+   "predicted_plugin_fin": 0.042676
+  },
+  "q15_tQa_rs1": {
+   "wrong_labels": 1062,
+   "kind": "teacher",
+   "predicted": 0.300611,
+   "measured": 0.30791,
+   "predicted_plugin_all": 0.287915,
+   "measured_all": 0.322976,
+   "predicted_unbiased_all": 0.319422,
+   "predicted_plugin_fin": 0.271477
+  },
+  "q15_tQb_rs1": {
+   "wrong_labels": 1062,
+   "kind": "teacher",
+   "predicted": 0.312288,
+   "measured": 0.318267,
+   "predicted_plugin_all": 0.293775,
+   "measured_all": 0.328625,
+   "predicted_unbiased_all": 0.3268,
+   "predicted_plugin_fin": 0.280807
+  },
+  "q15_tSa_rs1": {
+   "wrong_labels": 1062,
+   "kind": "teacher",
+   "predicted": 0.22996,
+   "measured": 0.227872,
+   "predicted_plugin_all": 0.217485,
+   "measured_all": 0.245763,
+   "predicted_unbiased_all": 0.24416,
+   "predicted_plugin_fin": 0.205318
+  },
+  "q15_tSb_rs1": {
+   "wrong_labels": 1062,
+   "kind": "teacher",
+   "predicted": 0.218196,
+   "measured": 0.219397,
+   "predicted_plugin_all": 0.204465,
+   "measured_all": 0.228814,
+   "predicted_unbiased_all": 0.230548,
+   "predicted_plugin_fin": 0.193771
+  },
+  "q3_pB_rs1": {
+   "wrong_labels": 1062,
+   "kind": "synthetic",
+   "predicted": 0.005807,
+   "measured": 0.004708,
+   "predicted_plugin_all": 0.008103,
+   "measured_all": 0.008475,
+   "predicted_unbiased_all": 0.009643,
+   "predicted_plugin_fin": 0.004798
+  },
+  "q3_pQ_rs1": {
+   "wrong_labels": 1062,
+   "kind": "synthetic",
+   "predicted": 0.020802,
+   "measured": 0.016949,
+   "predicted_plugin_all": 0.025116,
+   "measured_all": 0.02354,
+   "predicted_unbiased_all": 0.029122,
+   "predicted_plugin_fin": 0.01797
+  },
+  "q3_tQa_rs1": {
+   "wrong_labels": 1062,
+   "kind": "teacher",
+   "predicted": 0.13093,
+   "measured": 0.135593,
+   "predicted_plugin_all": 0.138957,
+   "measured_all": 0.148776,
+   "predicted_unbiased_all": 0.15445,
+   "predicted_plugin_fin": 0.118899
+  },
+  "q3_tQb_rs1": {
+   "wrong_labels": 1062,
+   "kind": "teacher",
+   "predicted": 0.142826,
+   "measured": 0.131827,
+   "predicted_plugin_all": 0.146648,
+   "measured_all": 0.145951,
+   "predicted_unbiased_all": 0.162449,
+   "predicted_plugin_fin": 0.129512
+  },
+  "q3_tSa_rs1": {
+   "wrong_labels": 1062,
+   "kind": "teacher",
+   "predicted": 0.096665,
+   "measured": 0.095104,
+   "predicted_plugin_all": 0.099355,
+   "measured_all": 0.114878,
+   "predicted_unbiased_all": 0.111684,
+   "predicted_plugin_fin": 0.086415
+  },
+  "q3_tSb_rs1": {
+   "wrong_labels": 1062,
+   "kind": "teacher",
+   "predicted": 0.092235,
+   "measured": 0.084746,
+   "predicted_plugin_all": 0.090315,
+   "measured_all": 0.099812,
+   "predicted_unbiased_all": 0.100574,
+   "predicted_plugin_fin": 0.083161
+  },
+  "q7_pB_rs1": {
+   "wrong_labels": 1062,
+   "kind": "synthetic",
+   "predicted": 0.002098,
+   "measured": 0.001883,
+   "predicted_plugin_all": 0.002843,
+   "measured_all": 0.002825,
+   "predicted_unbiased_all": 0.003291,
+   "predicted_plugin_fin": 0.001845
+  },
+  "q7_pQ_rs1": {
+   "wrong_labels": 1062,
+   "kind": "synthetic",
+   "predicted": 0.009595,
+   "measured": 0.008475,
+   "predicted_plugin_all": 0.01228,
+   "measured_all": 0.010358,
+   "predicted_unbiased_all": 0.01439,
+   "predicted_plugin_fin": 0.008191
+  },
+  "q7_tQa_rs1": {
+   "wrong_labels": 1062,
+   "kind": "teacher",
+   "predicted": 0.069657,
+   "measured": 0.063089,
+   "predicted_plugin_all": 0.073729,
+   "measured_all": 0.078154,
+   "predicted_unbiased_all": 0.080368,
+   "predicted_plugin_fin": 0.06477
+  },
+  "q7_tQb_rs1": {
+   "wrong_labels": 1062,
+   "kind": "teacher",
+   "predicted": 0.071122,
+   "measured": 0.064972,
+   "predicted_plugin_all": 0.067609,
+   "measured_all": 0.06968,
+   "predicted_unbiased_all": 0.073413,
+   "predicted_plugin_fin": 0.065559
+  },
+  "q7_tSa_rs1": {
+   "wrong_labels": 1062,
+   "kind": "teacher",
+   "predicted": 0.042909,
+   "measured": 0.043315,
+   "predicted_plugin_all": 0.041619,
+   "measured_all": 0.046139,
+   "predicted_unbiased_all": 0.045545,
+   "predicted_plugin_fin": 0.039334
+  },
+  "q7_tSb_rs1": {
+   "wrong_labels": 1062,
+   "kind": "teacher",
+   "predicted": 0.043684,
+   "measured": 0.043315,
+   "predicted_plugin_all": 0.044355,
+   "measured_all": 0.048023,
+   "predicted_unbiased_all": 0.047953,
+   "predicted_plugin_fin": 0.040841
+  }
+ }
+}

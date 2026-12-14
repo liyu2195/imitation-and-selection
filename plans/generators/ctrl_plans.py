@@ -1,4 +1,4 @@
-# All-true twins for the strong coder teacher's arm on the code benchmark (Claude for Liang, 6 Dec 2026; forecast addendum 7):
+# All-true twins for the strong coder teacher's arm on the code benchmark (Claude for Liang, 6 Dec 2026):
 #   c_<st>_gold_dsftC : distillation of dsft_goldtC.jsonl (the coder teacher's own correct program on every row), evaluated on
 #                       heldout_C.jsonl like the tCa / tCb runs;
 #   cevalC_<st>       : greedy answers on heldout_C.jsonl from stored all-true adapters (RL all-or-nothing step 150, one round of

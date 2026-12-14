@@ -1,0 +1,20 @@
+\begin{table*}[t]
+  \caption{\textbf{Imitate, then verify.} Share of the \VMrows{} wrongly demonstrated prompts solved (greedy answer equals the true answer) after distillation and after RL on true answers, for the exposed student, the unexposed student and a student trained by RL only, and accuracy on the GSM8K test set after RL (two students: mean of the students distilled on files a and b). Deficit: exposed minus unexposed after RL, in points; 95\% intervals resample prompts within a seed, and seeds and then prompts within seeds for the three-seed estimate.}
+  \label{tab:pipe}
+  \centering\small
+  \setlength{\tabcolsep}{4.5pt}
+  \begin{tabular}{@{}lccccccccc@{}}
+    \toprule
+     & & \multicolumn{2}{c}{Distilled} & \multicolumn{3}{c}{After RL} & & \multicolumn{2}{c}{Test accuracy} \\
+    \cmidrule(lr){3-4}\cmidrule(lr){5-7}\cmidrule(lr){9-10}
+     & RL steps & Exposed & Unexposed & Exposed & Unexposed & RL only & Deficit & Two students & RL only \\
+    \midrule
+    Seed 0 & 450 & 20.2 & 41.5 & 57.5 & 70.4 & 75.5 & \textminus12.9 [\textminus15.4, \textminus10.5] & 75.2 & 76.1 \\
+    Seed 1 & 450 & 22.4 & 42.3 & 55.4 & 66.9 & 77.6 & \textminus11.6 [\textminus14.0, \textminus9.1] & 73.8 & 79.6 \\
+    Seed 2 & 450 & 23.3 & 43.3 & 58.1 & 70.7 & 75.0 & \textminus12.6 [\textminus15.1, \textminus10.2] & 77.9 & 79.2 \\
+    Seed 1 & 900 & -- & -- & 65.3 & 73.5 & -- & \textminus8.2 [\textminus10.6, \textminus5.9] & 77.1 & -- \\
+    \midrule
+    Three seeds & 450 & 22.0 & 42.4 & 57.0 & 69.4 & 76.0 & \textminus12.4 [\textminus13.9, \textminus10.8] & 75.7 & 78.3 \\
+    \bottomrule
+  \end{tabular}
+\end{table*}

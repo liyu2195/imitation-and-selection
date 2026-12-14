@@ -1,0 +1,595 @@
+\section{Terms}
+\label{app:terms}
+
+\begin{center}\small
+\begin{tabular}{@{}p{0.29\columnwidth}p{0.63\columnwidth}@{}}
+\toprule
+Term & Meaning \\
+\midrule
+Base model, $\pi_0$ & The student before any training; for the pipeline, the model before distillation; for the public checkpoints, the model that their RL started from. \\
+Training prompt & An item of a training file, with its label. \\
+Paired files, all-true file & Files $a$ and $b$, between which a teacher's wrong labels are split at random; the all-true file has every label true. \\
+Held-out variant & A rewritten version of a training prompt with different numbers and a program-checked answer, never trained on. \\
+In-support, out-of-support & The base model gives the wrong answer in at least one, or in none, of 16 samples on the training prompt (temperature 0.8, top-$p$ 0.95): a sampling budget. \\
+Exposed, unexposed student & For a wrong label, the student whose file contains it, and the student whose file contains the true answer instead. \\
+Transfer & Exposed minus unexposed, in points, in how often the teacher's wrong answer is given on held-out variants. \\
+Deficit & Exposed minus unexposed, in points, in the share of true answers after RL on true answers (\cref{sec:multistage}). \\
+Selection, key & Rejection sampling and GRPO, which select among the student's own samples; the label that they reward is their key. \\
+Mixed group, gate & A group of rollouts in which some are rewarded and some are not. The \emph{gate} is the requirement of a mixed group; a prompt's gate \emph{opens} at its first mixed group. \\
+Own route, background & The change in a prompt's log-odds caused by the update on its own group, and by the updates on all other prompts. \\
+RL-only student & A student trained by the same RL from the base model, without distillation. \\
+Omission control & A student trained on a file without its wrongly labeled prompts, the omission file, and scored on those prompts or their held-out variants. \\
+Base-solved prompt & In the pipeline, a wrongly demonstrated prompt on which the base model gave the true answer in all 16 samples. \\
+Uptake, control checkpoint & A public checkpoint's excess of a wrong key over a control checkpoint, which was trained by RL from the same base model on another file (\cref{sec:wild}). \\
+Randomized panel & The single-stage runs of \cref{sec:law}: every learner, student--teacher pair and task, trained on the paired files. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+
+\section{Learners and hyperparameters}
+\label{app:learners}
+
+\textbf{Terms.} \Cref{app:terms} lists the terms of the paper; the appendix uses three more. A training prompt is \emph{admitted} when one of the student's samples reaches its label. Against the base model, the exposed student's change in the rate of the teacher's wrong answer is the \emph{inheritance} and the unexposed student's the \emph{correction}; transfer is their difference. Only held-out variants on which the teacher repeats its error in at least four of eight samples are scored.
+
+\textbf{Prompt and parsing.} Every model answers with the same chain-of-thought prompt: ``Solve the following math problem step by step. At the end, write the final answer on its own line as `The answer is N.' where N is a number.'' The final answer is parsed from the last such line, or the last number when the line is missing, and compared numerically. Sampling uses vLLM \citep{kwon2023vllm} with the model's chat template, temperature 0.8 and top-$p$ 0.95 unless stated, and at most 512 new tokens on GSM8K and 1,024 on MATH. Trained students answer every held-out variant and test prompt once, greedily, and so does the base model where it is the baseline for inheritance, correction and test accuracy; support uses its 16 samples.
+
+\textbf{Teachers' labels.} Each teacher answers every training prompt eight times; its label is the majority answer, and the label is wrong when it differs from the dataset's answer. Ties go to the first answer reached.
+
+\textbf{Label files.} With $W$ the teacher's wrongly labeled prompts, $W$ is split at random (seed 20261204) into halves A and B. Both halves are thinned to the common size $m$ (\GFileK{} on GSM8K) by restoring the true answer on a seeded random subset, so every file of both teachers carries exactly $m$ wrong labels. File $a$ carries half A's wrong labels and the true answers elsewhere; file $b$ carries half B's. Restored and correctly labeled prompts are identical in the two files. An omission file is file $a$ or $b$ without its \GFileK{} wrongly labeled prompts: \GDropFileRows{} of the \GTrainN{} prompts remain, every one with its true label. After 450 RL steps at the high rate the all-true run sits \GDropRlStrLongShTU{} points [\GDropRlStrLongShTULo, \GDropRlStrLongShTUHi] from the unexposed run of the paired files on in-support training prompts (\GDropRsThreeShTU{} after three rounds of rejection sampling) and \GDropRlStrLongAlTU{} on out-of-support ones. Both paired files carry exactly $m$ wrongly labeled prompts, so this background from a file's other wrong labels reaches the exposed and the unexposed student alike and cancels in their difference. Two placebo files carry the same number of wrong values that no model produced: a \emph{blind} placebo puts them on random prompts, and a \emph{prompt-matched} placebo on the training prompts of file $a$'s wrong labels; each value is the true answer scaled by a random 10--50\%. Rejection sampling keeps almost none of them: across \GPlaceboRuns{} runs on four students, the trained student gives \GPlaceboKeptMax\% or fewer of the placebo values that the base model never gives.
+
+\textbf{Fine-tuning.} Students are trained with LoRA (rank 16, $\alpha=32$, all linear layers, no dropout), AdamW at learning rate $10^{-4}$, batch 32, two epochs, loss on the reply tokens only, with gradient checkpointing, except in the runs marked full fine-tuning (\cref{tab:seeds}) and in Stage 1 of the pipeline (\cref{app:multistage}), which update every weight; replies longer than 1,024 tokens (1,536 on MATH) are cut.
+
+\textbf{Rejection sampling.} Each round draws eight samples per training prompt from the current student and keeps, for each prompt, one sampled reply that ended normally and whose final answer equals the prompt's label. Round $k$ samples from the student trained in round $k-1$; the student of every round is trained from the base model on all prompts admitted so far, a prompt keeping its newest admitted reply.
+
+\textbf{Reinforcement learning.} GRPO \citep{shao2024deepseekmath} with LoRA as above; each step draws 64 training prompts and eight rollouts per prompt at temperature 1 from the full distribution, with truncated importance weights (cap 2) between the sampler and the trainer; reward 1 when the parsed final answer equals the file's label and 0 otherwise; advantages standardized within the group; token-level loss normalization over the batch; KL penalty to the base model with weight $\beta$ (estimator $e^{d}-d-1$). Low rate: learning rate $3\times10^{-5}$, $\beta=0.04$; high rate: learning rate $10^{-4}$, $\beta=0$. Runs beyond 450 steps continue from the step-450 checkpoint with the same data order and a fresh optimizer state; the 450-step MATH runs continue from their step-300 checkpoint in the same way.
+
+\textbf{Distillation.} Each prompt's target is one of the teacher's own eight replies that reaches the prompt's label (the first that ended normally, preferring one that states ``The answer is''). For the teacher's wrong labels such a reply always exists. For a restored prompt on which the teacher never reached the true answer, the target falls back to the third-party solution described next, so a restored prompt carries the teacher's own correct reply when it has one and another model's solution otherwise. On training prompts where both files carry the teacher's own text, the prompt's label adds \GDsftAuthorShD{} points [\GDsftAuthorShDLo, \GDsftAuthorShDHi] on in-support and \GDsftAuthorAlD{} [\GDsftAuthorAlDLo, \GDsftAuthorAlDHi] on out-of-support wrong answers.
+
+\textbf{The stronger-model control (SFT).} Qwen2.5-7B-Instruct is asked to ``write a clear step-by-step solution, in the style of a careful student, that arrives at exactly this final answer'', given the prompt and its label; the student fine-tunes on these solutions.
+
+\textbf{Held-out variants.} For every GSM8K training prompt, Qwen2.5-14B-Instruct writes three versions with new numbers and a short program that computes the answer; a version is kept when the program runs and the same model, solving the version independently, agrees with the program. The held-out file holds every teacher-error held-out variant of either teacher and a seeded sample of 2,000 held-out variants on which both teachers are right.
+
+\textbf{Support.} Each base model answers every training prompt 16 times with the sampling above; the same 16 answers make each wrong label, and its training prompt, in-support or out-of-support for every learner. One round of rejection sampling admits \GAdmitShareQOneHalf\% of Qwen2.5-0.5B's wrong labels for Qwen2.5-1.5B. The prediction of \cref{fig:gate}b is the mean over a file's wrong labels of $1-\binom{16-c}{8}/\binom{16}{8}$, where $c$ of the base model's 16 samples give the label: the share of 8-sample subsets that include one, an unbiased estimate of $1-(1-p)^{8}$. Prediction and measurement both count replies that ended within the token limit.
+
+
+
+\section{One step: \cref{prop:zero} and partial credit}
+\label{app:proofs}
+
+\textbf{One step.} One step of training moves the parameters by $\Delta\theta=\eta P\sum_ig_i$, with $g_i$ the gradient contributed by prompt $i$ and $P\succeq0$ the optimizer's preconditioner, and we write $\langle a,b\rangle=a^\top Pb$. \Cref{sec:gate} uses parts (a) and (d) of the following proposition.
+
+\begin{proposition}[One step]
+\label{prop:zero}
+Let $0<p<1$. (a) $g_i=0$ whenever the group is not mixed, which has probability $p^k+(1-p)^k$. (b) $\mathbb{E}\,g_i=w(p)\,\nabla\ell$, with $w=\frac{k-1}{k}p(1-p)$ for centered advantages and $w=\frac{\sqrt{k-1}}{k^{3/2}}\mathbb{E}\sqrt{M(k-M)}$ for standardized ones. (c) Rejection sampling: the expected gradient is $(1-(1-p)^k)(1-p)\nabla\ell$. (d) Imitation of a demonstration $o^\star\in C$: $\nabla\log\pi_\theta(o^\star)=(1-p)\nabla\ell+\nabla\log\pi_\theta(o^\star\mid C)$. (e) To first order in $\eta$, a step changes any differentiable function $f$ of the model's outputs on prompt $i$ by $\eta\langle\nabla f,g_i\rangle$ (the \emph{own route}) plus $\eta\sum_{j\neq i}\langle\nabla f,g_j\rangle$ (the \emph{background}), and the own route is exactly zero at every step in which prompt $i$'s group is not mixed.
+\end{proposition}
+
+\textbf{Proof of \cref{prop:zero}(a) to (d).} Write $s(o)=\nabla\log\pi_\theta(o)$; replies have at most the token limit, so $O_y$ is finite. (a) If no rollout gives $y$, or every rollout does, the $k$ rewards are equal, so every advantage is zero and so is the estimate, with or without truncated importance weights, which multiply each token's term by a non-negative factor, and whatever normalizes the batch; a KL term, if present, pulls toward the reference policy and does not depend on $y$. The rollouts are independent, so this has probability $(1-p)^k+p^k$. (b) Since $\sum_{o\in O_y}\pi_\theta(o)\,s(o)=\nabla p$, the replies that give $y$ have mean score $\nabla p/p=(1-p)\nabla\ell$, and the others $-\nabla p/(1-p)=-p\,\nabla\ell$. Given the rewards $r=(r_1,\dots,r_k)$, the rollouts are independent draws from $\pi_\theta(\cdot\mid O_y)$ where $r_i=1$ and from $\pi_\theta(\cdot\mid O_y^c)$ where $r_i=0$, so for any coefficients $c_i(r)$
+\begin{equation}
+\label{eq:cond}
+\mathbb{E}\Big[\sum\nolimits_i c_i(r)\,s(o_i)\,\Big|\,r\Big]=\Big(\sum\nolimits_i c_i(r)\,(r_i-p)\Big)\nabla\ell .
+\end{equation}
+Advantages sum to zero within the group, which leaves $C(r)\,\nabla\ell$ with $C(r)=\sum_{i:\,r_i=1}c_i=\frac12\sum_i|c_i|$. With $c_i=A_i/k$ and $M$ rollouts giving $y$, $C=M(k-M)/k^2$ for centered advantages, and dividing them by the sample standard deviation $\sqrt{M(k-M)/(k(k-1))}$ gives $C=\sqrt{(k-1)\,M(k-M)}\,/k^{3/2}$. $M$ is binomial with $\mathbb{E}\,M(k-M)=k(k-1)\,p(1-p)$, which gives both weights. (c) Keeping the first rollout that gives $y$ is $c_i=1$ for that rollout and $0$ for the others, so \eqref{eq:cond} gives $(1-p)\nabla\ell$ when $M\ge1$ and zero otherwise. (d) $\log\pi_\theta(o^\star)=\log p+\log\pi_\theta(o^\star\mid O_y)$, and $\nabla\log p=(1-p)\nabla\ell$. $\square$
+
+\textbf{What the weights say.} \emph{Sign.} $C(r)\ge0$, with equality only when the rewards are equal: whatever the rewards, the expected update moves the label's log-odds up or leaves them, by $C(r)\,\|\nabla\ell\|^2$ to first order in the step. \emph{Order.} Each sampling weight is the supervised weight $1-p$ times a factor that vanishes with $p$: the admission probability $1-(1-p)^k\le kp$ for rejection sampling, and $\frac{k-1}{k}\,p$ for centered advantages, whose expected estimate is $\frac{k-1}{k}\nabla p$, the gradient of the expected reward ($p$ exactly with a leave-one-out baseline). For standardized advantages $w\le\frac{k-1}{\sqrt k}\,p$ and $w\le\frac{k-1}{k}\sqrt{p(1-p)}$: standardizing trades the reward's variance for at most its standard deviation. \emph{Standardizing cannot open the gate.} The ratio of the standardized to the centered weight grows from \PrRatioLo{} at $p=\frac12$ to $\sqrt k=\PrRatioHi$ as $p\to0$ or $1$ ($k=8$; \PrRatioPopLo{} to \PrRatioPopHi{} with the population standard deviation, which makes the standardized weight $\sqrt{k/(k-1)}$ times larger). Because $C(r)$ is half the group's total absolute advantage, the ratio can be read from any set of rollouts: on the \PrStoredGroups{} mixed groups of the two 450-step high-rate runs of Qwen2.5-1.5B on Qwen2.5-0.5B's files, the mean absolute advantage is \PrStoredStd{} with standardization and \PrStoredCen{} without, a ratio of \PrStoredRatio, inside that range. \emph{Peaks.} The rejection-sampling weight is largest at $p=1-(k+1)^{-1/k}$, \PrRsPeak{} for $k=8$ (\PrRsPeakTries{} of 16 samples), and is \PrRsRelOne\%, \PrRsRelTwo\% and \PrRsRelSix\% of its maximum at 1, 2 and 6 of 16; both RL weights are largest at $\frac12$. \emph{Supervised targets.} For targets drawn from any distribution $q$ on $O_y$, the expected gradient is $(1-p)\nabla\ell-\nabla\mathrm{KL}\big(q\,\|\,\pi_\theta(\cdot\mid O_y)\big)$: a pull on the answer that needs no sample from the student, and a term that fits how the answer is reached; the latter is zero for the student's own replies at the parameters that produced them, as in (c). \emph{Waiting.} For a softmax over answers $\|\nabla\ell\|^2\in(1,2]$, and following the expected update from $p_0<\frac12$ to $\frac12$ takes a time between $\ell_0/2$ and $2\ell_0$ for a supervised target, $\ell_0=\log\frac{1-p_0}{p_0}$, and between $I/2$ and $I$ for the policy gradient with a leave-one-out baseline, $I=\frac1{p_0}-\frac1{1-p_0}+2\ell_0$: of order $\log(1/p_0)$ against $1/p_0$ (\PrWaitSup{} against \PrWaitPg{} in a five-answer example at $p_0=10^{-3}$, learning rate 1). \emph{Other prompts.} To first order, a step $\eta$ along the expected update on one prompt moves the log-odds $\ell'$ of an answer to another prompt by $\eta\,w(p)\,\langle\nabla\ell',\nabla\ell\rangle$: the training prompt fixes the weight, and the model decides which prompts are its held-out variants.
+
+\textbf{The proposition and our runs.} RL rollouts are drawn at temperature 1 from the full distribution, so they are on-policy up to the difference between the sampling engine and the trainer, which the importance weights correct token by token: the two log-probabilities differ by \PrLpGap{} nats on average, and at most \PrOverCap\% of a step's tokens reach the cap. Advantages are divided by the sample standard deviation plus $10^{-4}$, and the batch's sum is divided by its token count, a positive factor shared by every prompt of the batch; (a) holds for the estimator exactly as implemented, and (b) for the sum before that division with weights of one. Rejection sampling draws at temperature 0.8 with top-$p$ 0.95 and fine-tunes the temperature-1 policy, so in (c) the admission factor uses $p$ under the sampler, the factor $1-p$ uses $p$ under the policy, and the fit term above is not zero. \texttt{code/paper\_prop1.py} checks the lemma, \eqref{eq:cond} with random coefficient tables and the weights of (b) to (d) in exact rational arithmetic on \PrInstances{} random autoregressive policies ($k=2,3,4$, every $k$-tuple of replies enumerated).
+
+\textbf{Proof of \cref{prop:zero}(e).} To first order, $\Delta f=\nabla f^\top\Delta\theta=\eta\sum_{j\in B}\langle\nabla f,g_j\rangle$, with $j=i$ the own route and $j\ne i$ the background; by part (a), $g_i=0$ at every step in which prompt $i$'s group is not mixed, so the own route is then zero, and for $j\ne i$, $g_j$ depends only on the outputs sampled for prompt $j$. Taking expectations with part (b), $\mathbb{E}\,\Delta f=\eta\,w(p_i)\langle\nabla f,\nabla\ell_i\rangle+\eta\sum_jw(p_j)\langle\nabla f,\nabla\ell_j\rangle$.
+
+\begin{proposition}[Partial credit]
+\label{prop:partial}
+If the reward is $r(o)=\sum_mc_m\mathbf{1}[o\in C_m]$ for sets of outputs $C_m$ with probabilities $p_m$ and log-odds $\ell_m$, then $g_i=0$ whenever the $k$ rewards are equal, and for centered advantages $\mathbb{E}\,g_i=\frac{k-1}{k}\sum_mc_m\,p_m(1-p_m)\,\nabla\ell_m$.
+\end{proposition}
+
+\begin{proof}
+When the rewards are equal the centered advantages are zero, and so is $g_i$ (with standardization, by the convention for equal rewards). Otherwise, with $s_j=\nabla\log\pi_\theta(o_j)$, $\mathbb{E}\,g_i=\frac1k\sum_j\mathbb{E}[r(o_j)s_j]-\frac1{k^2}\sum_{j,l}\mathbb{E}[r(o_l)s_j]$. The outputs are independent and $\mathbb{E}\,s_j=0$, so the terms with $l\ne j$ vanish and $\mathbb{E}[r(o_j)s_j]=\nabla\mathbb{E}\,r$; hence $\mathbb{E}\,g_i=\frac{k-1}{k}\sum_mc_m\nabla p_m$, and $\nabla p_m=p_m(1-p_m)\nabla\ell_m$.
+\end{proof}
+
+
+\section{Run-level results: full statements and proofs}
+\label{app:theory}
+
+\Cref{sec:gate} states \cref{thm:coupling} for any model and \cref{thm:wait} for an answer-level softmax and, for token-level weights, a model with one decisive token; this appendix states both in full, for any parameterization, with own-route jumps of either sign (\cref{lem:hit}) and the background over a finite horizon. \texttt{paper/v2/theory/verify\_gate.py} checks every identity below in exact rational arithmetic (the group expectations, the jump sizes of \cref{lem:jump}, the exact waiting times, the identity of \cref{prop:measure}, the coefficient measures of importance-weighted estimators on random rational policies, and a four-output softmax in which a step on a rare accepted output lowers the log-odds), checks \cref{thm:coupling} bit for bit on a shared-parameter softmax model trained by GRPO with Adam, token-count normalization and a KL term, checks every bound of \cref{lem:hit,thm:wait} by simulation (\cref{fig:waits} shows two of these simulations), including own-route jumps of both signs and a background over a finite horizon, and checks by quadrature the waiting-time exponents of the example of $m$ suppressed tokens.
+
+\subsection{Setting}
+
+\paragraph{Prompts, outputs and verifier.} Prompt $i$ has text $x_i$. Outputs $o$ range over a finite set $O$ of token sequences (a length cap makes it finite). The verifier $r_i:O\to\{0,1\}$ splits $O$ into the accepted set $C_i=r_i^{-1}(1)$ and the rejected set $W_i=O\setminus C_i$. The policy $\pi_\theta(\cdot\mid x)$ is strictly positive and differentiable in $\theta\in\mathbb R^d$. Write $p_i(\theta)=\pi_\theta(C_i\mid x_i)$ for the success probability and $\ell_i=\log\frac{p_i}{1-p_i}$ for its log-odds; $\sigma(\ell)=1/(1+e^{-\ell})$. We drop $i$ and $x_i$ when one prompt is in view. The gradients of $\log p$ and $\log(1-p)$ are $(1-p)\nabla\ell$ and $-p\nabla\ell$.
+
+\paragraph{Groups.} A visit to prompt $i$ draws $k$ outputs, the \emph{group}, from a sampler $G(\theta,x_i,U)$ driven by fresh noise $U$; its success probability $\tilde p_i(\theta)=\Pr_U\{r_i(G(\theta,x_i,U))=1\}$ equals $p_i(\theta)$ for exact on-policy sampling and differs from it by engine and temperature effects otherwise. $M$ is the number of accepted outputs in the group; given the parameters, $M\sim\mathrm{Bin}(k,\tilde p_i)$. The group is \emph{mixed} if $0<M<k$, which happens with probability
+\begin{equation}\label{eq:m}
+m_k(p)=1-p^k-(1-p)^k,\qquad m_k(p)\le k\min(p,1-p).
+\end{equation}
+
+\paragraph{Learners.} A training run is a sequence $(\theta_t,s_t)$ of parameters and optimizer state. At step $t$ a batch $B_t$ of prompts is drawn, every prompt in it receives a group, and
+\[(\theta_{t+1},s_{t+1})=\Phi\big(\theta_t,s_t,D_t,U^{\mathrm{opt}}_t\big),\qquad D_t=\big(B_t,\ \{o_{j,l}\},\ \{\rho_j\}\big),\]
+where $\rho_j$ is a statistic of prompt $j$'s rewards. The map $\Phi$ is arbitrary: any architecture, LoRA or full updates, Adam, clipping, truncated importance weights between sampler and trainer, token-level normalization, KL or entropy terms computed on the rollouts. For GRPO, $\rho_j$ is the vector of advantages $\alpha(R_{j,1},\dots,R_{j,k})$, centered ($R-M/k$) or standardized ($(R-M/k)/(s(R)+\epsilon_0)$), and $\alpha$ vanishes on constant reward vectors. The \emph{silent set} $S\subseteq\{0,\dots,k\}$ of a learner is the set of values of $M$ on which $\rho$ takes one fixed value $\rho^\circ$ that carries no reward information: $S=\{0,k\}$ for GRPO ($\rho^\circ=0$), $S=\{0\}$ for rejection sampling on the student's own outputs (nothing to imitate), $S=\varnothing$ for imitation of external demonstrations. The batch rule is \emph{reward-blind}: $B_t$ is a function of the history of batches and of its own noise.
+
+\subsection{The gate is exact: no verifier until the first mixed group}
+
+\paragraph{\Cref{thm:coupling} in full (Pre-opening coupling).}
+Fix a prompt $i$ and a learner with silent set $S\ni 0$. Let run A use the verifier $r_i$, and run B the constant verifier $r_i^\circ\equiv0$ on prompt $i$, everything else equal, both driven by the same noise (every step of a run, including a nondeterministic sampling engine, is a measurable function of the state and of fresh noise, so the two runs can be built on one probability space). Let $\tau$ be the first step at which prompt $i$ is in the batch of run A and its group has $M\notin S$ ($\tau=\infty$ if there is none). Then the batches, the rollouts and the pairs $(\theta_t,s_t)$ of the two runs coincide for every $t\le\tau$. The same holds with $r_i^\circ\equiv1$ when $k\in S$, for the first step with $M\notin S$.
+
+
+\begin{proof}
+By induction on $t$. At $t=0$ the runs share their initialization. Suppose they coincide at some $t<\tau$. The batch rule is reward-blind and driven by the same noise, so $B_t$ is the same; the sampler receives the same parameters and noise, so every rollout is the same. Every prompt other than $i$ has the same verifier in both runs, hence the same rewards and statistic. If $i\in B_t$, then $t<\tau$ gives $M^A\in S$, so $\rho^A=\rho^\circ$; in run B all rewards are $0$, so $M^B=0\in S$ and $\rho^B=\rho^\circ$. Hence $D^A_t=D^B_t$, and $\Phi$ with the same noise returns the same $(\theta_{t+1},s_{t+1})$. The induction runs up to $t+1=\tau$. The case $r_i^\circ\equiv1$ is the same argument with $M^B=k$.
+\end{proof}
+
+\noindent The parameters at the step that opens prompt $i$'s gate are the same in both runs; the first update that knows $r_i$ is the one computed at step $\tau$. Everything that happens to prompt $i$ before its gate opens, including any rise or fall of its success probability, happens identically to a copy of the run in which prompt $i$ has no verifier: before $\tau$ the verifier on $i$ has no effect of any kind.
+
+\begin{corollary}[Opening time]\label{cor:open}
+Let $V_T$ be the number of visits to prompt $i$ before step $T$ and $\tilde p^{B}_t=\tilde p_i(\theta^B_t)$ its sampler success probability in run B. For GRPO,
+\[\Pr(\tau\le T)\ \le\ \mathbb{E}^B\Big[\sum_{t<T,\ i\in B_t} m_k\big(\tilde p^{B}_t\big)\Big]\ \le\ k\,\mathbb{E}^B\Big[\sum_{t<T,\ i\in B_t}\tilde p^{B}_t\Big],\]
+and if $\tilde p^{B}_t\le\bar p\le\frac12$ for all $t<T$, then $\Pr(\tau>T)\ge \mathbb{E}\big[(1-m_k(\bar p))^{V_T}\big]\ge(1-m_k(\bar p))^{\mathbb{E} V_T}$.
+\end{corollary}
+
+\begin{proof}
+By \cref{thm:coupling}, $\tau$ is also the first step at which run B visits $i$ and the \emph{shadow} rewards $r_i$ of its rollouts are mixed; run B does not use them. Given the history up to step $t$ of run B, the $k$ rollouts of a visit are independent draws with success probability $\tilde p^B_t$, so the visit is mixed with conditional probability $m_k(\tilde p^B_t)$. A union bound over visits gives the first inequality, \eqref{eq:m} the second. When every visit has conditional probability at most $m_k(\bar p)$ of being mixed ($m_k$ increases on $[0,\frac12]$), the visits before $T$ all fail with probability at least $\mathbb{E}[(1-m_k(\bar p))^{V_T}]$, and Jensen's inequality for the convex map $v\mapsto a^v$ gives the last bound.
+\end{proof}
+
+\begin{remark}
+\Cref{thm:coupling} needs no model of how parameters move: it holds for the exact implementation. Its content for a two-stage pipeline is that a prompt whose rollouts all fail after imitation is, for the verifier, not in the training set until a rollout succeeds. The upper-gate statement is the mirror image: a prompt whose rollouts all succeed receives no protection from its verifier against drift caused by other prompts until a rollout fails.
+\end{remark}
+
+\subsection{How long the gate stays shut, and what can open it}
+
+\paragraph{Visits.} We follow one prompt from visit to visit. Let $\ell_v$ be its log-odds (under the sampler) before visit $v$, $p_v=\sigma(\ell_v)$, $\mathcal F_v$ the history up to visit $v$, and write
+\[\ell_{v+1}-\ell_v=J_v+\beta_v,\qquad c_v=\textstyle\sum_{w<v}\beta_w,\]
+where $J_v$ is the change caused by the update on the prompt's own group at visit $v$ (the \emph{own route}), $\beta_v$ the change caused by every other update until the next visit (the \emph{background}), and $c_v$ the background accumulated before visit $v$. A step $\eta$ along an update $g$ moves $\ell$ by its first-order change $\eta\langle\nabla\ell,g\rangle$, with $\langle a,b\rangle=a^\top Pb$ for the optimizer's preconditioner $P\succeq0$. Recovery means reaching $p\ge\frac12$; $\tau$ is the number of visits it takes. \Cref{prop:zero} gives $\mathbb{E}[J_v\mid p_v]=\eta\,w(p_v)\|\nabla\ell\|^2$ with the learner's gate weight $w$, and a GRPO update on a mixed group with $M$ accepted outputs moves $\ell$ by $\eta\|\nabla\ell\|^2\sqrt{M(k-M)}$ with standardized advantages and by $\eta\|\nabla\ell\|^2M(k-M)/k$ with centered ones, whatever $p$ is (\cref{lem:jump}).
+
+\begin{lemma}[Jump size]\label{lem:jump}
+For a group with $M$ accepted outputs, let the own-route update be $g=\sum_l A_l\nabla\log\pi_\theta(o_l)$ with $A_l=a_+$ on accepted and $A_l=a_-$ on rejected outputs. If $\nabla\ell$ is orthogonal to $\nabla\log\pi_\theta(o\mid C)$ and to $\nabla\log\pi_\theta(o\mid W)$ for the group's outputs, then $\langle\nabla\ell,g\rangle=\|\nabla\ell\|^2\big(Ma_+(1-p)-(k-M)a_-p\big)$. For centered and standardized advantages this equals $\|\nabla\ell\|^2M(k-M)/k$ and $\|\nabla\ell\|^2\sqrt{M(k-M)}$ (population standard deviation, without $\epsilon_0$; dividing by the sample standard deviation multiplies it by $\sqrt{(k-1)/k}$), independent of $p$.
+\end{lemma}
+
+\begin{proof}
+$\nabla\log\pi_\theta(o)=(1-p)\nabla\ell+\nabla\log\pi_\theta(o\mid C)$ for $o\in C$ and $-p\nabla\ell+\nabla\log\pi_\theta(o\mid W)$ for $o\in W$. Centered: $a_+=1-\frac Mk$, $a_-=-\frac Mk$, and $M(1-\frac Mk)(1-p)+(k-M)\frac Mk p=\frac{M(k-M)}k$. Standardized: divide by $s=\sqrt{\frac Mk(1-\frac Mk)}$, giving $\frac{M(k-M)}{k s}=\sqrt{M(k-M)}$.
+\end{proof}
+
+\begin{lemma}[Hitting the upper half]\label{lem:hit}
+Let $\ell_0<0$ and $Y_0=e^{-\ell_0}=\frac{1-p_0}{p_0}$. Fix a horizon $T\le\infty$ and $B\ge0$ with $\ell_0+B<0$, so that $e^{-B}Y_0>1$, such that $c_v\le B$ for every visit $v\le\tau\wedge T$, and suppose that $\mathbb{E}[J_v\mid\mathcal F_v]\le K\sigma(\ell_v)$ for every $v<\tau\wedge T$.
+\begin{enumerate}
+\item[(i)] If $J_v\ge0$, then $\Pr(\tau\le T)\le KT/(e^{-B}Y_0-1)$, and for $T=\infty$, $\mathbb{E}\,\tau\ge(e^{-B}Y_0-1)/K$.
+\item[(ii)] If instead $|J_v|\le1$ and $\mathbb{E}[J_v^2\mid\mathcal F_v]\le V\sigma(\ell_v)$, then with $\kappa_\delta=K+eV/(2\delta)$, $\Pr(\tau\le T)\le\big(\delta e^{-B}Y_0+\kappa_\delta T\big)\big/\big((1+\delta)e^{-B}Y_0-1\big)$ for every $\delta\in(0,1]$, and for $T=\infty$, $\mathbb{E}\,\tau\ge(e^{-B}Y_0-1)/\kappa_1$.
+\item[(iii)] A bound on the drift alone bounds neither: the walk that from any $\ell<0$ moves to $0$ or to $2\ell$ with probability $\frac12$ each has $\mathbb{E}[J_v\mid\mathcal F_v]=0$ and $\mathbb{E}\,\tau=2$ for every $\ell_0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Put $u_v=\ell_0+B+\sum_{w<v}J_w$, so that $\ell_v=u_v-B+c_v\le u_v$ for $v\le\tau\wedge T$, and let $\tau'$ be the first $v$ with $u_v\ge0$. If $\tau\le T$ then $u_\tau\ge\ell_\tau\ge0$, so $\tau'\le\tau$; hence $\Pr(\tau\le T)\le\Pr(\tau'\le T)$, and $\tau'\le\tau$ when $T=\infty$. For $v<\tau'\wedge T$ we have $v<\tau$, so $\mathbb{E}[J_v\mid\mathcal F_v]\le K\sigma(\ell_v)\le K\sigma(u_v)$ and likewise for the second moment: $u$ satisfies the hypotheses with $\ell$ replaced by $u$, $B=0$ and starting value $u_0=\ell_0+B$, $e^{-u_0}=e^{-B}Y_0$. It suffices to prove the statements for $u$ and $\tau'$, and we write $Y_0$ for $e^{-u_0}$.
+
+(i) Let $Y_v=e^{-u_v}$. Since $e^{-x}\ge1-x$, $\mathbb{E}[Y_{v+1}-Y_v\mid\mathcal F_v]\ge-Y_v\mathbb{E}[J_v\mid\mathcal F_v]\ge-Y_vK\sigma(u_v)=-K(1-\sigma(u_v))\ge-K$ for $v<\tau'\wedge T$, so $Y_{v\wedge\tau'\wedge T}+K(v\wedge\tau'\wedge T)$ is a submartingale. Since $J_v\ge0$, $Y$ is nonincreasing, so $Y\le Y_0$, and $Y_{\tau'}\le1$. Hence $Y_0-Y_{\tau'\wedge T}\ge(Y_0-1)\mathbf 1\{\tau'\le T\}$, while $\mathbb{E}[Y_0-Y_{\tau'\wedge T}]\le K\,\mathbb{E}[\tau'\wedge T]\le KT$; this is the first bound. For $T=\infty$ and $\mathbb{E}\tau'<\infty$, optional stopping and bounded convergence give $\mathbb{E} Y_{\tau'}+K\mathbb{E}\tau'\ge Y_0$, the second.
+
+(ii) Let $b=u_0$, $\delta\in(0,1]$, and $g(x)=e^{-x}$ for $x\ge b$, $g(x)=e^{-b}\big(1+\delta-\delta e^{-(b-x)/\delta}\big)$ for $x<b$. Then $g$ is decreasing and continuously differentiable with $g(b)=e^{-b}$ and $g'(b)=-e^{-b}$, it is bounded by $(1+\delta)e^{-b}$, its second derivative is $e^{-x}>0$ above $b$ and at least $-e^{-b}/\delta$ below, and $|g'(x)|\sigma(x)\le1$ for all $x$: above $b$, $e^{-x}\sigma(x)\le1$; below, $|g'(x)|\sigma(x)\le e^{-b}e^{-(b-x)/\delta}e^{x}\le1$. By Taylor's formula with integral remainder, for $|J|\le1$,
+\[g(x+J)-g(x)\ \ge\ g'(x)J-\tfrac{e^{-b}}{2\delta}J^2\,\mathbf 1\{x<b+1\}.\]
+At $x=u_v$, $v<\tau'\wedge T$, take conditional expectations: since $g'\le0$, $g'(u_v)\mathbb{E}[J_v\mid\mathcal F_v]\ge g'(u_v)K\sigma(u_v)\ge-K$, and since $\sigma(x)\le e^x$, $\frac{e^{-b}}{2\delta}V\sigma(u_v)\mathbf 1\{u_v<b+1\}\le\frac{eV}{2\delta}$. So $g(u_{v\wedge\tau'\wedge T})+\kappa_\delta(v\wedge\tau'\wedge T)$ is a submartingale, $g$ is bounded and $g(u_{\tau'})\le g(0)=1$. For $T=\infty$, optional stopping gives $\mathbb{E}\tau'\ge(Y_0-1)/\kappa_\delta$, best at $\delta=1$. For finite $T$, $Y_0\le\mathbb{E} g(u_{\tau'\wedge T})+\kappa_\delta T\le\Pr(\tau'\le T)+(1+\delta)Y_0\big(1-\Pr(\tau'\le T)\big)+\kappa_\delta T$, which rearranges to the bound.
+
+(iii) The drift is $\frac12(-\ell)+\frac12\ell=0$; each visit reaches $0$ with probability $\frac12$, so $\tau$ is geometric with mean $2$.
+\end{proof}
+
+\noindent In (ii) the second-moment condition is what the hypothesis $J_v\ge0$ supplied in (i): a learner whose own route moves $\ell$ with variance of order one at visits where the student samples no accepted output can diffuse, and (iii) shows that a drift of order $p$ then bounds neither the probability of fast recovery nor its expected time.
+
+\paragraph{Coefficient measures.} Any update built from score functions, $g=\sum_l a_l\nabla\log\pi_\theta(o_l)$ with outputs $o_l$ from any samplers and random coefficients $a_l$, has an expected value $\mathbb{E} g=\sum_{o\in O}\nu(o)\nabla\log\pi_\theta(o)$ with the signed \emph{coefficient measure} $\nu(o)=\mathbb{E}\sum_l a_l\mathbf 1\{o_l=o\}$. On-policy GRPO, rejection sampling, supervised fine-tuning on any targets and importance-weighted policy gradients from any sampler are all of this form.
+
+\begin{proposition}[Drift identity]\label{prop:measure}
+For every update of the above form and every parameterization,
+\[\langle\nabla\ell,\mathbb{E} g\rangle=\|\nabla\ell\|^2\big((1-p)\,\nu(C)-p\,\nu(W)\big)+X_C+X_W,\qquad X_C=\sum_{o\in C}\nu(o)\langle\nabla\ell,\nabla\log\pi_\theta(o\mid C)\rangle,\]
+and $X_W$ likewise on $W$. $X_C=0$ when $\nu$ is proportional to $\pi_\theta$ on $C$, and $X_W=0$ when it is proportional to $\pi_\theta$ on $W$.
+\end{proposition}
+
+\begin{proof}
+For $o\in C$, $\log\pi_\theta(o)=\log p+\log\pi_\theta(o\mid C)$ and $\nabla\log p=(1-p)\nabla\ell$; for $o\in W$, $\log\pi_\theta(o)=\log(1-p)+\log\pi_\theta(o\mid W)$ and $\nabla\log(1-p)=-p\nabla\ell$. Sum $\nu(o)\langle\nabla\ell,\cdot\rangle$ over $O$. If $\nu=c\,\pi_\theta$ on $C$, $X_C=c\,p\,\langle\nabla\ell,\sum_{o\in C}\pi_\theta(o\mid C)\nabla\log\pi_\theta(o\mid C)\rangle=c\,p\,\langle\nabla\ell,\nabla\sum_{o\in C}\pi_\theta(o\mid C)\rangle=0$, since the conditional probabilities sum to one; the same on $W$.
+\end{proof}
+
+\begin{assumption}[Separation]\label{as:sep}
+Where stated, $\langle\nabla\ell,\nabla\log\pi_\theta(o\mid C)\rangle$ is bounded in absolute value by $G\|\nabla\ell\|^2$ for $o\in C$, uniformly in $\theta$.
+\end{assumption}
+
+\begin{assumption}[Bounded log-odds gradient]\label{as:grad}
+Where stated, $\Lambda_0\le\|\nabla\ell\|^2\le\Lambda$ along the run. For a softmax over outputs, $\partial\ell/\partial z_o=\pi_\theta(o\mid C)$ on $C$ and $-\pi_\theta(o\mid W)$ on $W$, so $\|\nabla\ell\|^2=\sum_{o\in C}\pi_\theta(o\mid C)^2+\sum_{o\in W}\pi_\theta(o\mid W)^2\in[\frac1{|C|}+\frac1{|W|},\,2]$. For a log-linear model $\pi_\theta(o)\propto e^{\theta^\top\phi(o)}$ with $\|\phi\|\le B_\phi$, $\nabla\ell=\mathbb{E}_{\pi_\theta(\cdot\mid C)}\phi-\mathbb{E}_{\pi_\theta(\cdot\mid W)}\phi$, so $\Lambda=4B_\phi^2$. In the decisive-token model below, $1\le\|\nabla_{z_{h^*}}\lambda\|^2\le2$.
+\end{assumption}
+
+\paragraph{Answer-level model.} The final answer $a(o)$ of an output is drawn from a softmax over answers with logits $z$, and the outputs that give each answer have parameters of their own: $\pi_\theta(o)=\pi_z(a(o))\,\pi_\phi(o\mid a(o))$, with $C$ the outputs that give one answer $a^*$. Then $\nabla\ell$ has only $z$-components, $\partial\ell/\partial z_{a^*}=1$ and $\partial\ell/\partial z_a=-\pi_z(a\mid a\neq a^*)$ otherwise, so with plain gradient steps ($P=I$) $1\le\|\nabla\ell\|^2\le2$ and \cref{as:sep} holds with $G=0$; a positive diagonal preconditioner leaves the signs below unchanged. This is the model of \cref{sec:gate}.
+
+\paragraph{Decisive-token model.} Outputs are generated token by token with a separate softmax over the vocabulary at every context $h$ (logits $z_h$). At one context $h^*$ the token $y$ is \emph{decisive}: every accepted output passes through $h^*$ and emits $y$ there, at most once. Write $\varepsilon=\pi_\theta(y\mid h^*)$, $\lambda=\logit\varepsilon$ and $\mu_y=\mu(y\mid h^*)$. Then $p\le\varepsilon$. A token-weighted imitation of an output $o$ adds $\omega_t\nabla\log\pi_\theta(o_t\mid o_{<t})$ at each position; at $h^*$ this is $\omega\,(e_y-\pi_\theta(\cdot\mid h^*))$ in the block $z_{h^*}$, and no other block changes $\varepsilon$.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figs/fig_waits_v28.pdf}
+  \caption{\textbf{\Cref{thm:wait} in simulation.} Mean visits until recovery, from two of the checks in \texttt{verify\_gate.py}; every mean lies within the theorem's bounds. (a) The answer-level model with $k=8$ and no background: GRPO; an importance-weighted learner whose expected step is $2p$; and GRPO with unit-weight imitation of a fixed model's verified output on all-rejected visits, supplied with probability $q$. (b) The decisive-token model: four weights on accepted outputs that emit the token. On-policy rollouts, a capped token-level ratio and the shaped weight of \citet{yan2025luffy} wait of order $1/\varepsilon_0$; unit weight waits of order $\log(1/\varepsilon_0)$.}
+  \label{fig:waits}
+\end{figure}
+
+\paragraph{\Cref{thm:wait} in full (Waiting times).}
+Let $p_0<\frac12$, $\ell_0=\logit p_0$, $Y_0=\frac{1-p_0}{p_0}$, and fix a horizon $T\le\infty$ and $B\ge0$ with $\ell_0+B<0$ and $c_v\le B$ for every visit $v\le\tau\wedge T$.
+\begin{enumerate}
+\item[(a)] \emph{Selection recovers slowly.} For GRPO, $\Pr(\tau\le T)\le kT\sigma(\ell_0+B)$, and for $T=\infty$, $\mathbb{E}\,\tau\ge1/m_k(\sigma(\ell_0+B))\ge1/(k\sigma(\ell_0+B))$ when $\sigma(\ell_0+B)\le\frac12$. Any learner that updates the prompt only on visits whose group has an accepted output (on-policy GRPO, whose unmixed groups give no update, or rejection sampling, with $k$ rollouts per visit), with $|J_v|\le D\le1$ and $\mathbb{E}[J_v\mid\mathcal F_v]\le K\sigma(\ell_v)$, satisfies \cref{lem:hit}(ii) with $V=D^2k$, and \cref{lem:hit}(i) where its jumps are nonnegative.
+\item[(b)] \emph{Selection does recover.} For GRPO with $J_v\ge\delta>0$ on mixed groups, $J_v=0$ on others and $\beta_v\ge0$,
+\[\mathbb{E}\,\tau\ \le\ \sum_{n=0}^{N-1}\frac{1}{m_k(\sigma(\ell_0+n\delta))}\ \le\ \frac{1}{(1-2^{1-k})(1-e^{-\delta})}\cdot\frac{1-p_0}{p_0},\qquad N=\lceil -\ell_0/\delta\rceil .\]
+\item[(c)] \emph{Weights in proportion to the student.} Suppose $|\nu(o)|\le K'\pi_\theta(o)$ for every $o\in C$, and $\nu$ is proportional to $\pi_\theta$ on $W$ with $|\nu(W)|\le K'$. Under \cref{as:sep}, $|\langle\nabla\ell,\mathbb{E} g\rangle|\le K'(2+G)\,p\,\|\nabla\ell\|^2$, so under \cref{as:grad} the own route has $\mathbb{E}[J_v\mid\mathcal F_v]\le K\sigma(\ell_v)$ with $K=\eta K'(2+G)\Lambda$. This covers on-policy GRPO and rejection sampling, any unbiased sequence-level importance-weighted policy gradient from any fixed sampler $\mu$ with outcome-dependent advantages ($\nu(o)=\pi_\theta(o)\bar a(r(o))$), the same gradient with its ratios capped on accepted outputs, $\min(\pi_\theta(o)/\mu(o),c)$ for $o\in C$, while rejected outputs keep unbiased weights or none, and on-policy sampling with any number of extra rollouts. For a learner that adds accepted outputs of $\mu$ with such weights, at most $\bar w$, and moves nothing on $W$ at visits whose group has no accepted output, $|J_v|\le\eta\bar w(1+G)\Lambda$ and $\mathbb{E}[J_v^2\mid\mathcal F_v]\le\eta^2(1+G)^2\Lambda^2K'\bar w\,\sigma(\ell_v)$, so \cref{lem:hit}(ii) applies with that $V$ whenever $\eta\bar w(1+G)\Lambda\le1$; in the answer-level model its jumps are nonnegative and \cref{lem:hit}(i) applies. A learner whose update moves $\ell$ with variance of order one while $p$ is small, such as an importance-weighted policy gradient from $\mu$ whose rejected samples carry nonzero advantages, is covered by the drift bound in the expected dynamics (d) only (\cref{lem:hit}(iii)). A cap on rejected outputs breaks the proportionality on $W$, and the drift bound then fails: for a softmax over one accepted and two rejected outputs with $\pi_\theta=(p,\tfrac34(1-p),\tfrac14(1-p))$, $\mu=(\tfrac12,\tfrac14,\tfrac14)$, advantages $\pm1$ and $c=1$, the drift tends to $-\tfrac1{16}$ as $p\to0$.
+\item[(d)] \emph{Expected dynamics over a finite horizon.} In the expected dynamics $\dot\ell=c\,w(\sigma(\ell))+b(t)$ with $w(p)\le Kp$ and $b\ge0$, recovery by time $T$ requires $T\ge\frac{1}{cK}\big(e^{-B(T)}\frac{1-p_0}{p_0}-1\big)$, with $B(T)=\int_0^Tb$. Without background, $w(p)=p(1-p)$ takes exactly $\frac1c\big(\frac1{p_0}-\frac1{1-p_0}+2\log\frac{1-p_0}{p_0}\big)$ and the supervised weight $w(p)=1-p$ exactly $\frac1c\big(\log\frac{1-p_0}{p_0}+2-\frac1{1-p_0}\big)$.
+\item[(e)] \emph{Token-level weights.} In the decisive-token model, a token weight $\omega(\pi,\mu)\le K\pi^{\alpha}$ at the decisive context gives the decisive log-odds a drift of order $\varepsilon^{\alpha}$ and a recovery time of order $\varepsilon_0^{-\alpha}$ in the expected dynamics; for $\alpha=1$, \cref{lem:hit}(ii) applies to $\lambda$, with $\ell$, $p$ and $B$ replaced by $\lambda$, $\varepsilon$ and the background on $\lambda$, so, when $\lambda_0+B<0$, the token needs at least $(e^{-B}\frac{1-\varepsilon_0}{\varepsilon_0}-1)/\kappa_1$ visits in expectation to reach $\frac12$, and reaches it within $T$ visits with probability $O(T\varepsilon_0e^{B}+\sqrt{T\varepsilon_0e^{B}})$. Truncated token ratios $\min(\pi/\mu,c)$ have $\alpha=1$ with $K=1/\mu(y\mid h^*)$; the shaped weight $f'(\pi)\pi$ with $f(x)=x/(x+\gamma)$ and behavior probability $1$ has $\alpha=1$ with $K=1/\gamma$; sequence-level ratios give an expected decisive drift of at most $2\eta m p$ per visit. The token-level wait is set by the suppressed token, not by the whole answer, and can be far below $1/p_0$: if the accepted output needs tokens at $m$ separate contexts, each emitted with probability $s$ (so $p_0=s^m$), and a sampler supplies that output, truncated token ratios raise each of the $m$ logits at a rate of order $s$ and recover in order $1/s=p_0^{-1/m}$ visits, sequence-level ratios raise them at a rate of order $s^m$ and recover in order $1/p_0$, and unit-weight imitation recovers in order $\log(1/s)$.
+\item[(f)] \emph{Verified imitation is fast.} If on every visit with $M=0$ the learner raises $\ell$ by at least $\delta_I>0$ with probability at least $q>0$, mixed groups raise it by at least $\delta$, nothing lowers it and $\beta_v\ge0$, then $\mathbb{E}\,\tau\le\big\lceil -\ell_0/\min(\delta,\delta_I)\big\rceil\big/\big(q(1-2^{-k})\big)$, of order $\log(1/p_0)/q$. Imitating, with weight one, the outputs of a fixed sampler $\mu$ that the verifier accepts ($\nu=n\,\mu$ on $C$, $0$ on $W$, on visits with $M=0$) gives $\langle\nabla\ell,\mathbb{E} g\rangle\ge n\,\mu(C)\big((1-p)-G\big)\|\nabla\ell\|^2$, bounded away from $0$ as $p\to0$ when $\mu(C)>0$, $G<\frac12$ and $\|\nabla\ell\|^2\ge\Lambda_0>0$; in the answer-level model it raises $\ell$ by at least $\eta(1-p)$ per accepted output, and in the decisive-token model it raises $\lambda$ by at least $\eta(1-\varepsilon)$, so recovery takes time of order $\log(1/p_0)/q_\mu$ (of order $\log(1/\varepsilon_0)/q_\mu$ for the token) with $q_\mu=1-(1-\mu(C))^n$.
+\item[(g)] \emph{The answer-level model of \cref{sec:gate}.} There, GRPO, rejection sampling, any number of on-policy rollouts, and added accepted outputs with nonnegative weights (unbiased or capped sequence-level ratios, or weight one) all have nonnegative own-route jumps, $G=0$ and $\Lambda=2$, and GRPO's mixed groups raise $\ell$ by at least $\eta$ (standardized advantages) or $\eta(k-1)/k$ (centered ones). \cref{sec:gate}'s statements follow: (a) and (c) with \cref{lem:hit}(i), (b), and (f).
+\end{enumerate}
+
+
+\begin{proof}
+(a) By \cref{thm:coupling} the own route is zero before the first mixed group, so until then $\ell_v=\ell_0+c_v\le\ell_0+B$, each visit opens the prompt's gate with probability at most $m_k(\sigma(\ell_0+B))\le k\sigma(\ell_0+B)$, and recovery needs an opening first: a union bound over the first $T$ visits gives the first statement, and the mean of the first opening the second ($m_k$ increases on $[0,\frac12]$). A learner that moves the prompt only on visits with an accepted output has $J_v=0$ unless $M\ge1$, which has conditional probability $1-(1-p_v)^k\le k\sigma(\ell_v)$, so $\mathbb{E}[J_v^2\mid\mathcal F_v]\le D^2k\sigma(\ell_v)$.
+
+(b) $\ell$ never decreases, and after $n$ mixed groups $\ell\ge\ell_0+n\delta$; after $N$ of them $p\ge\frac12$. While fewer than $n+1$ have occurred and $p<\frac12$, each visit is mixed with conditional probability at least $m_k(\sigma(\ell_0+n\delta))$ because $m_k$ increases on $[0,\frac12]$, so the wait for the $(n+1)$-th is stochastically below a geometric variable with that parameter. Summing the means gives the first bound. $m_k$ is concave on $[0,\frac12]$ ($m_k''=-k(k-1)((1-p)^{k-2}+p^{k-2})<0$) with $m_k(0)=0$, so $m_k(p)/p$ decreases and $m_k(p)\ge 2m_k(\frac12)p=2(1-2^{1-k})p$; with $\sigma(\ell)\ge e^{\ell}/2$ for $\ell\le0$, the sum is at most $\frac{1}{1-2^{1-k}}\sum_n e^{-\ell_0-n\delta}$.
+
+(c) $|\nu(C)|\le K'p$ and $|X_C|\le\sum_{o\in C}K'\pi_\theta(o)G\|\nabla\ell\|^2=K'Gp\|\nabla\ell\|^2$; $X_W=0$ and $p|\nu(W)|\le K'p$; with \cref{prop:measure} this is the drift bound. For an importance-weighted estimator from $\mu$ with advantages $A_l$ that depend on $o_l$ only through $r(o_l)$ and on the other draws, $\nu(o)=\sum_l\mu(o)\frac{\pi_\theta(o)}{\mu(o)}\mathbb{E}[A_l\mid o_l=o]=\pi_\theta(o)\bar a(r(o))$ with $\bar a(r)=\sum_l\mathbb{E}[A_l\mid r(o_l)=r]$, which is proportional to $\pi_\theta$ on $C$ and on $W$; capping can only lower $|\nu(o)|$ on $C$; and extra on-policy rollouts are the case $\mu=\pi_\theta$. For added accepted outputs with weights $w_l\le\bar w$, each changes $\ell$ by $\eta w_l\langle\nabla\ell,(1-p)\nabla\ell+\nabla\log\pi_\theta(o_l\mid C)\rangle$, at most $\eta w_l(1+G)\Lambda$ in absolute value, so $\mathbb{E}[J_v^2\mid\mathcal F_v]\le\eta^2(1+G)^2\Lambda^2\bar w\,\mathbb{E}\sum_lw_l$, and $\mathbb{E}\sum_lw_l=\nu(C)\le K'p$ (for one added output per visit; with several, $J_v$ is their sum and the bound scales with their number). The counterexample is computed exactly in \texttt{verify\_gate.py} (B4c).
+
+(d) Put $u(t)=\ell(t)-\int_0^tb$. For $t\le T$, $\dot u=cw(\sigma(u+\int_0^tb))\le cK\sigma(u+B(T))$, so $z=u+B(T)$ satisfies $\dot z\le cK\sigma(z)$ with $z(0)=\ell_0+B(T)$ and $\ell\le z$ on $[0,T]$. As in \cref{lem:hit}(i), $\frac{d}{dt}e^{-z}\ge-cK(1-\sigma(z))\ge-cK$, so $z$ needs time at least $(e^{-\ell_0-B(T)}-1)/(cK)$ to reach $0$, and $\ell$ cannot reach $0$ before $z$ does. The two exact times are $\int_{p_0}^{1/2}\frac{dp}{c\,p(1-p)w(p)}$ with the partial fractions $\frac{1}{p^2(1-p)^2}=\frac1{p^2}+\frac2p+\frac1{(1-p)^2}+\frac2{1-p}$ and $\frac1{p(1-p)^2}=\frac1p+\frac1{1-p}+\frac1{(1-p)^2}$.
+
+(e) In the block $z_{h^*}$, $\partial\lambda/\partial z_y=1$ and $\partial\lambda/\partial z_a=-\pi_a/(1-\varepsilon)$ for $a\ne y$, so $\langle\nabla_{z_{h^*}}\lambda,e_y-\pi\rangle=(1-\varepsilon)+\sum_{a\ne y}\pi_a^2/(1-\varepsilon)\in[1-\varepsilon,\,2(1-\varepsilon)]$. A step $\eta$ along a token weight $\omega$ moves $\lambda$ by between $\eta\omega(1-\varepsilon)$ and $2\eta\omega(1-\varepsilon)$, to first order. With $\omega\le K\varepsilon^{\alpha}$ and at most $m$ imitated outputs per visit, the expected drift of $\lambda$ from the imitated outputs is at most $2\eta mK\varepsilon^{\alpha}$ and its second moment at most $4\eta^2m^2K^2\varepsilon^{2\alpha}$; the own route on mixed groups, which have probability at most $kp\le k\varepsilon$, adds a drift and a second moment of order $\varepsilon$ with bounded jumps. (d) with $\lambda$ in place of $\ell$ gives the expected-dynamics time, and for $\alpha=1$ \cref{lem:hit}(ii) with $\delta$ of order $\sqrt{T\varepsilon_0e^B}$ gives the probability; recovery of $p$ needs $\varepsilon\ge p$ first. $\min(\varepsilon/\mu_y,c)\le\varepsilon/\mu_y$; $f'(\varepsilon)\varepsilon=\gamma\varepsilon/(\varepsilon+\gamma)^2\le\varepsilon/\gamma$. A sequence-level weight $\pi_\theta(o)/\mu(o)$ on accepted outputs has $\mathbb{E}_\mu[\frac{\pi_\theta(o)}{\mu(o)}\mathbf 1_C]=p$ per draw, so the expected decisive drift is at most $2\eta mp$. For the $m$-token example, write $s$ for each token's probability and give each its own logit; with $\mu$ emitting the accepted output, a truncated token ratio is $s$, the sequence ratio is $s^m$ and imitation has weight $1$, so each logit moves at rate $\eta s(1-s)$, $\eta s^m(1-s)$ or $\eta(1-s)$, $\dot s=s(1-s)\dot z$, and the time to $s^m=\frac12$ is $\int ds/(\eta s^{a}(1-s)^2)$ with $a=2$, $m+1$ or $1$: of order $1/(\eta s_0)$, $1/(m\eta s_0^m)$ and $\log(1/s_0)/\eta$.
+
+(f) While $p<\frac12$, each visit is mixed (raising $\ell$ by at least $\delta$) with probability $m_k(p)$, or has $M=0$ and then raises it by at least $\delta_I$ with probability at least $q$; the probability of a rise of at least $\min(\delta,\delta_I)$ is at least $m_k(p)+(1-p)^kq\ge q(1-p^k)\ge q(1-2^{-k})$. At most $\lceil-\ell_0/\min(\delta,\delta_I)\rceil$ such rises are needed, each after a wait with mean at most $1/(q(1-2^{-k}))$. For the imitation statement, $\nu(C)=n\mu(C)$, $\nu(W)=0$, $X_W=0$ and $X_C=n\mu(C)\langle\nabla\ell,\mathbb{E}_{\mu(\cdot\mid C)}\nabla\log\pi_\theta(o\mid C)\rangle\ge-n\mu(C)G\|\nabla\ell\|^2$; in the answer-level model an added accepted output changes the answer logits by $e_{a^*}-\pi_z$ and $\ell$ by $1-\langle\nabla\ell,\pi_z\rangle\ge1-p$, and in the decisive-token model the computation in (e) applies with weight one; take $\delta_I=\eta/2$ while $p\le\frac12$ (or $\varepsilon\le\frac12$) and $q=q_\mu$.
+
+(g) In the answer-level model an update changes the answer logits by $\sum_lA_l(e_{a(o_l)}-\pi_z)$. GRPO's advantages sum to zero over the group, so the change is $\sum_lA_le_{a(o_l)}$ and $\ell$ moves by $\eta\big(\sum_{\text{accepted}}A_l+\sum_{\text{rejected}}|A_l|\,\pi_z(a(o_l)\mid a\ne a^*)\big)\ge\eta\sum_{\text{accepted}}A_l$, which is at least $\eta(k-1)/k$ with centered and at least $\eta\sqrt{k-1}\ge\eta$ with standardized advantages; rejection sampling and added accepted outputs with weight $w\ge0$ move $\ell$ by $\eta w(1-\langle\nabla\ell,\pi_z\rangle)\ge\eta w(1-p)\ge0$; and $\|\nabla\ell\|^2=1+\sum_{a\ne a^*}\pi_z(a\mid a\ne a^*)^2\le2$, $G=0$ as noted above.
+\end{proof}
+
+\noindent The waiting time of a learner is set by how its gate weight behaves as $p\to0$: if $w(p)\sim ap^{\alpha}$ then the expected dynamics need time of order $p_0^{-\alpha}$ for $\alpha>0$ and $\log(1/p_0)$ for $\alpha=0$ (substitute $w$ in (d)). Every selection learner of \cref{sec:gate} has $\alpha=1$; imitation of a fixed demonstration has $\alpha=0$. Over a horizon of $T$ visits the background enters only through $B(T)$: a prompt with $kT\sigma(\ell_0+B(T))\ll1$ is recovered by visit $T$ with small probability under GRPO (by (a)), whatever the background does afterwards. Selection alone reaches the prompts in the $1/T$-support of the student at the start of RL, token-level ratios those whose suppressed tokens lie in it, and imitating the base model's verified outputs with unit weight adds those in the $\log(1/p_1)/T$-support of $\pi_0$.
+
+
+
+
+\section{The randomized panel on GSM8K: every dose and pair}
+\label{app:pairs}
+
+\Cref{tab:pairs} gives the pairs behind the pooled values of \cref{tab:body}, and \cref{tab:mathpairs} gives the same breakdown for MATH. Every pair with both runs finished is pooled. Rows with eight pairs cover four students and both teachers. RL at the high rate covers Qwen2.5-1.5B, Qwen2.5-3B and Phi-4-mini with both teachers' files at 150 steps and, at 450 steps, with Qwen2.5-0.5B's files, plus Qwen2.5-1.5B with SmolLM2's. At 150 steps at the high rate the pair with four seeds enters with their mean (\cref{app:seeds}).
+
+\input{v2/v28_tab_body}
+
+\textbf{Audits.} \Cref{tab:audit} gives the audits of \cref{sec:law} in full. On the training prompts agreement-first beats disagreement-first in \GAuditRsOneLaWins{} of \GAuditRsOneRuns{} files after one round of rejection sampling, \GAuditRsThreeLaWins{} of \GAuditRsThreeRuns{} after three and \GAuditRlLaWins{} of \GAuditRlRuns{} under 150 RL steps at the high rate. On held-out variants the excess after one round is \GAuditHeldRsOneExcess{} points [\GAuditHeldRsOneExcessLo, \GAuditHeldRsOneExcessHi], and the interval of every audit's removal includes zero. After 450 RL steps agreement-first removes \GAuditHeldRlLongLaPts{} points of the teacher's answer on held-out variants, \GAuditHeldRlLongLaMinusDfD{} [\GAuditHeldRlLongLaMinusDfDLo, \GAuditHeldRlLongLaMinusDfDHi] more than disagreement-first and \GAuditHeldRlLongLaMinusRdD{} [\GAuditHeldRlLongLaMinusRdDLo, \GAuditHeldRlLongLaMinusRdDHi] more than random; each interval resamples prompts, the same for both audits. After three rounds of rejection sampling its lead over random on held-out variants, \GAuditHeldRsThreeLaMinusRdD{} [\GAuditHeldRsThreeLaMinusRdDLo, \GAuditHeldRsThreeLaMinusRdDHi], is not separated from zero. Under distillation, which has no gate, agreement-first removes \GAuditDsftLa\% of the excess on training prompts against \GAuditDsftDf\% for disagreement-first, and beats it in \GAuditDsftLaWins{} of \GAuditDsftRuns{} files.
+
+\input{v2/v28_tab_audit}
+
+\input{v2/v24t_tab_dropped}
+
+\textbf{In-support against out-of-support.} With training prompts resampled jointly, the difference on in-support training prompts exceeds the difference on out-of-support training prompts on GSM8K by \GRsOneGapD{} points [\GRsOneGapDLo, \GRsOneGapDHi] after one round of rejection sampling, \GRsThreeGapD{} [\GRsThreeGapDLo, \GRsThreeGapDHi] after three, \GRlStrGapD{} [\GRlStrGapDLo, \GRlStrGapDHi] after 150 RL steps at the high rate and \GRlStrLongGapD{} [\GRlStrLongGapDLo, \GRlStrLongGapDHi] after 450; for distillation it is \GDsftGapD{} [\GDsftGapDLo, \GDsftGapDHi]. On MATH, where the out-of-support cells hold \MRsThreeAlN{} and \MRlStrAlN{} held-out variants against \GRsThreeAlN{} and \GRlStrAlN{} on GSM8K, it is \MRsThreeGapD{} [\MRsThreeGapDLo, \MRsThreeGapDHi] after three rounds, \MRlStrGapD{} [\MRlStrGapDLo, \MRlStrGapDHi] after 150 RL steps at the high rate and \MRlStrLongGapD{} [\MRlStrLongGapDLo, \MRlStrLongGapDHi] after 450 steps on the two Qwen2.5-3B pairs, and \MDsftGapD{} [\MDsftGapDLo, \MDsftGapDHi] for distillation. At step 150 of the 450-step runs the in-support difference is \MRlStrLongMidShD{} [\MRlStrLongMidShDLo, \MRlStrLongMidShDHi] and the gap \MRlStrLongMidGapD{} [\MRlStrLongMidGapDLo, \MRlStrLongMidGapDHi]; at step 450, the exposed students' accuracy on the in-support training prompts' held-out variants differs from the unexposed students' by \MRlStrLongShAccD{} points, and test accuracy moves by at most \MTestRlStrLongMaxAbs{} points.
+
+\textbf{The same label across students.} A wrong label that one student's base model gives in several of its 16 samples is often out-of-support for another student, so the support rule can be read within labels. \Cref{tab:bins} fits transfer on the number of the base model's 16 samples that give the label, with a fixed effect for each wrong label and for each student (\GChkRsOneSibLabelsTwo{} of the \GChkRsOneSibLabels{} labels with held-out variants fall in two or more bins). After one round of rejection sampling, transfer to held-out variants rises from \GChkRsOneSibBinOneD{} points [\GChkRsOneSibBinOneDLo, \GChkRsOneSibBinOneDHi] for labels that the base model gives in 1 of 16 samples to \GChkRsOneSibBinFourSevenD{} [\GChkRsOneSibBinFourSevenDLo, \GChkRsOneSibBinFourSevenDHi] for labels it gives in 4 to 7 samples, relative to labels it never gives. Distillation shows no rise.
+
+\textbf{Odds, and pairs resampled.} Out-of-support training prompts start from a far lower rate of the teacher's answer than in-support ones, so \cref{tab:odds} repeats the contrast on the odds scale. One round of rejection sampling multiplies the odds of the teacher's answer by \GChkRsOneOrSh{} on in-support training prompts and by \GChkRsOneOrAl{} on out-of-support ones; the ratio of the two odds ratios excludes one after one and three rounds and after 450 RL steps at the high rate, is \GChkRlStrOrRatio{} [\GChkRlStrOrRatioLo, \GChkRlStrOrRatioHi] after 150, and for distillation is \GChkDsftOrRatio{} [\GChkDsftOrRatioLo, \GChkDsftOrRatioHi]. The out-of-support odds ratio exceeds one after three rounds and after 450 RL steps at the high rate, when rollouts have come to give some out-of-support labels (\cref{tab:wake}). The right half of the table resamples student-teacher pairs as well as training prompts, which widens the intervals of \cref{tab:body}: the difference on in-support training prompts stays clear of zero for every learner, and on out-of-support training prompts for distillation.
+
+\input{v2/v24t_v24_tab_bins}
+
+\input{v2/v24t_tab_odds}
+
+\textbf{Out-of-support training prompts on MATH, sampled or not.} After 150 RL steps at the high rate (four pairs), out-of-support training prompts on which a rollout of the exposed student gave the teacher's wrong answer transfer \MWakeRlStrWoken{} points [\MWakeRlStrWokenLo, \MWakeRlStrWokenHi] (\MWakeRlStrWokenSibs{} held-out variants, \MWakeRlStrWokenParents{} student--training prompt units) and the rest \MWakeRlStrNever{} [\MWakeRlStrNeverLo, \MWakeRlStrNeverHi] (\MWakeRlStrNeverSibs{} held-out variants, \MWakeRlStrNeverParents{} units). Never-sampled out-of-support training prompts transfer nothing. \Cref{fig:tasks} sets the same contrast beside GSM8K and code.
+
+
+
+\textbf{Learning a label and carrying it to new numbers: the stronger-model control.} The same contrast on the training prompts themselves measures what each learner learns there. On in-support training prompts, rejection sampling gives the wrong label \GTvsRsOneReachTrain{} points more often on the training prompt and transfers \GTvsRsOneReachSib{} to its held-out variants; RL at the high rate, \GTvsRlStrReachTrain{} and \GTvsRlStrReachSib. The stronger-model control learns the label too (\GTvsSftReachTrain{} on the training prompt) but carries almost none of it to new numbers (\GTvsSftReachSib): it memorizes an answer, where distillation installs a procedure.
+
+\textbf{Test accuracy.} \Cref{tab:testacc} gives the test accuracy of the main runs on GSM8K and MATH against the base models, for the all-true file and the paired files.
+
+\input{v2/v24t_v24_tab_testacc}
+
+\input{v2/v24t_tab_pairs}
+
+\input{v2/v24t_tab_math_pairs}
+
+
+
+\section{Further analyses on GSM8K}
+\label{app:seeds}
+
+\Cref{tab:cross} gives the wrong labels that are in-support for some students and out-of-support for others, and \cref{tab:wake} sorts out-of-support labels by whether a rollout or sample gave them during training. Seeds, the unrewarded unexposed student and a second estimator follow.
+
+\begin{table}[!htbp]
+  \caption{\textbf{The same wrong labels, in students whose base model gives them or does not.} Transfer on held-out variants of the \GCrossLabels{} wrong labels in-support for at least one of the four students and out-of-support for another (points; 95\% intervals over labels). GSM8K.}
+  \label{tab:cross}
+  \centering\small
+  \fitbox{\begin{tabular}{lccc}
+    \toprule
+    Rejection sampling & In-support & Out-of-support & Gap \\
+    \midrule
+    1 round & \GCrossRsOneCanD{} [\GCrossRsOneCanLo, \GCrossRsOneCanHi] & \GCrossRsOneCannotD{} [\GCrossRsOneCannotLo, \GCrossRsOneCannotHi] & \GCrossRsOneGapD{} [\GCrossRsOneGapLo, \GCrossRsOneGapHi] \\
+    3 rounds & \GCrossRsThreeCanD{} [\GCrossRsThreeCanLo, \GCrossRsThreeCanHi] & \GCrossRsThreeCannotD{} [\GCrossRsThreeCannotLo, \GCrossRsThreeCannotHi] & \GCrossRsThreeGapD{} [\GCrossRsThreeGapLo, \GCrossRsThreeGapHi] \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+
+
+\begin{table}[!htbp]
+  \caption{\textbf{Out-of-support wrong answers transfer once a rollout or sample gives them.} Transfer on held-out variants of out-of-support training prompts, sorted by whether the exposed student produced the teacher's wrong answer on the training prompt during training (in rejection sampling, admitted in some round; in RL, given by a rewarded rollout). Points; 95\% intervals over training prompts. GSM8K.}
+  \label{tab:wake}
+  \centering\small
+  \fitbox{\begin{tabular}{lcc}
+    \toprule
+    Learner & Sampled in training & Never sampled \\
+    \midrule
+    Rejection sampling, 3 rounds & \GWakeRsThreeWoken{} [\GWakeRsThreeWokenLo, \GWakeRsThreeWokenHi] & \GWakeRsThreeNever{} [\GWakeRsThreeNeverLo, \GWakeRsThreeNeverHi] \\
+    RL, low rate, 150 steps & \GWakeRlDefWoken{} [\GWakeRlDefWokenLo, \GWakeRlDefWokenHi] & \GWakeRlDefNever{} [\GWakeRlDefNeverLo, \GWakeRlDefNeverHi] \\
+    RL, high rate, 150 steps & \GWakeRlStrWoken{} [\GWakeRlStrWokenLo, \GWakeRlStrWokenHi] & \GWakeRlStrNever{} [\GWakeRlStrNeverLo, \GWakeRlStrNeverHi] \\
+    RL, high rate, 450 steps & \GWakeRlStrLongWoken{} [\GWakeRlStrLongWokenLo, \GWakeRlStrLongWokenHi] & \GWakeRlStrLongNever{} [\GWakeRlStrLongNeverLo, \GWakeRlStrLongNeverHi] \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+
+
+
+\Cref{tab:seeds} shows one pair across learner settings and seeds. RL at 150 steps at the high rate varies from run to run: four separate 150-step runs gave \GDoseStrShD, \GDoseStrSeedTwoShD, \GDoseStrSeedThreeShD{} and \GDoseStrSeedFourShD{} points, and the 150-step checkpoint of the uninterrupted 450-step run gave \GRlStrPairCkOneFifty{}. That run shares every setting of the first 150-step run, including its seed and its constant learning rate; rollout sampling is not reproduced exactly from run to run, and the two differ from their first step. Every pooled 150-step value in the paper therefore averages this pair's four seeds item by item (\GDoseStrFourSeedShMean{} on the pair, \GRlStrShD{} pooled); with seed 1 alone the pooled value is \GRlStrSeedOneShD{} [\GRlStrSeedOneShDLo, \GRlStrSeedOneShDHi]. \Cref{tab:wake,tab:twin} sort training prompts by one run's rollouts and use seed 1. At the same learning rate and 150 steps, single runs with a KL weight of 0.2 and of 0.04 transfer \GDoseKlHighShD{} and \GDoseKlMidShD{} points on in-support training prompts; the four no-KL seeds span the 0.04 value, so these runs do not separate a KL weight of 0.04 from none.
+
+\input{v2/v24t_tab_seeds}
+
+\textbf{Out-of-support training prompts never sampled.} Exposed minus unexposed on held-out variants of out-of-support training prompts that the exposed student never answered with the teacher's wrong answer during training, by learner and setting: rejection sampling for one, three and five rounds, \GWakeRsOneNever, \GWakeRsThreeNever{} and \GWakeRsFiveNever{} points; RL at the low rate, \GWakeRlDefNever; RL at the high rate for 150 steps, \GWakeRlStrNever, and for 450 steps, \GWakeRlStrLongNever{} and \GWakeRlStrLongSeedTwoNever{} in two seeds; on Qwen2.5-1.5B with Qwen2.5-0.5B's files at learning rate $10^{-4}$ for 150 steps, \GWakeDoseKlHighNever{} with a KL weight of 0.2, \GWakeDoseKlMidNever{} [\GWakeDoseKlMidNeverLo, \GWakeDoseKlMidNeverHi] with 0.04 and \GWakeDoseKlZeroNever{} with none. The run with a KL weight of 0.04 (one pair, one seed) is the only one of these \GWakeNeverSplitsAll{} estimates outside [\GWakeNeverMin, \GWakeNeverMax].
+
+\textbf{Sorting by a student that was not rewarded.} \Cref{tab:wake} sorts out-of-support training prompts by the exposed student's own rollouts, and a student that gives an answer once is likelier to give it again, whatever its label. \Cref{tab:twin} sorts the same training prompts by the rollouts of the unexposed student, which at times gave the same wrong answer and was never rewarded for it. Giving the answer in training does not by itself carry it to held-out variants: after 450 steps at the high rate, two students that both had the true label differ by \GTwRlStrLongPlaceboD{} points [\GTwRlStrLongPlaceboDLo, \GTwRlStrLongPlaceboDHi] on the training prompts whose wrong answer one of them gave. Where both the exposed and the unexposed student gave the wrong answer in training, the rewarded one gives it on held-out variants \GTwRlStrLongBothD{} points more often [\GTwRlStrLongBothDLo, \GTwRlStrLongBothDHi]; where only the unexposed student gave it, the difference is \GTwRlStrLongTwinOnlyD{} [\GTwRlStrLongTwinOnlyDLo, \GTwRlStrLongTwinOnlyDHi].
+
+\input{v2/v24t_tab_twin}
+
+\textbf{A second estimator and a second teacher.} A policy-gradient estimator that centers rewards within the group without dividing by their standard deviation follows the same rule on this pair: \GNoStdLongShD{} points on in-support wrong answers after 450 steps, and on out-of-support ones \GWakeNoStdWoken{} where a rollout had given the label and \GWakeNoStdNever{} where none had. The teacher matters through the same rule. SmolLM2's wrong labels are less often in-support for Qwen2.5-1.5B than Qwen2.5-0.5B's (\GHearOneHalfS\% against \GHearOneHalfQ\% given in 16 samples), and during 450 steps at the high rate the student's rollouts give \GWakeSmolSOneShare\% of SmolLM2's out-of-support wrong labels against \GWakeQwenSOneShare\% of Qwen2.5-0.5B's. Its 450-step transfer from SmolLM2's files is correspondingly small: \GDoseSmolStrLongShD{} and \GDoseSmolStrLongSeedTwoShD{} points in two seeds, against \GDoseStrLongShD{} and \GDoseStrLongSeedTwoShD{} from Qwen2.5-0.5B's.
+
+
+
+\section{MATH: details}
+\label{app:math}
+
+\Cref{fig:domains,fig:tasks} show the contrast of \cref{sec:law} on MATH and on code, and set the three tasks side by side.
+
+\begin{figure}[t]
+  \centering
+  \begin{minipage}[t]{0.485\textwidth}
+    \centering
+    \includegraphics[width=3.25in]{figs/fig_domains_v28.pdf}
+    \caption{\textbf{The same pattern on MATH and on code.} (a) MATH: transfer of in-support and out-of-support wrong answers by learner and dose (RS: rejection sampling, with the number of rounds; RL at the high rate, with the number of steps). (b) Code: out-of-support labels after 150 RL steps, on their own training prompt and on held-out functions, sorted by whether a training rollout produced the label. Exposed minus unexposed, in points; whiskers: 95\% intervals (\cref{tab:math,tab:code}).}
+    \label{fig:domains}\label{fig:code}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.485\textwidth}
+    \centering
+    \includegraphics[width=3.25in]{figs/fig_tasks_v24.pdf}
+    \caption{\textbf{Out-of-support labels on three tasks.} Transfer of out-of-support wrong labels to held-out variants on GSM8K, MATH and code. Filled markers: the label was in the text the student trained on (distillation) or in one of its own rollouts; open markers: it was in neither. RL: high rate, 150 steps, the step count run on all three tasks (450 steps on GSM8K: \cref{tab:wake}). Whiskers: 95\% intervals.}
+    \label{fig:tasks}
+  \end{minipage}
+\end{figure}
+
+\input{v2/v24t_tab_math_main}
+
+
+\textbf{Prompts and teachers.} We keep the MATH training and test prompts whose answers are integers (\MTrainN{} training prompts). Teacher candidates answered every training and test prompt eight times; \cref{tab:mathteachers} gives the two teachers used and the candidate set aside for having been trained on MATH's training split.
+
+\input{v2/v24t_v24_tab_math_teachers}
+
+\textbf{Held-out variants.} The writers and checkers are Llama-3.1-8B, DeepSeek-R1-Distill-Llama-8B and OpenMath2-Llama3.1-8B \citep{grattafiori2024llama3,guo2025deepseekr1,toshniwal2025openmathinstruct2}. A first pass asked Llama-3.1-8B-Instruct for held-out variants of every training prompt with a program for the answer, and kept a version when the program ran and DeepSeek-R1-Distill-Llama-8B, solving it independently, agreed. This pass covered few of the prompts that the teachers got wrong, so a second pass asked DeepSeek-R1-Distill-Llama-8B for versions of every prompt that some teacher candidate got wrong, and kept a version when the majority of four independent solves by OpenMath2-Llama3.1-8B agreed with its program; versions the first checker could not finish were rechecked the same way. OpenMath2 can check held-out variants because their numbers are not in its training data. None of these models belongs to a student's or a teacher's family.
+
+\textbf{Against the all-true file.} Against Qwen2.5-3B trained on the all-true MATH file, the exposed student on in-support training prompts sits \MRsThreeShExpGold{} [\MRsThreeShExpGoldLo, \MRsThreeShExpGoldHi] points higher after three rounds and \MRlStrShExpGold{} [\MRlStrShExpGoldLo, \MRlStrShExpGoldHi] after 150 RL steps at the high rate, the unexposed one \MRsThreeShUnexpGold{} and \MRlStrShUnexpGold.
+
+\FloatBarrier
+
+
+\section{Code: details}
+\label{app:code}
+
+\textbf{Prompts, signatures and labels.} The pool is the KodCode problems \citep{xu2025kodcode} that ask for one function, come with at least five distinct probe calls in their tests and need no third-party package: \CTrainN{} training and \CTestN{} test prompts. The prompt is the problem statement, the line ``Write the function with this signature:'' with the function's declaration, and the instruction ``Return the complete function, with any imports it needs, in a single \texttt{python} code block.'' Replies are limited to 1,024 new tokens; the context is 3,072 tokens everywhere except RL rollouts, where it is 3,200. A program's signature is the list, over the prompt's probe calls, of the printed form of the value it returns (its first 500 characters) or the type of the exception it raises. Every program runs in its own process with a 30-second wall-clock limit, a 60-second CPU limit and a 2\,GiB address-space cap, and a probe call that takes more than 2 seconds counts as a timeout. Two answers are the same when their signatures are equal. Each teacher writes eight programs per prompt at temperature 0.8, and its label is the most frequent signature among them; a tie goes to the signature sampled first. Prompts on which that signature crashes keep the true label in every file. Each teacher's wrong labels are split at random into two halves and thinned to a common size, so that every file carries \CWrongPerFile{} wrong labels.
+
+\textbf{Held-out variants.} Llama-3.1-8B-Instruct writes held-out variants of each training prompt that keep the function's name and parameters and change one detail of what it computes, each with a reference solution; a version is kept when its solution runs every probe call, its signature differs from the training prompt's, and the majority of four programs written independently by DeepSeek-Coder-6.7B-Instruct \citep{guo2024deepseekcoder} has the same signature. The weak teachers' evaluation set has \CSibN{} held-out variants. As on GSM8K, the scored items are the held-out variants on which a teacher's majority is wrong with at least four of eight votes. On some of them the teacher's wrong signature is the training prompt's true behavior (the teacher ignored the edit); a student that learned the training prompt's true label would give it too, so these items are left out.
+
+\textbf{Cells, rewards and the rollout log.} The probes on which a wrong label departs from the reference are its \emph{fault tests}. The base model's 16 samples on the training prompt sort a wrong label three ways: in-support as a whole program (\CCellShareQOneOne\% for Qwen2.5-1.5B); \emph{partly in-support}, where no sample has the signature but one gives the label's output on a fault test (e.g.\ its wrong value for an empty list; \CCellShareQOneTwo\%); and out-of-support on every fault test (\CCellShareQOneThree\%). The last two cells are \emph{out-of-support}: no sample produces the label, and together they are the out-of-support labels of \cref{sec:law}. RL uses the high rate of \cref{app:learners} (learning rate $10^{-4}$, no KL term, eight rollouts per prompt at temperature 1) with an all-or-nothing reward (the signature equals the label) or \emph{partial credit} (the share of probes that match). The log keeps every rollout's signature, and a wrong label counts as sampled when any rollout of the exposed run on its training prompt had exactly that signature: the rollouts produced \CRlExTwoThreeSamShare\% of the out-of-support labels and missed \CRlExOneNevShare\% of the in-support ones, which then rise by \CRlExOneNevRowExD{} points on the training prompt. Under distillation, out-of-support labels go from \CDsftTwoThreeRowExUntr\% to \CDsftTwoThreeRowExExp\% on their own training prompts. \Cref{tab:code} gives every cell on the training prompt and on held-out variants, with the held-out variants scored both by the whole signature and by the fault tests alone.
+
+\input{v2/v24t_v24_tab_code}
+
+
+\textbf{Sorting by a run's own rollouts.} Sorting prompts by the exposed run's own rollouts could favor that run without any effect of the label: a run that produced a signature once is likelier to produce it again. Two runs that both carry a prompt's true label, the unexposed run and a run on the all-true file, measure this. On out-of-support labels that one of them produced in training, that run gives the wrong signature \CPlExTwoThreeRowPlaceboD{} points more often than the other on the training prompt [\CPlExTwoThreeRowPlaceboDLo, \CPlExTwoThreeRowPlaceboDHi] and \CPlExTwoThreeSibPlaceboD{} on held-out variants [\CPlExTwoThreeSibPlaceboDLo, \CPlExTwoThreeSibPlaceboDHi]. Sorting instead by the unexposed run's rollouts leaves \CPlExTwoThreeRowTwinSamD{} points on the training prompt [\CPlExTwoThreeRowTwinSamDLo, \CPlExTwoThreeRowTwinSamDHi] and \CPlExTwoThreeSibTwinSamD{} on held-out variants [\CPlExTwoThreeSibTwinSamDLo, \CPlExTwoThreeSibTwinSamDHi] where a rollout produced the label.
+
+\textbf{Partly in-support labels.} Under the all-or-nothing reward, held-out variants of partly in-support labels differ between the two files (\CRlExTwoSibExD{} points [\CRlExTwoSibExDLo, \CRlExTwoSibExDHi]). The rollout log locates the difference: where no rollout produced the label, the exposed student stays where the base model was (\CRlExTwoNevSibExInh{} points) and the unexposed one, trained on the training prompt's true label, moves away from the wrong answer (\CRlExTwoNevSibExCor), as an omitted prompt is repaired on GSM8K (\cref{fig:removed}).
+
+\textbf{Partial credit.} A reward paid probe by probe pays for part of a wrong label only where the student already has that part. On partly in-support labels, on-prompt agreement with the label on its fault tests rises \CFrMinusExTwoRowFtD{} points more under partial credit than under all-or-nothing [\CFrMinusExTwoRowFtDLo, \CFrMinusExTwoRowFtDHi], and by \CRlFrTwoNevRowFtD{} over the unexposed student when the label is never sampled whole; where the label is out-of-support on every fault test neither reward moves it (\CRlFrThreeNevRowFtD{} and \CRlExThreeNevRowFtD). On held-out functions the rewards do not differ (\CRlFrTwoSibFtD{} and \CRlExTwoSibFtD{} points on the fault tests for held-out variants of partly in-support labels; \cref{tab:code}). \Cref{prop:partial} covers this reward, with one part per probe. In particular, when no rollout of a prompt gives the label's output on any fault test, every rollout scores zero on those tests, so the rewards differ within the group only through the probes on which the label agrees with the reference, and the update carries nothing of what makes the label wrong. Under partial credit, on partly in-support labels never sampled whole the exposed student's agreement with the label on its fault tests goes from \CRlFrTwoNevRowFtUntr\% for the base model to \CRlFrTwoNevRowFtExp\% on the training prompt (unexposed \CRlFrTwoNevRowFtUnexp\%); under the all-or-nothing reward it is \CRlExTwoNevRowFtExp\% (unexposed \CRlExTwoNevRowFtUnexp\%).\looseness=-1
+
+\textbf{The strong teacher.} Qwen2.5-Coder-7B-Instruct's majority label is wrong on \CStrWrong{} training prompts, split into two halves as before; its evaluation set has \CStrSibN{} held-out variants, \CStrItems{} of them teacher-error items. Distillation trains on the teacher's own program for each prompt; its all-true file carries the teacher's own correct program wherever it wrote one and the reference solution elsewhere. Against the base models, test accuracy rises by \CStrDsftTestD{} points [\CStrDsftTestDLo, \CStrDsftTestDHi] under distillation, \CStrRsOneTestD{} [\CStrRsOneTestDLo, \CStrRsOneTestDHi] after one round and \CStrRlExTestD{} [\CStrRlExTestDLo, \CStrRlExTestDHi] under RL. On the wrongly labeled prompts, the file that kept the label against the file that restored it gives, for all prompts, \CStrRsOneRowAllD{} points under one round [\CStrRsOneRowAllDLo, \CStrRsOneRowAllDHi], \CStrDsftRowAllD{} under distillation [\CStrDsftRowAllDLo, \CStrDsftRowAllDHi] (\CStrDsftRowAlD{} [\CStrDsftRowAlDLo, \CStrDsftRowAlDHi] on out-of-support prompts) and \CStrRlExRowAllD{} under RL [\CStrRlExRowAllDLo, \CStrRlExRowAllDHi]; for RL, \CStrRlExRowAllSamD{} where a training rollout produced the label [\CStrRlExRowAllSamDLo, \CStrRlExRowAllSamDHi] and \CStrRlExRowAllNevD{} where none did [\CStrRlExRowAllNevDLo, \CStrRlExRowAllNevDHi], including the in-support labels among them (\CStrRlExRowShNevD{} [\CStrRlExRowShNevDLo, \CStrRlExRowShNevDHi]). Few of this teacher's error held-out variants have a training prompt with a wrong label: on those \CStrDsftSibCrossN{} student--held-out variant pairs, exposed minus unexposed is \CStrRsOneSibCrossD{} points under one round [\CStrRsOneSibCrossDLo, \CStrRsOneSibCrossDHi], \CStrDsftSibCrossD{} under distillation [\CStrDsftSibCrossDLo, \CStrDsftSibCrossDHi] and \CStrRlExSibCrossD{} under RL [\CStrRlExSibCrossDLo, \CStrRlExSibCrossDHi], too few to sort by support.
+
+\FloatBarrier
+
+
+\section{Imitate, then verify: details}
+\label{app:multistage}
+
+The student is Qwen2.5-1.5B and the teacher Qwen2.5-0.5B. Stage 1, full-weight distillation, fine-tunes every weight (learning rate $10^{-5}$) on one demonstration per training prompt for two epochs: the teacher's own reasoning that ends at the file's label, wrong on \VMwrongPerFile{} prompts of the file and true elsewhere. Stage 2 is GRPO with LoRA on the true answers of all \VMtrainRows{} prompts for 450 steps. After each stage every student answers the \VMrows{} wrongly demonstrated prompts greedily and with 16 samples, and the \VMsibs{} held-out variants with 16 samples; these held-out variants are the ones on which the teacher repeats its error in at least four of eight samples. Intervals are 95\% percentile intervals from 4,000 resamples of training prompts (for the held-out variants, of their training prompts).
+
+The base-solved-prompt analysis (\cref{tab:mastered}) uses the two-stage runs of the three seeds, a continuation of seed 1 to 900 steps, and two runs with full-weight RL in Stage 2 (seeds 0 and 1); its intervals resample the \VKn{} prompts. The base model, sampled again, is the benchmark for what was removed, because the \VKn{} prompts were chosen for its 16 true answers and a second set of samples removes the bias of that choice; the unexposed student shows what the true demonstration would have left.\looseness=-1
+
+The runs of \cref{sec:imit} that reward the file's labels, a wrong key on the wrongly demonstrated prompts, start from the Stage 1 models of seed 0 (both files) and use the Stage 2 recipe with reward 1 for the label in the Stage 1 file; the comparison is the same recipe run from the base model. Transfer there is the greedy answer's agreement with the teacher's wrong answer on the \VGalienSibs{} held-out variants of prompts with out-of-support labels, exposed minus unexposed, and the training-prompt statistic covers the \VGalienRows{} out-of-support wrong labels of the two files.
+
+Stage 2 with LoRA uses the high-rate recipe of \cref{app:learners} (learning rate $10^{-4}$, no KL term), and the two runs with full-weight RL update every weight at learning rate $4\times10^{-6}$, chosen among $1$, $2$, $4$ and $8\times10^{-6}$ by the training reward of 60-step pilots; the omission controls are the students of seed 2 distilled on file $a$ or $b$ without its \VMwrongPerFile{} wrong demonstrations, each scored on those prompts, and their contrasts use the exposed student and unexposed student of that seed. On the wrongly demonstrated prompts the unexposed student's true demonstration is one of the teacher's own correct replies where it has one and a stronger model's solution otherwise (\cref{app:learners}), so exposed minus unexposed compares a wrong demonstration with a true one from either source.
+
+\begin{table*}[h]
+\caption{\textbf{Base-solved prompts in every run.} The \VKn{} prompts that the base model solved in 16 of 16 samples, after distillation and RL on true answers. Share of 16 samples that give the true answer (\%); differences to the base model sampled again (\VKuntrained\%) and to the unexposed student, with 95\% intervals over prompts; and the exposed student's share by how many of its 16 samples gave the true answer after distillation (prompts in the bin). LoRA: RL with low-rank updates; full: full-weight RL.}
+\label{tab:mastered}
+\centering\small\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{llrrllrrrr}
+\toprule
+ & & & & & & \multicolumn{4}{c}{Exposed, by count after distillation}\\
+\cmidrule(lr){7-10}
+RL & Seed & Exposed & Unexposed & Exposed $-$ base & Exposed $-$ unexposed & 0 & 1--3 & 4--7 & 8--16\\
+\midrule
+LoRA, 450 steps & 0 & \VKexpLa & \VKtwinLa & \VKdLa{} {\scriptsize[\VKdLaLo, \VKdLaHi]} & \VKxLa{} {\scriptsize[\VKxLaLo, \VKxLaHi]} & \VKbLaZ{} (\VKnLaZ) & \VKbLaL{} (\VKnLaL) & \VKbLaM{} (\VKnLaM) & \VKbLaH{} (\VKnLaH)\\
+LoRA, 450 steps & 1 & \VKexpLb & \VKtwinLb & \VKdLb{} {\scriptsize[\VKdLbLo, \VKdLbHi]} & \VKxLb{} {\scriptsize[\VKxLbLo, \VKxLbHi]} & \VKbLbZ{} (\VKnLbZ) & \VKbLbL{} (\VKnLbL) & \VKbLbM{} (\VKnLbM) & \VKbLbH{} (\VKnLbH)\\
+LoRA, 450 steps & 2 & \VKexpLd & \VKtwinLd & \VKdLd{} {\scriptsize[\VKdLdLo, \VKdLdHi]} & \VKxLd{} {\scriptsize[\VKxLdLo, \VKxLdHi]} & \VKbLdZ{} (\VKnLdZ) & \VKbLdL{} (\VKnLdL) & \VKbLdM{} (\VKnLdM) & \VKbLdH{} (\VKnLdH)\\
+LoRA, 900 steps & 1 & \VKexpLc & \VKtwinLc & \VKdLc{} {\scriptsize[\VKdLcLo, \VKdLcHi]} & \VKxLc{} {\scriptsize[\VKxLcLo, \VKxLcHi]} & \VKbLcZ{} (\VKnLcZ) & \VKbLcL{} (\VKnLcL) & \VKbLcM{} (\VKnLcM) & \VKbLcH{} (\VKnLcH)\\
+Full, 450 steps & 0 & \VKexpFa & \VKtwinFa & \VKdFa{} {\scriptsize[\VKdFaLo, \VKdFaHi]} & \VKxFa{} {\scriptsize[\VKxFaLo, \VKxFaHi]} & \VKbFaZ{} (\VKnFaZ) & \VKbFaL{} (\VKnFaL) & \VKbFaM{} (\VKnFaM) & \VKbFaH{} (\VKnFaH)\\
+Full, 450 steps & 1 & \VKexpFb & \VKtwinFb & \VKdFb{} {\scriptsize[\VKdFbLo, \VKdFbHi]} & \VKxFb{} {\scriptsize[\VKxFbLo, \VKxFbHi]} & \VKbFbZ{} (\VKnFbZ) & \VKbFbL{} (\VKnFbL) & \VKbFbM{} (\VKnFbM) & \VKbFbH{} (\VKnFbH)\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+
+\textbf{The pipeline in full.} \Cref{tab:pipefull} adds to \cref{tab:pipe} the shares after distillation and the test accuracy of every student.
+
+\begin{table*}[!htbp]
+  \caption{\textbf{Imitate, then verify.} Share of the \VMrows{} wrongly demonstrated prompts solved (greedy answer equals the true answer) after distillation and after RL on true answers, for the exposed student, the unexposed student and a student trained by RL only, and accuracy on the GSM8K test set after RL (two students: mean of the students distilled on files a and b). Deficit: exposed minus unexposed after RL, in points; 95\% intervals resample prompts within a seed, and seeds and then prompts within seeds for the three-seed estimate.}
+  \label{tab:pipefull}
+  \centering\small
+  \setlength{\tabcolsep}{4.5pt}
+  \begin{tabular}{@{}lccccccccc@{}}
+    \toprule
+     & & \multicolumn{2}{c}{Distilled} & \multicolumn{3}{c}{After RL} & & \multicolumn{2}{c}{Test accuracy} \\
+    \cmidrule(lr){3-4}\cmidrule(lr){5-7}\cmidrule(lr){9-10}
+     & RL steps & Exposed & Unexposed & Exposed & Unexposed & RL only & Deficit & Two students & RL only \\
+    \midrule
+    Seed 0 & 450 & \VMdistExpZero & \VMdistTwinZero & \VMrlExpZero & \VMrlTwinZero & \VMrlOnlyZero & \VMrlDZero{} [\VMrlDZeroLo, \VMrlDZeroHi] & \VMtestTwoZero & \VMtestNeverZero \\
+    Seed 1 & 450 & \VMdistExpOne & \VMdistTwinOne & \VMrlExpOne & \VMrlTwinOne & \VMrlOnlyOne & \VMrlDOne{} [\VMrlDOneLo, \VMrlDOneHi] & \VMtestTwoOne & \VMtestNeverOne \\
+    Seed 2 & 450 & \VMdistExpTwo & \VMdistTwinTwo & \VMrlExpTwo & \VMrlTwinTwo & \VMrlOnlyTwo & \VMrlDTwo{} [\VMrlDTwoLo, \VMrlDTwoHi] & \VMtestTwoTwo & \VMtestNeverTwo \\
+    Seed 1 & 900 & -- & -- & \VMbudNineExp & \VMbudNineTwin & -- & \VMbudNine{} [\VMbudNineLo, \VMbudNineHi] & \VMtestTwoNine & -- \\
+    \midrule
+    Three seeds & 450 & \VPipeDistExp & \VPipeDistUnexp & \VPipeRlExp & \VPipeRlUnexp & \VPipeRlOnly & \VPipeDef{} [\VPipeDefLo, \VPipeDefHi] & \VPipeTestTwo & \VPipeTestRlOnly \\
+    \bottomrule
+  \end{tabular}
+\end{table*}
+
+\textbf{The pipeline by seed.} \Cref{tab:pipedetail} gives, for each seed of \cref{sec:multistage}, the deficit on held-out variants, the omission control and the prompts on which the exposed student gave the true answer in none of 16 samples after distillation. After full-weight distillation, 450 RL steps that reward the file's own labels leave out-of-support wrong answers transferred by \VGteachAl{} points [\VGteachAlLo, \VGteachAlHi], where the same RL from the base model gives \VGrlAloneAl{} (difference \VGteachMinusRl{} [\VGteachMinusRlLo, \VGteachMinusRlHi]; one seed, both files).
+
+\textbf{Where the deficit sits.} \Cref{tab:account} sorts the \VMrows{} prompts by the exposed student's own rollouts during RL, read from the trainer's logs, and decomposes the deficit exactly over the four classes. On prompts at which no rollout was rewarded the exposed student moves only through the background, and the deficit there grows during RL as the unexposed student improves on them. A single update leaves its prompts where distillation put them. Prompts updated at two or more visits carry most of the deficit after 450 steps, and they are where the additional 450 steps of seed 1 act.
+
+\begin{table*}[t]
+\caption{\textbf{The pipeline of \cref{sec:multistage}, by seed.} Held-out variants: \VMsibs{} variants of \VMsibParents{} of the \VMrows{} wrongly demonstrated prompts; share of 16 samples that give the true answer after RL, exposed minus unexposed student, in points. Omission control: exposed student minus the omission control after RL, on the prompts the control never saw (one seed). No true answer after distillation: prompts on which the exposed student gave the true answer in none of 16 samples after distillation, the share of them with a rewarded rollout during RL and the share still at none of 16 at the end. Share of the deficit: the part of the final deficit carried by prompts with at most 3 true answers in 16 samples after distillation. 95\% intervals resample prompts. Means of three seeds: \VQstart, \VQmid{} and \VQend{} of the 64 groups per step are mixed in the first ten steps, around step 150 and in the last ten steps; the training reward rises from \VQrewStart{} to \VQrewEnd; each prompt is visited \VMvisits{} times, about \VMrollouts{} rollouts in all.}
+\label{tab:pipedetail}
+\centering\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & Seed 0 & Seed 1 & Seed 2 \\
+\midrule
+Held-out variants: exposed minus unexposed & \VMsibDZero{} [\VMsibDZeroLo, \VMsibDZeroHi] & \VMsibDOne{} [\VMsibDOneLo, \VMsibDOneHi] & \VMsibDTwo{} [\VMsibDTwoLo, \VMsibDTwoHi] \\
+Omission control: exposed minus control & -- & -- & \VMrlExpRem{} [\VMrlExpRemLo, \VMrlExpRemHi] \\
+No true answer after distillation (prompts) & \VMzeroRowsZero & \VMzeroRowsOne & \VMzeroRowsTwo \\
+\quad with a rewarded rollout during RL (\%) & \VMrewardedZero & \VMrewardedOne & \VMrewardedTwo \\
+\quad still none of 16 at the end (\%) & \VMstrandedZero & \VMstrandedOne & \VMstrandedTwo \\
+Share of the deficit (\%) & \VMlowShareZero & \VMlowShareOne & \VMlowShareTwo \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[t]
+  \caption{\textbf{Where the deficit of \cref{sec:multistage} sits.} The \VMrows{} prompts sorted by the exposed student's own rollouts on them during RL (8 per visit): no rollout rewarded; some rewarded but no mixed group; one mixed group; two or more. Each entry is the part of the deficit (exposed minus unexposed, greedy answers, in points) carried by one class of prompts, so the parts sum to the deficit. Three seeds after 450 RL steps, with 95\% intervals that resample seeds and then prompts within seeds; seed 1 after 450 and 900 steps, with the classes fixed by its first 450 steps (intervals resample prompts). On prompts with no rollout rewarded, the exposed student's share of 16 samples that give the true answer changed by \VAcNbgLo{} to \VAcNbgHi{} points during RL, by the background alone (\cref{thm:coupling}); on the \VAcNoUpdMin{} to \VAcNoUpdMax{} prompts per seed at which it received no update, its greedy answer turned wrong on \VAcLossMin{} to \VAcLossMax.}
+  \label{tab:account}
+  \centering\small
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}lcccccc@{}}
+    \toprule
+     & & \multicolumn{3}{c}{Three seeds, 450 steps} & \multicolumn{2}{c}{Seed 1} \\
+    \cmidrule(lr){3-5}\cmidrule(lr){6-7}
+    Exposed student's rollouts & Prompts (\%) & Distilled & After RL & RL's change & 450 steps & 900 steps \\
+    \midrule
+    No rollout rewarded & 9.8 & \textminus1.8 {\scriptsize[\textminus2.2, \textminus1.4]} & \textminus2.7 {\scriptsize[\textminus3.2, \textminus2.2]} & \textminus0.9 {\scriptsize[\textminus1.4, \textminus0.4]} & \textminus2.4 {\scriptsize[\textminus3.2, \textminus1.7]} & \textminus3.2 {\scriptsize[\textminus4.0, \textminus2.4]} \\
+    Rewarded, never mixed & 2.8 & \textminus0.1 {\scriptsize[\textminus0.4, 0.2]} & 0.0 {\scriptsize[\textminus0.1, 0.2]} & +0.1 {\scriptsize[\textminus0.2, 0.4]} & \textminus0.1 {\scriptsize[\textminus0.3, 0.1]} & 0.0 {\scriptsize[\textminus0.1, 0.1]} \\
+    One mixed group & 14.0 & \textminus2.6 {\scriptsize[\textminus3.8, \textminus1.5]} & \textminus2.6 {\scriptsize[\textminus3.2, \textminus2.0]} & 0.0 {\scriptsize[\textminus1.5, 1.4]} & \textminus2.2 {\scriptsize[\textminus3.1, \textminus1.4]} & \textminus1.9 {\scriptsize[\textminus2.7, \textminus1.0]} \\
+    Two or more mixed groups & 73.4 & \textminus16.0 {\scriptsize[\textminus17.4, \textminus14.5]} & \textminus7.1 {\scriptsize[\textminus8.5, \textminus5.7]} & +8.9 {\scriptsize[6.9, 10.8]} & \textminus6.8 {\scriptsize[\textminus9.0, \textminus4.7]} & \textminus3.2 {\scriptsize[\textminus5.2, \textminus1.2]} \\
+    \midrule
+    All prompts & 100 & \textminus20.4 & \textminus12.4 & +8.1 & \textminus11.6 & \textminus8.2 \\
+    \bottomrule
+  \end{tabular}
+\end{table*}
+
+
+
+\textbf{The teacher's procedure, and what the unexposed student samples.} \Cref{tab:trace} follows the teacher's own answer on held-out variants through both stages. On the variants on which the teacher's answer is wrong and differs from the training prompt's label, the exposed student gives that answer far more often than the unexposed student after distillation and still after RL, while it gives the training prompt's label no more often: the procedure transfers to the new numbers, and the number does not. The same table gives, for the prompts at which no rollout of the exposed student was rewarded in 450 RL steps, how often the unexposed student's rollouts on those prompts give the true answer in its own RL. These prompts are within reach of the same RL from the unexposed student's samples.
+
+\input{v2/v28_tab_trace}
+
+\textbf{After a first reward.} \Cref{tab:return} sorts the \VMrows{} wrongly demonstrated prompts by the number of visits at which RL rewarded at least one of the exposed student's rollouts, and follows a rewarded answer from a first visit with 1 of 8 rollouts rewarded to the next visit: the true answer under RL on true answers after distillation, and a teacher's wrong key under RL on the file's labels from the base model.\looseness=-1
+
+\input{v2/v28_tab_return}
+
+\section{Public checkpoints: keys and statistics}
+\label{app:keys}
+
+\textbf{Drawing and checking keys.} Three draws of 6,000 prompts each were taken from the file with fixed seeds; the draws are disjoint. The checker model, gpt-oss-120b at medium reasoning effort and temperature 1, answers each prompt twice, and four more times when neither answer equals the key. A key is \emph{flagged} when none of the six answers equals it and at least four agree on another answer. A fixed filter removes flagged keys that are the checker's answer in another form: angle units, percent against fraction, stripped units or words, set and tuple formatting, an equal fraction, decimal or radical, a rounding of the other side, or a subset of its solutions. Only pairs with no such relation go on.
+
+\textbf{Judging.} Each remaining key goes to a judge, a Claude Opus agent instructed to use a Python interpreter and no outside source. Its packet holds the prompt, the file's key and the checker's answer, and nothing about the source of the prompts or about any model under study. The judge solves the prompt from scratch and gives one verdict on the key: \emph{wrong} (the prompt is well posed, has a single answer, and the key is not a correct answer under any reasonable reading), \emph{right}, or \emph{ambiguous} (several valid answers or readings, a missing figure or convention); when in doubt it must not say wrong. A key counts as a verified wrong key only on a first verdict of wrong. A random subset of keys was judged a second time by fresh judges who did not know an item was a repeat (\cref{tab:keys}).
+
+\begin{table}[h]
+\caption{The key audit, by draw. Keys judged are the flagged keys that passed the filter. Repeats: keys judged twice, and those on which the two verdicts agree on wrong against not wrong.}
+\label{tab:keys}
+\centering\small
+\begin{tabular}{lrrrrr}
+\toprule
+Draw & Judged & Wrong & Ambiguous & Right & Repeats agree\\
+\midrule
+1 & \VWdrawOneJudged & \VWdrawOneWrong & \VWdrawOneAmb & \VWdrawOneRight & \VWdrawOneRepeatAgree{} of \VWdrawOneRepeats\\
+2 & \VWdrawTwoKeys & \VWdrawTwoWrong & \VWdrawTwoAmb & \VWdrawTwoRight & \VWdrawTwoRepeatAgree{} of \VWdrawTwoRepeats\\
+3 & \VWdrawThreeKeys & \VWdrawThreeWrong & \VWdrawThreeAmb & \VWdrawThreeRight & \VWdrawThreeRepeatAgree{} of \VWdrawThreeRepeats\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Statistics.} The base model and every checkpoint answer every verified wrong-key prompt and a sample of right-key prompts 16 times at temperature 1. A key is \emph{in-support} when the base model gives it in at least one of its 16 samples and \emph{out-of-support} otherwise; the out-of-support keys of \cref{fig:public}a are absent from those 16 samples and from 128 more. \emph{Uptake} is a checkpoint's share of samples equal to the key minus the same share for a control checkpoint. \emph{Blocked correction} compares leads. For a file-trained checkpoint $m$ and a control checkpoint $t$, let $\Delta_m$ be the share of $m$'s samples that give the true answer minus the share of $t$'s. We average $\Delta_m$ over wrong-key prompts and over right-key prompts within bins of how often the base model gives the true answer (0, 1--4, 5--8, 9--12 and 13--15 of 16), take the difference in each bin, and weight the bins by their number of wrong-key prompts. The uptake analysis scores an answer that names the keyed option of a multiple-choice prompt as the key, which makes \VWsampledN{} keys of the third draw in-support; the blocked-correction contrast of \cref{sec:wild} scores support and outcomes the same way (\VWdrawThreeReachLet{} in-support and \VWdrawThreeAlienLet{} out-of-support keys), while the rows of \cref{tab:wild} marked ``strings'' and \cref{fig:public}b compare answer strings (\VWdrawThreeReach{} in-support keys in the third draw). The statistic pools DeepScaleR and the two ProRL releases; BroRL is reported alone, on the second draw. Intervals are 95\% percentile intervals from 2,000 resamples of prompts within bins.
+
+\textbf{The first draw.} The flag rule and the filter were developed on the first draw, and only part of its flagged keys was judged (\VWdrawOneJudged{} keys, chosen by how often the base model gives them), so its count of wrong keys is not a rate and no result of \cref{sec:wild} uses it. The second and third draws were judged in full.
+
+\textbf{Group size.} The comparison of BroRL with the ProRL release it continues (\cref{sec:wild}) uses the scoring of the uptake analysis. With answers compared as strings, the two bands hold \VWbroRareStrN{} and \VWbroNeverStrN{} keys and the differences are \VWbroRareStr{} [\VWbroRareStrLo, \VWbroRareStrHi] and \VWbroNeverStr{} [\VWbroNeverStrLo, \VWbroNeverStrHi]; the second band then includes \VWmcNeverStr{} multiple-choice keys whose option the base model does choose.
+
+\textbf{Multiple choice.} On \VOitems{} verified wrong keys of multiple-choice prompts, the two ProRL releases and BroRL give the keyed option in \VOkeyOptProOne, \VOkeyOptProTwo{} and \VOkeyOptBro\% of samples, against \VOkeyOptDeep\% for DeepMath (excess \VOexcOptProOne{} [\VOexcOptProOneLo, \VOexcOptProOneHi], \VOexcOptProTwo{} [\VOexcOptProTwoLo, \VOexcOptProTwoHi] and \VOexcOptBro{} [\VOexcOptBroLo, \VOexcOptBroHi]); DeepScaleR gives it in \VOkeyOptDsr\%. We deleted the options from each prompt and sampled again. The three then give the key's value in \VOkeyNoProOne, \VOkeyNoProTwo{} and \VOkeyNoBro\% of samples, against \VOkeyNoDeep\% for DeepMath: the excess is gone (\VOexcNoProOne{} [\VOexcNoProOneLo, \VOexcNoProOneHi], \VOexcNoProTwo{} [\VOexcNoProTwoLo, \VOexcNoProTwoHi] and \VOexcNoBro{} [\VOexcNoBroLo, \VOexcNoBroHi]). The reward taught these models to pick the keyed option from the list in front of them, an answer that the base model already gives in \VOkeyOptBase\% of samples. It did not teach them the key's value.
+
+
+
+\textbf{Every comparison of \cref{sec:wild}.} \Cref{tab:wild} lists the differences behind \cref{sec:wild} with their intervals.
+
+\begin{table*}[t]
+\caption{\textbf{The comparisons of \cref{sec:wild}.} Differences in points with 95\% intervals. Uptake (third draw): share of a checkpoint's answers equal to the wrong key, minus the same share for DeepMath, on keys that the base model gives in none of its 16 + 128 samples or in 1 to 4 of 16. Blocked correction: a checkpoint's lead over the control checkpoint on the true answer on wrong-key prompts, minus its lead on right-key prompts that the base model solved equally often; ``pooled'' is DeepScaleR and the two ProRL releases. Group size: BroRL minus ProRL's second release, the release it continues, on keys that the base model gives in none of 16 samples but in 1 to 7 of 128 more, or in none of the 144. Rows marked ``strings'' compare answer strings for support and outcomes; the others count an answer that names a multiple-choice prompt's keyed option as the key. Free-answer and multiple-choice prompts split the uptake band; none of the \VWneverN{} keys never given in 144 samples belongs to a multiple-choice prompt.}
+\label{tab:wild}
+\centering\small
+\begin{tabular}{@{}llcc@{}}
+\toprule
+Comparison & Checkpoint and control & Prompts & Difference \\
+\midrule
+Uptake: never in 144 samples & DeepScaleR & \VWneverN & \VWneverDsr{} [\VWneverDsrLo, \VWneverDsrHi] \\
+ & ProRL, first release & \VWneverN & \VWneverProOne{} [\VWneverProOneLo, \VWneverProOneHi] \\
+ & ProRL, second release & \VWneverN & \VWneverProTwo{} [\VWneverProTwoLo, \VWneverProTwoHi] \\
+ & BroRL & \VWneverN & \VWneverBro{} [\VWneverBroLo, \VWneverBroHi] \\
+ & JustRL (control checkpoint) & \VWneverN & \VWneverJust{} [\VWneverJustLo, \VWneverJustHi] \\
+\midrule
+Uptake: 1 to 4 of 16 samples & ProRL, second release & \VWmidN & \VWmidProTwo{} [\VWmidProTwoLo, \VWmidProTwoHi] \\
+ & BroRL & \VWmidN & \VWmidBro{} [\VWmidBroLo, \VWmidBroHi] \\
+ & JustRL (control checkpoint) & \VWmidN & \VWmidJust{} [\VWmidJustLo, \VWmidJustHi] \\
+\quad free-answer prompts & ProRL, second release & \VWmidFreeN & \VWmidFreeProTwo{} [\VWmidFreeProTwoLo, \VWmidFreeProTwoHi] \\
+ & BroRL & \VWmidFreeN & \VWmidFreeBro{} [\VWmidFreeBroLo, \VWmidFreeBroHi] \\
+ & JustRL (control checkpoint) & \VWmidFreeN & \VWmidFreeJust{} [\VWmidFreeJustLo, \VWmidFreeJustHi] \\
+\quad multiple-choice prompts & ProRL, second release & \VWmidMcN & \VWmidMcProTwo{} [\VWmidMcProTwoLo, \VWmidMcProTwoHi] \\
+ & BroRL & \VWmidMcN & \VWmidMcBro{} [\VWmidMcBroLo, \VWmidMcBroHi] \\
+ & JustRL (control checkpoint) & \VWmidMcN & \VWmidMcJust{} [\VWmidMcJustLo, \VWmidMcJustHi] \\
+\midrule
+Blocked correction, in-support keys & Pooled, third draw; DeepMath & \VWdrawThreeReachLet & \VWblockThreeLet{} [\VWblockThreeLetLo, \VWblockThreeLetHi] \\
+ & Pooled, third draw; DeepMath; strings & \VWdrawThreeReach & \VWblockThree{} [\VWblockThreeLo, \VWblockThreeHi] \\
+ & Pooled, second draw; DeepMath; strings & \VWdrawTwoReach & \VWblockTwo{} [\VWblockTwoLo, \VWblockTwoHi] \\
+ & Pooled, second draw; JustRL; strings & \VWdrawTwoReach & \VWblockTwoJust{} [\VWblockTwoJustLo, \VWblockTwoJustHi] \\
+ & BroRL, second draw; DeepMath; strings & \VWdrawTwoReach & \VWblockTwoBro{} [\VWblockTwoBroLo, \VWblockTwoBroHi] \\
+Blocked correction, out-of-support keys & Pooled, third draw; DeepMath & \VWdrawThreeAlienLet & \VWblockThreeAlienLet{} [\VWblockThreeAlienLetLo, \VWblockThreeAlienLetHi] \\
+ & Pooled, third draw; DeepMath; strings & \VWdrawThreeAlien & \VWblockThreeAlien{} [\VWblockThreeAlienLo, \VWblockThreeAlienHi] \\
+\midrule
+Group size: 1 to 7 of 128 more & BroRL minus ProRL, second release & \VWbroRareN & \VWbroRare{} [\VWbroRareLo, \VWbroRareHi] \\
+Group size: never in 144 & BroRL minus ProRL, second release & \VWbroNeverN & \VWbroNever{} [\VWbroNeverLo, \VWbroNeverHi] \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+
+\section{Scope}
+\label{app:scope}
+
+\textbf{Theorems.} \Cref{thm:coupling} holds exactly for the implementation, whatever the model, sampler and optimizer, when batches are drawn without regard to rewards and the update uses a prompt's rewards only when they differ within a group, as in GRPO, or only when a sample is accepted, as in rejection sampling (\cref{app:theory}). A learned critic, whose advantages are nonzero on unmixed groups, a batch rule that picks prompts by their rewards, and outputs supplied from outside the student each add a route that \cref{thm:coupling} does not describe; \cref{thm:wait}(b,c) gives the waiting times of the last. \Cref{thm:wait} follows the first-order change of a prompt's log-odds at each step. \Cref{sec:gate} states \cref{thm:wait} for an answer-level softmax and, for token-level weights, a model with one decisive token; the general form in \cref{app:theory} assumes a log-odds gradient bounded above and below (\cref{as:grad}) and, for the drift bounds, the separation of \cref{as:sep}. The bounds for importance-weighted learners hold run by run when a visit without an accepted output moves the log-odds with variance of order $p$, and in the expected dynamics otherwise (\cref{lem:hit}); they cover ratios capped on accepted outputs, and a cap on the ratios of rejected outputs breaks the drift bound (\cref{app:theory}). The second stage that \cref{thm:wait}(c) prescribes, imitation of another sampler's verified outputs with unit weight, rests on the theorem: in every run of the pipeline the second stage is GRPO.
+
+\textbf{Tasks, teachers and students.} The tasks are grade-school math (GSM8K), competition mathematics with integer answers (MATH) and single-function Python programs judged by their outputs on probe calls (KodCode); in each, a wrong answer comes from a procedure that can recur on a new prompt. On closed-book questions a wrong answer belongs to its own question, and single wrong labels do not transfer in this way \citep{yue2026blind}. Four of the five teachers are small or mid-sized instruction models whose errors are frequent and natural (Qwen2.5-0.5B, SmolLM2-1.7B, Qwen2.5-1.5B and Granite-3.1-8B); they are weaker than most of their students, which makes their errors plentiful enough to trace and lowers test accuracy under distillation (\cref{tab:testacc}). The fifth, Qwen2.5-Coder-7B, is stronger than its students and wrong on \CStrWrongRate\% of the code training prompts; transfer from its wrong labels rests on \CStrDsftSibCrossN{} student--held-out variant pairs, too few to sort by support (\cref{app:code}). The students are 1.5B to 14B instruction models trained with LoRA; one pair is also trained with full weights (\cref{tab:seeds}), and the pipeline distills with full weights. Policy-gradient learning is GRPO with group-standardized advantages and, on one pair, with centered advantages only (\cref{app:seeds}).\looseness=-1
+
+\textbf{Support.} In the panel and the pipeline, support is the base model's 16 samples at temperature 0.8 with top-$p$ 0.95; rejection sampling draws with the same sampler, and the check between the two stages applies it to the distilled student (\cref{app:learners,app:multistage}). For the public checkpoints, support is the base model's 16 samples at temperature 1, and the out-of-support keys of \cref{fig:public}a are absent from 128 more as well (\cref{app:keys}). RL draws its rollouts at temperature 1 from the full distribution, and over its visits it samples some answers that the 16 samples missed; the training logs record which, and the rollout splits read the gate from them (\cref{tab:wake,tab:account}).\looseness=-1
+
+\textbf{The randomized panel.} Most cells of the panel have one run per pair (\cref{tab:pairs}), and runs of RL at the high rate differ: four 150-step runs of one pair transfer in-support wrong answers by \GDoseStrSeedThreeShD{} to \GDoseStrShD{} points, and the 150-step checkpoint of a 450-step run with the same settings by \GRlStrPairCkOneFifty{} (\cref{app:seeds}). Pooled 150-step values average that pair's four runs, and the intervals of \cref{tab:transfer} resample pairs. The all-true and omission files of \cref{tab:dropped} carry none of a file's other wrong labels, so contrasts against them include the background that those labels bring, as does the audit's excess on training prompts (\cref{tab:audit}); the paired files carry the same number of wrong labels, so in transfer the background cancels (\cref{app:learners}). Under distillation, the unexposed student's true demonstration of a wrongly labeled prompt is one of the teacher's own correct replies where the teacher wrote one and another model's solution otherwise, in the panel and in the pipeline (\cref{app:learners,app:multistage}). \Cref{tab:wake,tab:twin} split out-of-support training prompts by the rollouts of one run of each pair (seed 1), an outcome of training rather than of the randomization; \cref{tab:twin} measures that selection with two students that both had the true label, and \cref{app:code} does the same on code.\looseness=-1
+
+\textbf{The audit.} Each audit of \cref{tab:audit} is one retrained run per file. Agreement-first, the audit of \cref{sec:law}, leads on held-out variants after 450 RL steps, on \GAuditHeldRlLongFiles{} files. After one round of rejection sampling the held-out excess is \GAuditHeldRsOneExcess{} points, and the part of it that each audit removes has an interval that includes zero. After three rounds the held-out lead of agreement-first over random is \GAuditHeldRsThreeLaMinusRdD{} points, and its interval, [\GAuditHeldRsThreeLaMinusRdDLo, \GAuditHeldRsThreeLaMinusRdDHi], includes zero.
+
+\textbf{Public checkpoints.} The public checkpoints are observational: a control checkpoint differs from a file-trained checkpoint in its training file and in its recipe, so \cref{sec:wild} uses two control checkpoints from different groups and compares wrong-key prompts with right-key prompts that the base model solved equally often (\cref{app:keys}). The keys are judged by models, a checker that flags them and a judge with code execution that gives the verdict, and repeat judgments of a random subset measure how often the verdicts agree (\cref{tab:keys}). The flag rule and the filter were developed on the first draw, and no result of \cref{sec:wild} uses that draw. The uptake analysis counts an answer that names the keyed option of a multiple-choice prompt as the key, so on these prompts uptake is uptake of the option letter, which the base model already gives; with the options deleted, the excess of the two ProRL releases and BroRL over DeepMath is gone (\VOitems{} prompts; \cref{app:keys}).
+
+\textbf{The pipeline.} The pipeline of \cref{sec:multistage} is one student and one teacher weaker than it, on GSM8K (\cref{app:multistage}). Its RL runs 450 steps in three seeds, with \VMvisits{} visits per prompt on average (\cref{tab:pipedetail}). The 900-step continuation, the longest run, is seed 1 alone, resumed from its step-450 checkpoint with a fresh optimizer state (\cref{app:learners}), and the deficit shrinks between 450 and 900 steps (\cref{tab:pipe}). Two arms have one seed: the omission control (seed 2) and the RL that rewards the file's own labels after distillation (seed 0, both files; \cref{app:multistage}). The omission control carries none of the file's wrong demonstrations, so the exposed student's contrast with it includes the background of the file's other wrong demonstrations. The background bound of \cref{sec:multistage}, a mean change of \VAcNbgLo{} to \VAcNbgHi{} points in the exposed student's 16-sample share on prompts with no rollout rewarded, covers the 450 steps of each seed; single prompts move by more (\cref{tab:account}). The 900-step comparison of \cref{fig:gate}d keeps the classes of the first 450 steps. The statistics of \cref{tab:trace} were chosen on seed 1, and those of \cref{tab:return} on seed 1 and, for the wrong key, on the even half of the wrong labels; seeds 0 and 2 and the odd half apply the same code.
+
+\section{Reproducibility and compute}
+\label{app:repro}
+
+\enlargethispage{\baselineskip}\textbf{Code and data.} \CodeAvailability{} The repository holds the code, the plan each run executed, the paper's sources and every pooled analysis. The stored outputs hold the label files, the held-out variants, the teachers' samples, the base models' samples and, for every run, its evaluations, the answers of its training rollouts, the prompt ids admitted in each round of rejection sampling and its training log; adapters, the replies admitted by rejection sampling and the text of RL rollouts are not included. One command, \texttt{bash paper/rebuild\_all.sh}, regenerates every number, table and figure of the paper from the stored outputs on a CPU; each number in the text is a macro written by a script, and \texttt{paper/provenance.json} lists its source file and key.
+
+\textbf{Provenance.} The statistics of \cref{sec:multistage} were chosen on its first runs (seeds 0 and 1 for the \VMrows{} prompts, the first run for the base-solved prompts), the key filter of \cref{app:keys} after the first draw, and the statistics of \cref{sec:wild} before the third draw was judged; later runs and the third draw were analyzed once with them. The blocked-correction statistic was chosen with the three checkpoints sampled at the time, and BroRL, added on the second draw, is reported there alone.
+
+{\raggedright \textbf{Models.} All models are public Hugging Face checkpoints, used with their own chat templates. Students and teachers: \texttt{Qwen/Qwen2.5-0.5B-Instruct}, \texttt{-1.5B-Instruct}, \texttt{-3B-Instruct}, \texttt{-7B-Instruct} and \texttt{-14B-Instruct}; \texttt{Qwen/Qwen2.5-Coder-7B-Instruct}; \texttt{microsoft/Phi-4-mini-instruct}; \texttt{HuggingFaceTB/SmolLM2-1.7B-Instruct}; \texttt{ibm-granite/granite-3.1-8b-instruct}. Writers and checkers of held-out variants: \texttt{meta-llama/Llama-3.1-8B-Instruct}, \texttt{deepseek-ai/DeepSeek-R1-Distill-Llama-8B}, \texttt{nvidia/OpenMath2-Llama3.1-8B} and \texttt{deepseek-ai/deepseek-coder-6.7b-instruct}. Public RL checkpoints (\cref{sec:wild}): \texttt{agentica-org/DeepScaleR-1.5B-Preview}; \texttt{nvidia/Nemotron-Research-Reasoning-Qwen-1.5B} in its first, second and BroRL releases; the control checkpoints \texttt{zwhe99/DeepMath-1.5B} and \texttt{hbx/JustRL-DeepSeek-1.5B}; and their base model \texttt{deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B}. The file is \texttt{agentica-org/DeepScaleR-Preview-Dataset}, and the checker model is \texttt{openai/gpt-oss-120b}. Sampling and evaluation use vLLM 0.30.0 and fine-tuning PEFT 0.21.2, with PyTorch 2.13 and Transformers 5.20; seeds, prompts and every hyperparameter are in \cref{app:learners} and in the run scripts.\par}
+
+\textbf{Compute.} Every training run uses one NVIDIA A100 40GB GPU. The stored outputs of the randomized panel hold \CmpAllRuns{} completed runs (\CmpGsmRuns{} on GSM8K, \CmpMathRuns{} on MATH, \CmpCodeRuns{} on code). The training logs stored with \CmpAllLogged{} of them record \CmpAllHours{} GPU-hours of training, and the longest single run \CmpAllLongest{} hours; sampling, evaluation and model loading come on top. The pipeline runs of \cref{sec:multistage} and the sampling of the public checkpoints use GPUs of the same type, one per run or sampling shard, and are not in these counts.\looseness=-1

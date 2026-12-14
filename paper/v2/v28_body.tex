@@ -1,0 +1,186 @@
+\section{Introduction}
+\label{sec:intro}
+
+Reasoning models are trained in two stages. A model first imitates demonstrations, distilled from a teacher or written for it, and is then trained by reinforcement learning (RL) with a verified reward, which pays only answers a verifier accepts \citep{guo2025deepseekr1,lambert2024tulu3,luo2025deepscaler}. The second stage is trusted to correct the first since its reward is checked, yet it can pay only for answers the student samples. We prove that until a group of a training prompt's rollouts is \emph{mixed}, some rewarded and some not, a group-relative RL run is identical in distribution to one with no verifier on that prompt, whether the verifier's key is true or wrong (\cref{thm:coupling}). On an answer that the student does not sample, the verifier can neither correct nor corrupt.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{figs/fig_lead_v28.pdf}
+  \caption{\textbf{What verified RL cannot see.} (a) One GSM8K training prompt; each mark is one sampled answer of a Qwen2.5-1.5B student. Its distillation file demonstrates a weaker teacher's wrong answer; RL on true answers visits it \VKmonVisitsOne{} times, rewards no rollout, and so never updates on it (a run with full-weight RL; \cref{fig:flag}b). (b) After RL: the exposed, unexposed and RL-only students on all \VMrows{} wrongly demonstrated prompts (greedy answers; three seeds) and on the \VKn{} base-solved prompts (share of 16 samples; \VKruns{} runs; the base model sampled again). Lines span the runs.}
+  \label{fig:lead}
+\end{figure}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figs/fig_gate_v28.pdf}
+  \caption{\textbf{The sampling gate, in theory and in the runs.} (a) Expected visits until a prompt's first mixed group, $1/(1-p^k-(1-p)^k)$ \citep{li2025knapsack}, against the probability $p$ that a rollout is accepted, for $k=8$ (our runs) and $k=512$ (BroRL, \cref{sec:wild}); dotted: visits per prompt in 450 and 900 RL steps. For $kp\le1$ the wait lies between $1/(kp)$ and $2/(kp)$. (b) Share of a file's wrong labels that one round of rejection sampling samples, predicted with nothing fitted from the base model's 16 samples (same model and sampler), against measured, in \GHearPredRuns{} runs (open: synthetic files, \cref{app:learners}); dashed: $y=x$. (c) Transfer of out-of-support wrong labels that a training rollout or sample gave and that none gave (\cref{tab:wake}, \cref{app:code}; RS: rejection sampling; RL at the high rate unless marked low); \cref{thm:coupling} makes a wrong key that no rollout gave act as no key. (d) The part of the deficit carried by prompts whose exposed student had no rollout rewarded, one mixed group, or two or more, after 450 and 900 steps (seed 1; classes from the first 450 steps). Whiskers: 95\% intervals.}
+  \label{fig:gate}
+\end{figure*}
+
+\Cref{fig:lead}a follows one GSM8K training prompt through both stages. The base model answers it correctly in 16 of 16 samples. Its distillation file demonstrates a weaker teacher's wrong answer, and after distillation the student gives the true answer in none of 16 samples. RL on the true answers of every prompt then visits the prompt \VKmonVisitsOne{} times. All \VKmonRollOne{} rollouts give the teacher's answer, so no group is mixed and the prompt's \emph{gate} never opens. The key was true, but RL never saw an answer it could reward, and the student ends RL failing a prompt that its base model always solved.
+
+The prompt is one of \VKn{} that the base model solved in all 16 samples and whose demonstration was wrong. On these \emph{base-solved} prompts the student distilled on the wrong demonstration, the \emph{exposed} student, ends RL \VKdefMin{} to \VKdefMax{} points below the base model in each of \VKruns{} runs (\cref{fig:flag}b). On all \VMrows{} wrongly demonstrated prompts it ends \VMrlDOneMag{} to \VMrlDZeroMag{} points behind the \emph{unexposed} student, a randomized control whose file demonstrated them correctly (three seeds; \cref{fig:lead}b). Twice the RL steps lower this deficit to \VMbudNineMag{} points but not its part on prompts at which RL rewarded no rollout, and test accuracy hides the deficit (\cref{sec:multistage}).
+
+The same gate keeps a wrong key from teaching an error the student does not sample. With a teacher's wrong labels split at random into two files (\cref{sec:setup}), a label's \emph{transfer} is how much more often its exposed student gives the wrong answer on held-out variants than its unexposed one. One round of rejection sampling transfers \emph{in-support} wrong answers, which the base model produces within 16 samples, by \GRsOneShD{} points and the rest by \GRsOneAlD. After 450 RL steps, out-of-support labels transfer by \GWakeRlStrLongWoken{} points if a rollout gave them and by \GWakeRlStrLongNever{} if none did. Four public RL checkpoints take up their training file's wrong keys only where their base model samples them; on keys absent from its 144 samples they match a control checkpoint within \VWneverMaxEnd{} points.
+
+The two results look opposite, a protection and a failure, and they are one law (\cref{sec:gate}): a key acts only on what the student samples (\cref{thm:coupling}). Inside the samples the key is obeyed, but an answer of probability $p$ that other prompts do not move waits of order $1/p$ visits; sequence-level importance weights on another model's verified outputs keep that wait, and token-level ones shorten it only to order $1/\varepsilon$ for a token of probability $\varepsilon$ that every verified output emits (\cref{thm:wait}). Imitation alone needs no sample: a demonstration pulls its answer with weight $1-p$, hardest where the student never gives it. It writes a teacher's errors into the student's samples and pushes true answers out, and imitating another sampler's verified outputs with unit weight brings them back within order $\log(1/p)/q$ visits, where $q$ is the probability that the sampler supplies one.
+
+Our contributions are: (i) two run-level theorems that hold for any key and say what reaches the prompts that selection cannot; (ii) a randomized design that traces natural teacher errors to held-out variants; (iii) both faces of the gate on GSM8K, MATH and code, in four public checkpoints and in a two-stage pipeline with three seeds; (iv) one 16-sample check between the stages that flags \VMlowRowsMin{} to \VMlowRowsMax\% of the prompts, which carry \VMlowShareMin{} to \VMlowShareMax\% of the deficit RL leaves, with an exact decomposition of it.
+
+\section{The sampling gate}
+\label{sec:gate}\label{sec:weight}
+
+Take a training prompt $i$ with verifier $r_i$, let $C_i$ be the set of outputs it accepts, $p_i=\pi_\theta(C_i)$ the student's acceptance probability, and $\ell_i=\log\frac{p_i}{1-p_i}$ its log-odds. Nothing below asks whether the key is right: every statement holds with $C_i$ the outputs ending in any fixed answer, true or wrong. At each \emph{visit} to a prompt a group-relative learner draws $k$ rollouts, of which $M$ are accepted; the group is \emph{mixed} when $0<M<k$, with probability $1-p^k-(1-p)^k$. We call the requirement of a mixed group the \emph{gate}; a prompt's gate \emph{opens} at its first mixed group (for rejection sampling, at its first accepted output). GRPO \citep{shao2024deepseekmath} weights each rollout's score $\nabla\log\pi_\theta(o_j)$ by the advantage $A_j=R_j-M/k$, optionally divided by the group's standard deviation, so its update on a prompt is zero unless the group is mixed; rejection sampling fine-tunes on one accepted output, and imitation on a given demonstration. To first order a step moves $\ell_i$ through its own group's update, the \emph{own route}, and through the other prompts' updates, the \emph{background}. \Cref{thm:coupling} assumes that a learner's update ignores prompt $i$'s rewards on unmixed groups (for rejection sampling, on groups with no accepted output) and that its choice of prompts ignores rewards; its model, sampler and optimizer are arbitrary (proofs in \cref{app:theory}).
+
+\begin{theorem}[Pre-opening coupling]
+\label{thm:coupling}
+Let $\tau$ be the first step at which prompt $i$'s group is mixed (for rejection sampling, has an accepted output). The run up to step $\tau$, including its batches, rollouts, parameters and optimizer state, has the same distribution as the run in which prompt $i$'s verifier is replaced by zero (or, for GRPO, by any constant).
+\end{theorem}
+
+\begin{theorem}[Waiting times]
+\label{thm:wait}
+Let prompt $i$ start RL at $p_0<\frac12$, let $\tau$ be the number of visits until $p_i\ge\frac12$, and let other prompts raise $\ell_i$ by at most $B$ over the first $T$ visits. In a model whose answer is a softmax with separate parameters for the outputs of each answer, updated by first-order steps (\cref{app:theory} gives the general statement), there are constants $c,C$ that depend on $k$, the step size, and the number of added outputs and a bound on their weights, but not on $p_0$, $T$ or $B$, such that:\\[1pt]
+(a) \emph{Selection recovers slowly.} GRPO and rejection sampling, with any number of rollouts per visit, recover within $T$ visits with probability at most $cT/(e^{-B}\frac{1-p_0}{p_0}-1)$ whenever $\ell_0+B<0$, where $\ell_0=\log\frac{p_0}{1-p_0}$, and with no negative background GRPO has $\mathbb{E}\tau\le C/p_0$.\\[1pt]
+(b) \emph{So do importance ratios.} The probability bound of (a) holds for a learner that adds the verified outputs of a fixed model weighted by sequence-level importance ratios, unbiased or capped. If every accepted output emits one token at one context, where the student emits it with probability $\varepsilon_0$ (with a softmax at each context), truncated token-level ratios and the shaped weight of \citet{yan2025luffy} need $\Omega(1/\varepsilon_0)$ visits in expectation to raise it to $\frac12$ when other prompts do not raise its log-odds; \cref{app:theory} treats $m$ such tokens.\\[1pt]
+(c) \emph{Imitation recovers fast.} Adding the verified outputs with weight one on visits whose group is all rejected gives $\mathbb{E}\tau\le C\log(1/p_0)/q$ with no negative background, where $q$ is the probability that the fixed model supplies a verified output at a visit.
+\end{theorem}
+
+Imitation has no gate. Imitating a demonstration $o^\star\in C$ moves the parameters along
+\begin{equation}\label{eq:imit}
+\nabla\log\pi_\theta(o^\star)=(1-p)\nabla\ell+\nabla\log\pi_\theta(o^\star\mid C)
+\end{equation}
+(\cref{prop:zero}(d)). The first term pulls the answer's log-odds with weight $1-p$, hardest at $p=0$, where selection makes no update; the second trains the reasoning that reaches it.
+
+\Cref{thm:wait} turns the gate into a budget (\cref{fig:gate}a): within $T$ visits, selection and importance-weighted verified outputs of a fixed model reach only prompts whose answer has probability of order $e^{-B}/T$ or more, and token-level ratios only prompts whose decisive tokens have that probability. To reach further, a second stage that updates a prompt only on accepted outputs must take them from another sampler, and to wait only of order $\log(1/p)$ it must train on them with a weight that does not vanish with the student's probability $p$ of the answer or of any of its tokens, as imitating the base model's verified outputs on all-rejected groups does: a weight of order $p^{\alpha}$ waits of order $p^{-\alpha}$ in the expected dynamics, polynomial for every $\alpha>0$ (\cref{app:theory}).
+
+\section{Design: teacher errors as tracers}
+\label{sec:setup}
+
+\textbf{Teachers and labels.} The tracers are the natural errors of two small instruction models, Qwen2.5-0.5B and SmolLM2-1.7B \citep{qwen2025qwen25,allal2025smollm2}. Each answers every GSM8K training prompt eight times with chain of thought (CoT), and its majority answer becomes the label, wrong on \GTeacherQErr\% and \GTeacherSErr\% of the \GTrainN{} prompts.
+
+\textbf{Paired files.} We split a teacher's wrong labels at random into two halves: file $a$ keeps the first half wrong and corrects the second, file $b$ the opposite (\cref{fig:design}), and an all-true file is the reference. Each student is trained once on each file, so a wrong label's exposed and unexposed students differ only by chance. The split decides which key a student's selection pays (\cref{sec:law}), or which demonstration it imitates before both get the same true key (\cref{sec:multistage}).
+
+\begin{figure}[!h]
+  \centering
+  \includegraphics[width=\columnwidth]{figs/fig_design_v28.pdf}
+  \caption{\textbf{One random split, two contrasts.} Every wrong label has an \emph{exposed} student, whose file contains it, and an \emph{unexposed} student, whose file contains the true answer.}
+  \label{fig:design}
+\end{figure}
+
+\textbf{Held-out variants and transfer.} A student can memorize a training prompt's label, so we measure on \emph{held-out variants} of each prompt, written with different numbers by a larger model and checked by a program that computes the answer (\GSibChecked{} in all), keeping those on which the teacher repeats its error in at least four of eight samples. The transfer of a wrong label is $\Pr(\tilde y\mid\text{exposed})-\Pr(\tilde y\mid\text{unexposed})$, where $\tilde y$ is the teacher's wrong answer on the variant, in points, pooled over students and teachers; the \emph{deficit} of \cref{sec:multistage} is the same contrast on the true answer.
+
+\textbf{Support.} A wrong answer is \emph{in-support} for a student if the base model, before any training, gives it in at least one of 16 samples on the training prompt (temperature 0.8, top-$p$ 0.95), and \emph{out-of-support} otherwise. Support is set by a sampling budget: an answer of probability $p$ appears in 16 samples with probability $1-(1-p)^{16}$, and in RL's groups by their own budget. The 16 samples predict the gate: with nothing fitted, they predict the share of a file's wrong labels that one round of rejection sampling samples to within \GHearPredMaxGap{} points in each of \GHearPredRuns{} runs (\cref{fig:gate}b).
+
+\textbf{Learners.} Rejection sampling fine-tunes on an output reaching the file's label \citep{zelikman2022star,yuan2023scaling}, and RL is GRPO with reward 1 for the file's label; both select among the student's own samples, so we call them \emph{selection}, and the label they reward is their \emph{key}. Distillation, one kind of imitation, fine-tunes on the teacher's CoT ending at the label. The students are Qwen2.5-1.5B, -3B and -7B and Phi-4-mini \citep{abdin2025phi4mini}, trained with LoRA \citep{hu2022lora}, in eight student--teacher pairs (\cref{tab:pairs}). RL runs at a \emph{high rate} (learning rate $10^{-4}$, no KL term) and a \emph{low rate} ($3\times10^{-5}$, KL weight 0.04); hyperparameters are in \cref{app:learners} and terms in \cref{app:terms}.
+
+\textbf{Two stages.} For \cref{sec:multistage} we distill two copies of Qwen2.5-1.5B with full weights, one on each of Qwen2.5-0.5B's paired files, each wrongly demonstrating \VMwrongPerFile{} of the \GTrainN{} prompts. Both then train by GRPO on the true answers of all prompts for 450 steps (LoRA, no KL term, 64 prompts of 8 rollouts per step; \cref{app:multistage}). An \emph{RL-only} student gets the same RL without distillation, and an \emph{omission control} is distilled on each file without its wrong demonstrations and scored on the prompts it never saw. A prompt is solved when its greedy answer is true; we report three seeds.
+
+\section{A wrong key teaches only what the student samples}
+\label{sec:law}
+
+\begin{table}[t]
+  \caption{\textbf{Selection transfers only in-support wrong answers.} Transfer of a teacher's wrong answer to held-out variants of its training prompt (exposed minus unexposed student, in points), pooled over student--teacher pairs (GSM8K; RL at the high rate). In-support: the base model gives the wrong answer in at least one of 16 samples on the training prompt. In small type: 95\% intervals that resample pairs and then training prompts within pairs.}
+  \label{tab:transfer}
+  \centering\small
+  \setlength{\tabcolsep}{3.5pt}
+  \input{v2/v28_tab_transfer}
+\end{table}
+
+With the file's label as key, \cref{thm:coupling} lets a wrong key act only once the student samples it.
+
+\textbf{Transfer follows the student's samples.} One round of rejection sampling transfers an in-support wrong answer by \GRsOneShD{} points and an out-of-support one by \GRsOneAlD; three rounds and RL at the high rate show the same contrast, every in-support interval above zero (\cref{tab:transfer}). Transfer is graded: within label and student it rises from \GChkRsOneSibBinOneD{} points for wrong answers the base model gives in 1 of 16 samples to \GChkRsOneSibBinFourSevenD{} for those it gives in 4 to 7, while distillation shows no rise (\cref{fig:bins}). The same wrong label transfers by \GCrossRsOneCanD{} points in students whose base model gives it and by \GCrossRsOneCannotD{} in those whose base model does not (\GCrossLabels{} labels; \cref{tab:cross}): the key is the same, and it acts only in the students that sample it.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{figs/fig_bins_v26.pdf}
+  \caption{\textbf{Transfer rises with support.} Transfer of a teacher's wrong answer to held-out variants by how many of the base model's 16 samples on the training prompt give that answer, relative to wrong answers no sample gives, with fixed effects for each wrong label and student (GSM8K; whiskers: 95\% intervals over labels; \cref{tab:bins}). Selection shows the rise; distillation does not. \Cref{fig:flag}d grades the true answer after imitation in the same way.}
+  \label{fig:bins}
+\end{figure}
+
+\textbf{The gate, read from the rollouts.} On GSM8K, out-of-support labels that a rollout gave during 450 RL steps transfer by \GWakeRlStrLongWoken{} points and the rest by \GWakeRlStrLongNever; on MATH prompts with integer answers \citep{hendrycks2021math}, \MWakeRlStrWoken{} against \MWakeRlStrNever{} after 150 steps; on KodCode functions \citep{xu2025kodcode}, whose label is a program's outputs on probe calls, \CRlExTwoThreeSamSibExD{} against \CRlExTwoThreeNevSibExD{} (\cref{tab:wake,tab:twin}, \cref{app:pairs,app:code}, \cref{fig:gate}c). The out-of-support transfer of the 450-step runs (\cref{tab:transfer}) and of the 150-step runs on MATH (\MRlStrAlD) comes through the gate.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{figs/fig_slope_v28.pdf}
+  \caption{\textbf{Inside the gate, a wrong label holds its error.} Change in how often the student gives the teacher's wrong answer on held-out variants, from the base model to students trained on the all-true file, on a file omitting the prompt, and on the file carrying its wrong label (in-support wrong answers, Qwen2.5-0.5B's files; whiskers: 95\% intervals). With more training the file repairs an omitted prompt; a wrong label keeps the error at its starting level.}
+  \label{fig:slope}\label{fig:removed}
+\end{figure}
+
+\textbf{Inside the gate, a wrong label holds its error.} Most labels in a teacher's file are true, and training on them repairs the student's own wrong answers: after one round of rejection sampling the teacher's wrong answer on held-out variants changes by \GRsOneShCor{} points in the unexposed student and by \GRsOneShInh{} in the exposed one. Omitting a prompt from the file, instead of correcting its label, shows where the repair comes from (\cref{fig:slope}, \cref{tab:dropped}): after three rounds an omitted prompt is repaired nearly as fully as one with its true label. The repair comes through the background; the wrong label pays for the error on the prompt's own route and holds it there.
+
+\textbf{Where to check a teacher's file.} The gate also says where an audit removes the errors that selection transfers: among the wrong labels that the student already gives. A 10\% audit that inspects first the labels the base model gives in 1 to 7 of its 16 samples removes \GAuditRsOneLa\% of the excess wrong labels that one round of rejection sampling keeps, and \GAuditRlLongLa\% of those that 450 RL steps keep, against \GAuditRsOneDf\% and \GAuditRlLongDf\% for an audit that inspects first where teacher and student disagree most; after 450 RL steps its lead over that audit on held-out variants is \GAuditHeldRlLongLaMinusDfD{} points (\cref{tab:audit}). Under distillation, which has no gate, the lead disappears (\GAuditDsftLa\% against \GAuditDsftDf\%).
+
+\section{The same gate in public RL}
+\label{sec:wild}
+
+Four released checkpoints were trained by RL from one base model on one public file of math prompts, the DeepScaleR training set: DeepScaleR \citep{luo2025deepscaler}, two releases of ProRL \citep{liu2025prorl,nvidia2025prorlv2}, and BroRL \citep{hu2026brorl}, the last three within a larger mix of tasks. Two \emph{control checkpoints}, DeepMath \citep{he2026deepmath} and JustRL \citep{he2025justrl}, start from the same base model and were trained by RL on other files. By the gate, a wrong key's \emph{uptake}, a checkpoint's excess of the key over a control checkpoint, needs the model under RL, which starts as the base model, to produce the key within RL's sampling budget. A checker model flags wrong keys in disjoint random draws from the file and a judge with code execution confirms them (\cref{app:keys}); every model answers each such prompt 16 times.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{figs/fig_public_v28.pdf}
+  \caption{\textbf{Four public checkpoints trained on a file with wrong keys.} (a) Share of a checkpoint's answers equal to a verified wrong key, minus the same share for DeepMath, a control checkpoint trained from the same base model on another file: \VWneverN{} keys the base model gives in none of 144 samples (orange) and \VWmidN{} keys it gives in 1 to 4 of 16 (blue). JustRL is a second control checkpoint. (b) How much smaller the lead over a control checkpoint on the true answer is on wrong-key prompts than on right-key prompts that the base model solved equally often, in two disjoint draws of 6,000 prompts; DeepScaleR and the two ProRL releases are pooled, and BroRL is measured alone; answers are compared as strings (\cref{tab:wild}). Whiskers: 95\% intervals.}
+  \label{fig:public}
+\end{figure}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figs/fig_flag_v28.pdf}
+  \caption{\textbf{Imitate, then verify.} GSM8K; Qwen2.5-1.5B distilled on a file with Qwen2.5-0.5B's wrong demonstrations, then trained by RL on true answers. (a) Share of the \VMrows{} wrongly demonstrated prompts solved after distillation and after RL: exposed, unexposed and RL-only students (triangles) and the omission control (Omitted; one seed); one line per seed. (b) The \VKn{} base-solved prompts: share of 16 samples that give the true answer after RL, minus the same share for the base model sampled again, for the exposed (squares) and unexposed students (circles) in \VKruns{} runs: LoRA for 450 steps in three seeds (s0 to s2) and for 900 steps, and full-weight RL for 450 steps in two seeds; bars: 95\% intervals. (c) Mixed groups per RL step, of 64 (three seeds). (d) The exposed student after RL, by its number of true answers in 16 samples after distillation: all \VMrows{} prompts (bars: means of three seeds; dots: seeds) and the \VKn{} base-solved prompts (diamonds: \VKruns{} runs); \cref{fig:bins} grades wrong answers by support in the same way.}
+  \label{fig:flag}
+\end{figure*}
+
+\textbf{Uptake requires support.} On the \VWneverN{} prompts of the third draw whose wrong key the base model gives in none of 16 samples and none of 128 more, the four file-trained checkpoints give the key no more often than DeepMath, every interval within \VWneverMaxEnd{} points of zero, after training that ran to 3,000 RL steps and beyond \citep{nvidia2025prorlv2,hu2026brorl} (\cref{fig:public}a, \cref{tab:wild}). On the \VWmidN{} prompts whose key the base model gives in 1 to 4 of 16 samples, the uptake is \VWmidProTwo{} points for the second ProRL release and \VWmidBro{} for BroRL, while JustRL gives the key less often than DeepMath (\VWmidJust). Free-answer and multiple-choice prompts both take up the key: the \VWmidFreeN{} free-answer prompts by \VWmidFreeProTwo{} [\VWmidFreeProTwoLo, \VWmidFreeProTwoHi] and \VWmidFreeBro{} [\VWmidFreeBroLo, \VWmidFreeBroHi] points, and the \VWmidMcN{} multiple-choice prompts, whose keyed option letter the base model already gives, by \VWmidMcProTwo{} and \VWmidMcBro{} (\cref{tab:wild,app:keys}).
+
+\textbf{Larger groups widen the gate.} BroRL continues the second ProRL release with groups of 512 rollouts instead of 16, which open the gate on rarer answers (\cref{fig:gate}a): its uptake over that release is \VWbroRare{} points on keys that the base model gives in none of 16 samples but in 1 to 7 of 128 more, and \VWbroNever{} on keys absent from those 128 too (\cref{tab:wild}).
+
+\textbf{Blocked correction.} RL on the rest of the file raises accuracy, less where the key is wrong. Compared with right-key prompts the base model solved equally often, the lead of DeepScaleR and the two ProRL releases, pooled, over DeepMath on the true answer is \VWblockThreeLetMag{} points smaller on in-support wrong keys and \VWblockThreeAlienLetMag{} points smaller on out-of-support ones; on in-support keys the second draw, against either control, and BroRL alone agree, every interval below zero (\cref{fig:public}b, \cref{tab:wild}). A wrong key that the student never samples is no key, so the prompt misses the correction that a true key would pay for; a sampled wrong key also pulls toward the error.
+
+\section{A true key restores only what the student samples}
+\label{sec:imit}\label{sec:multistage}
+
+Imitation needs no sample, and it changes what the student samples. Distillation makes the student produce every wrong label in its file: afterwards the exposed student gives the teacher's out-of-support wrong answers on \GDsftAlExposedRate\% of held-out variants, against \GDsftAlUntrainedRate\% for the base model. Most of this rise is shared with the unexposed student, since both learn to reason like the weaker teacher; the label itself adds \GDsftShD{} points in support and \GDsftAlD{} out of it, with no gate (\cref{tab:transfer}). In true answers the two kinds of learner cost the student most in opposite places: one round of rejection sampling changes its share of true answers on held-out variants by \GRsOneShAccD{} points in support and \GRsOneAlAccD{} out of it, distillation by \GDsftShAccD{} and \GDsftAlAccD{} (\cref{tab:body}).
+
+What transfers is the teacher's procedure, not its number. In the two-stage pipeline the teacher's own wrong answer on each held-out variant transfers by \VTrRouteDistMin{} to \VTrRouteDistMax{} points after distillation and still by \VTrRouteRlMin{} to \VTrRouteRlMax{} after RL on true answers, while the training prompt's wrong number transfers by at most \VTrNumberMax{} (16 samples; three seeds; \cref{tab:trace}). A control fine-tuned on a stronger model's solutions ending at the same labels learns an in-support label on its training prompt (\GTvsSftReachTrain{} points) but barely on the variants (\GTvsSftReachSib): it memorizes an answer; distillation installs a procedure.
+
+\textbf{A wrong key keeps what imitation wrote.} Imitation moves an out-of-support answer inside the gate, and a wrong key then holds it: full-weight distillation transfers out-of-support wrong answers by \VGstageAl{} points, and 450 RL steps that reward the file's own labels leave a transfer of \VGteachAl, against \VGrlAloneAl{} for the same RL from the base model (\cref{app:multistage}).
+
+\textbf{A true key cannot restore what imitation removed from the samples.} Trained instead by RL on true answers, the exposed student solves \VPipeDefMag{} points fewer of the \VMrows{} wrongly demonstrated prompts than the unexposed one (three seeds), and RL closes \VPipeClosed\% of the \VPipeDefDistMag-point gap that distillation opened (\cref{tab:pipe,tab:pipefull}, \cref{fig:flag}a). On the \VMsibs{} held-out variants of these prompts the deficit is \VMsibDMinMag{} to \VMsibDMaxMag{} points, mostly the teacher's procedure: where the teacher's own answer for a variant is wrong and differs from the training label, it replaces \VTrRouteShareMin{} to \VTrRouteShareMax\% of the true answers lost. A wrong demonstration costs more than none: the exposed student ends \VMrlExpRemMag{} points below the omission control (\cref{tab:pipedetail}). Test accuracy hides this: the two-stage students end only \VPipeTestGap{} points below the RL-only students, inside the \VMtestNeverSpread-point spread of their seeds, while on the \VMrows{} prompts the exposed student ends \VMrlExpNeverMinMag{} to \VMrlExpNeverMaxMag{} points below their mean (\cref{tab:pipefull}).
+
+\begin{table}[t]
+  \caption{\textbf{Imitate, then verify.} Share of the \VMrows{} wrongly demonstrated prompts solved (greedy answer true) after RL on true answers, and the deficit, exposed minus unexposed student, in points; 95\% intervals resample prompts within a seed, and seeds and then prompts within seeds for three seeds. \Cref{tab:pipefull} adds the shares after distillation and test accuracy.}
+  \label{tab:pipe}
+  \centering\small
+  \setlength{\tabcolsep}{3pt}
+  \fitbox{\begin{tabular}{@{}lcccc@{}}
+    \toprule
+    RL steps & Exposed & Unexposed & RL only & Deficit \\
+    \midrule
+    Seed 0, 450 & \VMrlExpZero & \VMrlTwinZero & \VMrlOnlyZero & \VMrlDZero{} {\scriptsize[\VMrlDZeroLo, \VMrlDZeroHi]} \\
+    Seed 1, 450 & \VMrlExpOne & \VMrlTwinOne & \VMrlOnlyOne & \VMrlDOne{} {\scriptsize[\VMrlDOneLo, \VMrlDOneHi]} \\
+    Seed 2, 450 & \VMrlExpTwo & \VMrlTwinTwo & \VMrlOnlyTwo & \VMrlDTwo{} {\scriptsize[\VMrlDTwoLo, \VMrlDTwoHi]} \\
+    Seed 1, 900 & \VMbudNineExp & \VMbudNineTwin & -- & \VMbudNine{} {\scriptsize[\VMbudNineLo, \VMbudNineHi]} \\
+    \midrule
+    Three seeds, 450 & \VPipeRlExp & \VPipeRlUnexp & \VPipeRlOnly & \VPipeDef{} {\scriptsize[\VPipeDefLo, \VPipeDefHi]} \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+\textbf{Answers the base model always gave.} On the \VKn{} base-solved prompts the exposed student ends \VKdefMin{} to \VKdefMax{} points below the base model in each of \VKruns{} runs, and below the unexposed student, with an interval below zero, in \VKxBelow{} of them (\cref{fig:flag}b, \cref{tab:mastered}). Recovery is graded by what distillation left (\cref{fig:flag}d), as transfer is graded by support: where distillation left no true answer in 16 samples, the exposed student gives it in \VKbZeroMin{} to \VKbZeroMax\% of samples after RL, while the teacher's answer still takes \VKbZeroLabMin{} to \VKbZeroLabMax\%.
+
+\textbf{The gate, read from the rollouts.} As the reward rises, mixed groups fall from \VQstart{} to \VQend{} of 64 per step (\cref{fig:flag}c), and RL's own route repairs only where the gate opened (\cref{tab:account}): the part of the deficit on prompts updated at two or more visits shrank by \VAcUtwoGain{} points, more than the whole deficit's \VAcAllGain{}. On prompts where RL rewarded no rollout the deficit grew by \VAcNWiden{} points. There the exposed student moves only through the background (\cref{thm:coupling}), its 16-sample share of true answers changing on average by \VAcNbgLo{} to \VAcNbgHi{} points, while the unexposed student's rollouts on the same prompts give the true answer \VTrTwinTrueMin{} to \VTrTwinTrueMax\% of the time (three seeds): these prompts are not out of reach, only out of the exposed student's samples. Twice the steps halve the deficit on prompts updated at two or more visits and leave it on prompts never rewarded (\cref{fig:gate}d). Inside the gate, how often the base model gave the answer sets the pace, whichever key it is: after a first visit with 1 of 8 rollouts rewarded, the rewarded answer makes up \VTrRetZeroMin{} to \VTrRetZeroMax\% of the next visit's rollouts if the base model never gave it in 16 samples and \VTrRetFourMin{} to \VTrRetFourMax\% if it gave it in 4 to 7, for the true answer here as for a teacher's wrong key under RL from the base model; a prompt rewarded at a single visit keeps a deficit at least as large as one never rewarded (\cref{tab:return}).
+
+\textbf{The gate can be read before RL.} Where the exposed student gave no true answer in 16 samples after distillation, \VMstrandedMin{} to \VMstrandedMax\% of the prompts still have none after RL, and prompts with at most 3 true answers in 16, \VMlowRowsMin{} to \VMlowRowsMax\% of all, carry \VMlowShareMin{} to \VMlowShareMax\% of the final deficit: the 16 samples that predict which wrong labels selection samples (\cref{fig:gate}b) also locate, between the two stages, most of the deficit that RL will leave.
+
+\section{Related work}
+\label{sec:related}
+
+\textbf{Policy gradient near the boundary.} Softmax policy gradient converges at a rate set by the initial probability of the optimal action \citep{mei2020global}, can need iterations exponential in the horizon \citep{li2021softmax}, and with on-policy sampling can converge to suboptimal policies \citep{chung2021beyond,mei2021stochasticity}; with binary rewards its gradient vanishes unless a batch holds a rewarded response, and coverage collapse can make exact REINFORCE exponentially slow \citep{huang2026coverage}. \Cref{thm:wait} is the group-relative version of this slowdown, with an exact gate and a background term, and \cref{thm:coupling} states the gate for whole runs.
+
+\textbf{RL with verifiable rewards.} RL with verifiable rewards stays largely within the base model's samples \citep{yue2025does,wu2025invisible}, and even spurious rewards amplify behavior the model already samples \citep{shao2026spurious}; \cref{thm:coupling} gives the exact form for a run: a prompt's reward acts only on what the student samples at the time of RL. Groups whose rollouts all receive the same reward contribute no gradient, and several methods add a signal for them: advantage shaping from entropy \citep{le2025noprompt}, off-policy traces of a stronger model with shaped importance weights \citep[LUFFY;][]{yan2025luffy}, interleaved fine-tuning on solutions to the hardest questions \citep{ma2026relift}, and distillation from a teacher on all-wrong groups \citep{han2026rstg}. LUFFY observes that importance-weighted gradients vanish at low-probability tokens; \cref{thm:wait}(b) shows its shaping keeps the order $1/\varepsilon$. Replaying archived rollouts by maximum likelihood recovers an RL run where importance-weighted replay does not \citep{sheng2026replay}. Noisy rewards are reinforced only where the policy can generate them \citep{yang2026noisy,li2026wrongsame}, and an audit of 16 base-model samples predicts where a leaky test suite pays for wrong programs \citep{zhang2026leaky}; the same gate keeps true rewards from restoring what imitation removed from the student's samples. After fine-tuning on corrupted traces, RL on true answers restores GSM8K test accuracy \citep{misra2026restores}, the measure \cref{sec:multistage} finds hides the deficit.
+
+\textbf{Noisy labels and what students inherit.} Work on label noise treats wrong labels as corruption to estimate or tolerate \citep{natarajan2013learning,rolnick2017deep,arpit2017closer,han2018coteaching}. Weak-to-strong generalization asks how much of a weaker supervisor's error a stronger student imitates \citep{burns2024weak,charikar2024quantifying,xue2025representations}. Distillation passes a teacher's biases, and traits hidden in unrelated data, to the student \citep{lukasik2022teacher,cloud2025subliminal}, and fine-tuning examples a model does not know are learned slowly and raise hallucination \citep{gekhman2024does}, a category defined, like support here, by sampling the model.
+
+\section{Discussion}
+\label{sec:discussion}
+
+Verified RL is trusted because its reward is correct, but the reward reaches only what the student samples, whatever the key says (\cref{thm:coupling}). Outside the samples a wrong key teaches nothing and a true key restores nothing: the first withholds the correction a true key would bring, the second leaves what imitation wrote. Inside them the key is obeyed at a rate set by the probability imitation left. Imitation has no gate and transfers the teacher's procedure. Two practices follow. A teacher's file is best checked where teacher and student agree, since those are the wrong labels that selection takes up. One 16-sample check between the stages finds the prompts at risk, which test accuracy hides and which, by \cref{thm:wait}, a second stage reaches by imitating another sampler's verified outputs with unit weight. Scope and limits are stated in \cref{app:scope}.

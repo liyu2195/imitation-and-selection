@@ -1,0 +1,42 @@
+{
+ "keys": 617,
+ "verdicts": {
+  "WRONG": 441,
+  "AMBIGUOUS": 110,
+  "RIGHT": 66
+ },
+ "verified_wrong": 441,
+ "share_of_6000": 0.0735,
+ "repeats": 60,
+ "repeat_same_verdict": 57,
+ "repeat_agree_wrong_vs_not": 59,
+ "repeat_first_wrong": 46,
+ "repeat_both_wrong": 45,
+ "multiple_choice_verified": [
+  13457,
+  13720,
+  16904,
+  17421,
+  18045,
+  18558,
+  21154,
+  24469,
+  24809,
+  25823,
+  26385,
+  26504,
+  26824,
+  28096,
+  28404,
+  29078,
+  30182,
+  30409,
+  30814,
+  31170,
+  31962,
+  31985,
+  32579
+ ],
+ "own_answer_recorded": 677,
+ "verified_ids_sha256_16": "c65212247b795edf"
+}

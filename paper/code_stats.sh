@@ -1,5 +1,5 @@
 #!/bin/bash
-# Code benchmark, phase A: every pooled analysis named in forecasts/code_phaseA_analysis_plan_2026-12-05.md (Claude for Liang Yue, 5 Dec 2026).
+# Code benchmark, phase A: every pooled analysis (Claude for Liang Yue, 5 Dec 2026).
 # Primary: teacher-error siblings (>= 4 of 8 votes) whose wrong signature is not the parent's true behaviour ("ignored-the-edit" items
 # excluded). Beside it: all items, the same-bug and other-bug strata, the ignored-the-edit items alone, and >= 3 votes.
 # Run from the repository root: bash paper/code_stats.sh

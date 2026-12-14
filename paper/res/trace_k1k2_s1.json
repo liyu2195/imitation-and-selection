@@ -1,0 +1,85 @@
+{
+ "seed": 1,
+ "K1_route_not_number": {
+  "variants": 607,
+  "parents": 423,
+  "route_after_rl": [
+   7.712,
+   4.809,
+   10.795,
+   607,
+   423
+  ],
+  "number_after_rl": [
+   0.0,
+   -0.541,
+   0.581,
+   607,
+   423
+  ],
+  "truth_after_rl": [
+   -12.026,
+   -15.737,
+   -8.322,
+   607,
+   423
+  ],
+  "route_share_of_truth_deficit_after_rl": [
+   64.13,
+   44.41,
+   86.01
+  ],
+  "route_after_distillation": [
+   14.364,
+   11.474,
+   17.18,
+   607,
+   423
+  ],
+  "number_after_distillation": [
+   -0.113,
+   -0.49,
+   0.231,
+   607,
+   423
+  ],
+  "truth_after_distillation": [
+   -14.806,
+   -17.44,
+   -12.204,
+   607,
+   423
+  ],
+  "route_share_of_truth_deficit_after_distillation": [
+   97.01,
+   81.89,
+   113.83
+  ]
+ },
+ "K2_what_the_twin_sees": {
+  "rows_N": 204,
+  "twin_true_share": [
+   27.048,
+   22.978,
+   31.245,
+   204
+  ],
+  "twin_teacher_share": [
+   18.699,
+   14.435,
+   23.223,
+   204
+  ],
+  "exposed_teacher_share": [
+   35.846,
+   30.704,
+   41.483,
+   204
+  ],
+  "exposed_over_twin_teacher_share": [
+   1.917,
+   1.637,
+   2.304
+  ]
+ }
+}

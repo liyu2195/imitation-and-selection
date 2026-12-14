@@ -22,7 +22,10 @@ def main():
     tok = AutoTokenizer.from_pretrained(a.student)
     if tok.pad_token is None: tok.pad_token = tok.eos_token
     if a.full:
-        model = AutoModelForCausalLM.from_pretrained(a.student, dtype=torch.float32).cuda()
+        if torch.cuda.device_count() > 1:   # 13 Dec 2026: the layers are spread over the job's GPUs (see cot_grpo.py); inputs go to the first GPU
+            model = AutoModelForCausalLM.from_pretrained(a.student, dtype=torch.float32, device_map=C.split_map(a.student))
+        else:
+            model = AutoModelForCausalLM.from_pretrained(a.student, dtype=torch.float32).cuda()
         model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False}); model.config.use_cache = False
     else:
         model = AutoModelForCausalLM.from_pretrained(a.student, dtype=torch.bfloat16).cuda()

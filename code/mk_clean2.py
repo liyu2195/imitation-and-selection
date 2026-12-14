@@ -1,4 +1,4 @@
-# Audited label files beyond the 10% budget of mk_clean.py (Claude for Liang Yue, 6 Dec 2026; forecasts/audit_curve_forecast_2026-12-06.md).
+# Audited label files beyond the 10% budget of mk_clean.py (Claude for Liang Yue, 6 Dec 2026).
 # Same orderings and tie-break seed (analyze_clean.orders, seed 1000): random (rd), disagree_first (df), learner_aware (la), at any budget;
 # tag <policy><budget in percent, two digits>. New policy "ad" (admitted rows): the budget is drawn at random (the same tie order) from the
 # rows that the student's first round admitted on the unaudited file (res/runs/<student>_<file>_rs3/rs_r1.jsonl), with no ordering by the

@@ -1,0 +1,100 @@
+{
+ "_note": "Exact replacements that v2/tables_v24.py applies to the tables it writes; each is asserted to match once. Keys are the source file names; float replaces the placement [!htbp].",
+ "tables": {
+  "tab_dropped.tex": {
+   "edits": [
+    [
+     "\\textbf{Wrong label, removed prompt, true label.}",
+     "\\textbf{Wrong label, omitted prompt, true label.}"
+    ],
+    [
+     "Learner & Pairs & Wrong $-$ removed & Removed $-$ true & Wrong $-$ true & Wrong $-$ removed \\\\",
+     "Learner & Pairs & Wrong $-$ omitted & Omitted $-$ true & Wrong $-$ true & Wrong $-$ omitted \\\\"
+    ]
+   ]
+  },
+  "tab_math_main.tex": {
+   "edits": [
+    [
+     "Learner & Pairs & In-support mistakes & Out-of-support mistakes \\\\",
+     "Learner & Pairs & In-support & Out-of-support \\\\"
+    ]
+   ]
+  },
+  "tab_math_pairs.tex": {
+   "edits": [
+    [
+     "In-support mistakes & Out-of-support mistakes \\\\",
+     "In-support & Out-of-support \\\\"
+    ]
+   ],
+   "float": "[!t]"
+  },
+  "tab_pairs.tex": {
+   "edits": [
+    [
+     "In-support mistakes & Out-of-support mistakes \\\\",
+     "In-support & Out-of-support \\\\"
+    ]
+   ],
+   "float": "[!t]"
+  },
+  "tab_seeds.tex": {
+   "edits": [
+    [
+     "Centred advantages only, lr $2.25\\times10^{-4}$, 150 steps",
+     "Centered advantages only, lr $2.25\\times10^{-4}$, 150 steps"
+    ],
+    [
+     "Centred advantages only, lr $2.25\\times10^{-4}$, 450 steps",
+     "Centered advantages only, lr $2.25\\times10^{-4}$, 450 steps"
+    ]
+   ],
+   "float": "[!tb]"
+  },
+  "tab_twin.tex": {
+   "edits": [],
+   "float": "[!tb]"
+  },
+  "v24_tab_bins.tex": {
+   "edits": [
+    [
+     "\\textbf{The same wrong label, in students that say it more or less often.}",
+     "\\textbf{The same wrong label, in students whose base model gives it more or less often.}"
+    ]
+   ]
+  },
+  "v24_tab_code.tex": {
+   "edits": [
+    [
+     "\\textbf{Code: what a wrong label teaches, by learner and by how much of it the base model reaches.}",
+     "\\textbf{Code: what a wrong label teaches, by learner and by how much of it the base model produces.}"
+    ]
+   ]
+  },
+  "v24_tab_math_teachers.tex": {
+   "edits": [
+    [
+     "share of problems on which the majority of eight samples is wrong (\\%), on the integer-answer training and test problems and on the checked held-out variants",
+     "share of prompts on which the majority of eight samples is wrong (\\%), on the integer-answer training and test prompts and on the checked held-out variants"
+    ],
+    [
+     "Held-out variants lean toward problems the teachers miss, because the second pass wrote versions of problems a teacher candidate had got wrong:",
+     "Held-out variants lean toward prompts the teachers miss, because the second pass wrote versions of prompts that a teacher candidate had got wrong:"
+    ]
+   ]
+  },
+  "v24_tab_testacc.tex": {
+   "edits": [
+    [
+     "Files $a$ and $b$: the crossover files.",
+     "Files $a$ and $b$: the paired files."
+    ],
+    [
+     "the GSM8K test set (1,319 problems) and the MATH test problems with integer answers.",
+     "the GSM8K test set (1,319 prompts) and the MATH test prompts with integer answers."
+    ]
+   ]
+  }
+ }
+}

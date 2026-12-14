@@ -1,4 +1,4 @@
-# run q3_tSa.la10.q3_rs3: rs3 of q3 on the audited label file tSa.la10.q3 (Claude for Liang, 6 Dec 2026; forecasts/audit_curve_forecast_2026-12-06.md)
+# run q3_tSa.la10.q3_rs3: rs3 of q3 on the audited label file tSa.la10.q3 (Claude for Liang, 6 Dec 2026)
 cd $D/code; M=Qwen/Qwen2.5-3B-Instruct; R=q3_tSa.la10.q3_rs3; W=$D/out/runs/$R; mkdir -p $W
 gcloud storage ls $C/out/runs/$R/RUN.done > /dev/null 2>&1 && { echo "$R already done"; exit 0; }
 for x in lab_tSa.la10.q3.jsonl sft_tSa.la10.q3.jsonl; do gcloud storage cp -q $C/labels/$x $D/data/ > /dev/null 2>&1; done

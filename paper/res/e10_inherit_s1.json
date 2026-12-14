@@ -1,0 +1,210 @@
+{
+ "seed": 1,
+ "rows": 2124,
+ "after_distillation": {
+  "n": 2124,
+  "acc_exposed": 22.36,
+  "acc_twin": 42.28,
+  "exposed_minus_twin": [
+   -19.92,
+   -22.36,
+   -17.42,
+   2124
+  ],
+  "teacher_answer_exposed_minus_twin": [
+   17.66,
+   15.49,
+   19.77,
+   2124
+  ]
+ },
+ "after_true_key_rl": {
+  "n": 2124,
+  "acc_exposed": 55.37,
+  "acc_twin": 66.95,
+  "exposed_minus_twin": [
+   -11.58,
+   -14.03,
+   -9.09,
+   2124
+  ],
+  "teacher_answer_exposed_minus_twin": [
+   5.6,
+   4.14,
+   7.11,
+   2124
+  ],
+  "never_imitated_runs": 3,
+  "acc_never_imitated": 76.02,
+  "exposed_minus_never_imitated": [
+   -20.65,
+   -22.66,
+   -18.71,
+   2124
+  ],
+  "twin_minus_never_imitated": [
+   -9.07,
+   -10.97,
+   -7.14,
+   2124
+  ]
+ },
+ "siblings_after_distillation": {
+  "n": 666,
+  "parents": 459,
+  "truth_exposed_minus_twin": [
+   -15.19,
+   -17.73,
+   -12.84
+  ]
+ },
+ "siblings_after_true_key_rl": {
+  "n": 666,
+  "parents": 459,
+  "truth_exposed_minus_twin": [
+   -11.49,
+   -15.1,
+   -7.89
+  ]
+ },
+ "stage_boundary": {
+  "n": 2124,
+  "exposed": {
+   "rows_at_0_of_16_after_distillation": 520,
+   "share_of_rows": 24.48,
+   "woke_up_ge1_of_16": [
+    59.04,
+    54.81,
+    63.08,
+    520
+   ],
+   "stranded_0_of_16": [
+    40.96,
+    36.73,
+    45.0,
+    520
+   ],
+   "end_majority_ge9_of_16": [
+    18.65,
+    15.38,
+    22.12,
+    520
+   ],
+   "end_truth_share": [
+    23.11,
+    20.53,
+    25.82,
+    520
+   ],
+   "end_truth_share_by_stage1_count": {
+    "0": [
+     23.11,
+     520
+    ],
+    "1-3": [
+     49.67,
+     773
+    ],
+    "4-7": [
+     72.31,
+     483
+    ],
+    "8-16": [
+     87.45,
+     348
+    ]
+   },
+   "in_training_rows_at_0": {
+    "rows_visited": 520,
+    "mean_visits": 3.83,
+    "got_a_rewarded_rollout": [
+     69.81,
+     65.77,
+     73.85,
+     520
+    ],
+    "visits_with_no_reward": 53.64
+   }
+  },
+  "twin": {
+   "rows_at_0_of_16_after_distillation": 220,
+   "share_of_rows": 10.36,
+   "woke_up_ge1_of_16": [
+    57.27,
+    50.91,
+    63.64,
+    220
+   ],
+   "stranded_0_of_16": [
+    42.73,
+    36.36,
+    49.55,
+    220
+   ],
+   "end_majority_ge9_of_16": [
+    18.64,
+    13.64,
+    24.09,
+    220
+   ],
+   "end_truth_share": [
+    22.27,
+    18.35,
+    26.19,
+    220
+   ],
+   "end_truth_share_by_stage1_count": {
+    "0": [
+     22.27,
+     220
+    ],
+    "1-3": [
+     48.39,
+     520
+    ],
+    "4-7": [
+     70.35,
+     603
+    ],
+    "8-16": [
+     87.68,
+     781
+    ]
+   },
+   "in_training_rows_at_0": {
+    "rows_visited": 220,
+    "mean_visits": 3.81,
+    "got_a_rewarded_rollout": [
+     72.27,
+     66.36,
+     78.18,
+     220
+    ],
+    "visits_with_no_reward": 51.19
+   }
+  },
+  "end_truth_share_exposed_minus_twin": [
+   -11.86,
+   -13.41,
+   -10.33,
+   2124
+  ],
+  "share_of_end_deficit_on_rows_exposed_left_at_0": 48.28,
+  "share_of_end_deficit_on_rows_exposed_left_at_0_to_3": 91.71
+ },
+ "test_accuracy": {
+  "distill_then_rl": {
+   "tQa": 73.62,
+   "tQb": 74.0
+  },
+  "removed_then_rl": {
+   "tQa": null,
+   "tQb": null
+  },
+  "never_imitated_rl": {
+   "_s0": 76.12,
+   "_s1": 79.61,
+   "_s2": 79.23
+  }
+ }
+}

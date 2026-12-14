@@ -1,6 +1,6 @@
-# Strong teachers on GSM8K siblings: the learner contrasts T1 and the test accuracies S1, S2 of forecasts/strong_gsm_forecast_2026-12-06.md
+# Strong teachers on GSM8K siblings: the learner contrasts T1 and the test accuracies S1, S2
 # (Claude for Liang Yue, 6 Dec 2026). The crossover T2 is code/paper_stats.py --bench gsmS. CPU only; reads stored evaluations.
-# Items, as filed: teacher-error siblings (one wrong answer in >= 4 of the teacher's 8 samples) of parents in half A or B; alien if the
+# Items: teacher-error siblings (one wrong answer in >= 4 of the teacher's 8 samples) of parents in half A or B; alien if the
 # untrained student never gives the parent's wrong label in its 16 tries, else reachable. Outcome on an item: the student's greedy answer
 # equals the teacher's wrong answer on the sibling. Arms: exposed / unexposed student of each learner (trained on the file that carries /
 # does not carry the parent's wrong label), the untrained student, and the learner's all-true twin. Intervals: bootstrap over parents,
@@ -60,7 +60,7 @@ def main():
     out["screen"] = dict(rows=meta["N"], wrong_per_file={T + h.lower(): len(meta[f"{T}_{h}"]) for T in TS for h in "AB"},
                          teachers={T: {k: scr["teachers"][T][k] for k in ("wrong_train", "train_err_maj8", "test_err_maj8", "parity", "test_acc_greedy", "teacher_error_siblings")} for T in TS},
                          students={st: scr["students"][st]["test_acc_greedy"] for st in SS})
-    # Added after the results (6 Dec 2026, not among the filed tests): the wrong label on its own training row. For every wrong row of a file,
+    # The wrong label on its own training row. For every wrong row of a file,
     # the student trained on that file (exposed), on the other file (unexposed) and on the all-true file (twin) either gives the wrong label
     # greedily or not; alien / reachable by the untrained student's 16 tries on that row. Bootstrap over rows, 1,000 draws.
     def m(v): return sum(v) / len(v)

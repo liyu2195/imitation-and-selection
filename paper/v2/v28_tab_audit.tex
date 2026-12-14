@@ -1,0 +1,28 @@
+\begin{table}[!htbp]
+  \caption{\textbf{Spending a 10\% audit budget.} Each audit inspects 10\% of a file's prompts and restores the wrong labels it finds; the learner is then retrained on the audited file. \emph{Agreement-first} inspects the prompts on which the base model gives the label in 1 to 7 of its 16 samples, most often first (at 8 or more the labels are mostly true); \emph{disagreement-first}, the prompts on which it gives the label least often; \emph{random}, prompts at random. Top: the excess wrong labels that the trained student keeps on its training prompts over the same learner trained on the all-true file (points), and the share of that excess each audit removes. Bottom: the excess on held-out variants (the exposed run's rate of the teacher's answer minus the unexposed run's, points) and the points of it each audit removes, with 95\% intervals over training prompts; an audit also removes wrong labels shared by both runs, so points removed can exceed the excess. One retrained run per file and audit; means over files, whose number follows each learner. GSM8K.}
+  \label{tab:audit}
+  \centering\small
+  \begin{tabular}{lcccc}
+    \toprule
+    Learner (files) & Excess & Agreement-first & Disagreement-first & Random \\
+    \midrule
+    \multicolumn{5}{l}{\emph{Training prompts: share of the excess removed}} \\
+    Rejection sampling, 1 round (\GAuditRsOneRuns) & \GAuditRsOneExcess & \GAuditRsOneLa\% & \GAuditRsOneDf\% & \GAuditRsOneRd\% \\
+    Rejection sampling, 3 rounds (\GAuditRsThreeRuns) & \GAuditRsThreeExcess & \GAuditRsThreeLa\% & \GAuditRsThreeDf\% & \GAuditRsThreeRd\% \\
+    RL, high rate, 150 steps (\GAuditRlRuns) & \GAuditRlExcess & \GAuditRlLa\% & \GAuditRlDf\% & \GAuditRlRd\% \\
+    RL, high rate, 450 steps (\GAuditRlLongShareRuns) & \GAuditRlLongExcess & \GAuditRlLongLa\% & \GAuditRlLongDf\% & \GAuditRlLongRd\% \\
+    Distillation (\GAuditDsftRuns) & \GAuditDsftExcess & \GAuditDsftLa\% & \GAuditDsftDf\% & \GAuditDsftRd\% \\
+    \multicolumn{5}{l}{\emph{Held-out variants: points removed}} \\
+    Rejection sampling, 1 round (\GAuditHeldRsOneFiles) & \GAuditHeldRsOneExcess{} [\GAuditHeldRsOneExcessLo, \GAuditHeldRsOneExcessHi] & \GAuditHeldRsOneLaPts{} [\GAuditHeldRsOneLaPtsLo, \GAuditHeldRsOneLaPtsHi] & \GAuditHeldRsOneDfPts{} [\GAuditHeldRsOneDfPtsLo, \GAuditHeldRsOneDfPtsHi] & \GAuditHeldRsOneRdPts{} [\GAuditHeldRsOneRdPtsLo, \GAuditHeldRsOneRdPtsHi] \\
+    Rejection sampling, 3 rounds (\GAuditHeldRsThreeFiles) & \GAuditHeldRsThreeExcess{} [\GAuditHeldRsThreeExcessLo, \GAuditHeldRsThreeExcessHi] & \GAuditHeldRsThreeLaPts{} [\GAuditHeldRsThreeLaPtsLo, \GAuditHeldRsThreeLaPtsHi] & \GAuditHeldRsThreeDfPts{} [\GAuditHeldRsThreeDfPtsLo, \GAuditHeldRsThreeDfPtsHi] & \GAuditHeldRsThreeRdPts{} [\GAuditHeldRsThreeRdPtsLo, \GAuditHeldRsThreeRdPtsHi] \\
+    RL, high rate, 150 steps (\GAuditHeldRlFiles) & \GAuditHeldRlExcess{} [\GAuditHeldRlExcessLo, \GAuditHeldRlExcessHi] & \GAuditHeldRlLaPts{} [\GAuditHeldRlLaPtsLo, \GAuditHeldRlLaPtsHi] & \GAuditHeldRlDfPts{} [\GAuditHeldRlDfPtsLo, \GAuditHeldRlDfPtsHi] & \GAuditHeldRlRdPts{} [\GAuditHeldRlRdPtsLo, \GAuditHeldRlRdPtsHi] \\
+    RL, high rate, 450 steps (\GAuditHeldRlLongFiles) & \GAuditHeldRlLongExcess{} [\GAuditHeldRlLongExcessLo, \GAuditHeldRlLongExcessHi] & \GAuditHeldRlLongLaPts{} [\GAuditHeldRlLongLaPtsLo, \GAuditHeldRlLongLaPtsHi] & \GAuditHeldRlLongDfPts{} [\GAuditHeldRlLongDfPtsLo, \GAuditHeldRlLongDfPtsHi] & \GAuditHeldRlLongRdPts{} [\GAuditHeldRlLongRdPtsLo, \GAuditHeldRlLongRdPtsHi] \\
+    Distillation (\GAuditHeldDsftFiles) & \GAuditHeldDsftExcess{} [\GAuditHeldDsftExcessLo, \GAuditHeldDsftExcessHi] & \GAuditHeldDsftLaPts{} [\GAuditHeldDsftLaPtsLo, \GAuditHeldDsftLaPtsHi] & \GAuditHeldDsftDfPts{} [\GAuditHeldDsftDfPtsLo, \GAuditHeldDsftDfPtsHi] & \GAuditHeldDsftRdPts{} [\GAuditHeldDsftRdPtsLo, \GAuditHeldDsftRdPtsHi] \\
+    \midrule
+    Wrong labels fixed per file: 1 round, distillation & & \GAuditRsOneLaFixed & \GAuditRsOneDfFixed & \GAuditRsOneRdFixed \\
+    \quad 3 rounds & & \GAuditRsThreeLaFixed & \GAuditRsThreeDfFixed & \GAuditRsThreeRdFixed \\
+    \quad RL, 150 steps & & \GAuditRlLaFixed & \GAuditRlDfFixed & \GAuditRlRdFixed \\
+    \quad RL, 450 steps & & \GAuditRlLongLaFixed & \GAuditRlLongDfFixed & \GAuditRlLongRdFixed \\
+    \bottomrule
+  \end{tabular}
+\end{table}

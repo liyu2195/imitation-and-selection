@@ -1,5 +1,5 @@
 # Code benchmark: what a wrong label transfers under each reward, by how much of the label the untrained student can already produce
-# (Claude for Liang Yue, 5 Dec 2026; design and bars in forecasts/code_phaseB_forecast_2026-12-05.md and its addenda).
+# (Claude for Liang Yue, 5 Dec 2026).
 # Cells of a wrong label for a student (code_bench/build_code_cells.py, from its 16 untrained tries on the training problem):
 #   1 whole-program reachable; 2 partly reachable (some bug test, never the whole signature); 3 alien on every bug test.
 # For every learner (a run on file a and a run on file b of a teacher) and cell, on teacher-error siblings (>= --min_votes of 8 votes;

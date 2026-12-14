@@ -18,6 +18,132 @@
   ]
  },
  "runs": {
+  "ms_q15_tQa_dsftQfull_fullrl450": {
+   "end": [
+    0.765,
+    1319
+   ]
+  },
+  "ms_q15_tQa_dsftQfull_s1_fullrl450_s1": {
+   "end": [
+    0.771,
+    1319
+   ]
+  },
+  "ms_q15_tQa_dsftQfull_s1_true450_s1": {
+   "end": [
+    0.7362,
+    1319
+   ]
+  },
+  "ms_q15_tQa_dsftQfull_s1_true900_s1": {
+   "end": [
+    0.7597,
+    1319
+   ]
+  },
+  "ms_q15_tQa_dsftQfull_s2_true450_s2": {
+   "end": [
+    0.7733,
+    1319
+   ]
+  },
+  "ms_q15_tQa_dsftQfull_teach450": {
+   "end": [
+    0.7263,
+    1319
+   ]
+  },
+  "ms_q15_tQa_dsftQfull_true450": {
+   "end": [
+    0.7498,
+    1319
+   ]
+  },
+  "ms_q15_tQa_dsftQfull_vote450": {
+   "end": [
+    0.0159,
+    1319
+   ]
+  },
+  "ms_q15_tQadrop_dsftQfull_s2_true450_s2": {
+   "end": [
+    0.7187,
+    1319
+   ]
+  },
+  "ms_q15_tQb_dsftQfull_fullrl450": {
+   "end": [
+    0.7331,
+    1319
+   ]
+  },
+  "ms_q15_tQb_dsftQfull_s1_fullrl450_s1": {
+   "end": [
+    0.7528,
+    1319
+   ]
+  },
+  "ms_q15_tQb_dsftQfull_s1_true450_s1": {
+   "end": [
+    0.74,
+    1319
+   ]
+  },
+  "ms_q15_tQb_dsftQfull_s1_true900_s1": {
+   "end": [
+    0.7824,
+    1319
+   ]
+  },
+  "ms_q15_tQb_dsftQfull_s2_true450_s2": {
+   "end": [
+    0.7854,
+    1319
+   ]
+  },
+  "ms_q15_tQb_dsftQfull_teach450": {
+   "end": [
+    0.7475,
+    1319
+   ]
+  },
+  "ms_q15_tQb_dsftQfull_true450": {
+   "end": [
+    0.7544,
+    1319
+   ]
+  },
+  "ms_q15_tQb_dsftQfull_vote450": {
+   "end": [
+    0.4845,
+    1319
+   ]
+  },
+  "ms_q15_tQbdrop_dsftQfull_s2_true450_s2": {
+   "end": [
+    0.7672,
+    1319
+   ]
+  },
+  "ms_q15_vote450": {
+   "end": [
+    0.7513,
+    1319
+   ]
+  },
+  "ms_q15_vote450_tQa_dsftQfull": {
+   "end": [
+    0.6027,
+    1319
+   ]
+  },
+  "ms_q15_vote450_tQb_dsftQfull": {
+   "end": [
+    0.6012,
+    1319
+   ]
+  },
   "phi_gold_dsftQ": {
    "end": [
     0.7915,
@@ -498,6 +624,18 @@
     1319
    ]
   },
+  "q15_gold_grpo2_lr1e-4b0steps450_s1": {
+   "end": [
+    0.7961,
+    1319
+   ]
+  },
+  "q15_gold_grpo2_lr1e-4b0steps450_s2": {
+   "end": [
+    0.7923,
+    1319
+   ]
+  },
   "q15_gold_grpo2_steps300": {
    "end": [
     0.7854,
@@ -780,6 +918,12 @@
     1319
    ]
   },
+  "q15_tQa_dsftQfull_s1": {
+   "end": [
+    0.5914,
+    1319
+   ]
+  },
   "q15_tQa_grpo2": {
    "end": [
     0.7756,
@@ -1001,6 +1145,12 @@
   "q15_tQb_dsftQfull": {
    "end": [
     0.577,
+    1319
+   ]
+  },
+  "q15_tQb_dsftQfull_s1": {
+   "end": [
+    0.6103,
     1319
    ]
   },

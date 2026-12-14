@@ -78,3 +78,13 @@ def code_answers_raw(texts, rows, workers=None):
     return list(_POOL.map(_code_answer_raw, [(t, r["fn"], r["probes"]) for t, r in zip(texts, rows)], chunksize=8))
 
 def load_jsonl(p): return [json.loads(l) for l in open(p)]
+
+def split_map(src):
+    """device map for full fine-tuning on several GPUs (13 Dec 2026): the layers in equal runs over the GPUs, the embeddings on the
+    first GPU, the final norm on the last, the output head on the last (on the first when it shares its weights with the embeddings)."""
+    import torch
+    from transformers import AutoConfig
+    cfg = AutoConfig.from_pretrained(src); L = cfg.num_hidden_layers; n = torch.cuda.device_count()
+    dm = {"model.embed_tokens": 0, "model.rotary_emb": 0, "model.norm": n - 1, "lm_head": 0 if getattr(cfg, "tie_word_embeddings", False) else n - 1}
+    dm.update({"model.layers.%d" % i: i * n // L for i in range(L)})
+    return dm

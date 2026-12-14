@@ -1,0 +1,24 @@
+{
+ "seed": 1,
+ "rows": 2124,
+ "450": {
+  "n": 2124,
+  "acc_exposed": 55.37,
+  "acc_twin": 66.95,
+  "exposed_minus_twin": [
+   -11.58,
+   -13.98,
+   -9.04
+  ]
+ },
+ "900": {
+  "n": 2124,
+  "acc_exposed": 65.3,
+  "acc_twin": 73.54,
+  "exposed_minus_twin": [
+   -8.24,
+   -10.55,
+   -5.84
+  ]
+ }
+}

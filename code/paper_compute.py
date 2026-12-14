@@ -1,7 +1,10 @@
 # Compute summary from the stored runs (Claude for Liang Yue, 6 Dec 2026): completed runs per benchmark and the training time their logs
 # record (last "sec" of grpo/train_log.jsonl for RL; last "t" of every other train_log.jsonl, one per fine-tuning pass). Sampling,
 # evaluation and model loading are not logged. Usage: python3 code/paper_compute.py --out paper/res/compute.json
-import argparse, glob, json, os
+import argparse, glob, json, os, re
+def pipeline_run(name):
+    """Runs of the distill-then-RL pipeline: the ms_ runs, the seed-1 and seed-2 distilled students and gold-label RL runs, and the redrawn samples."""
+    return re.search(r"^ms_|_dsftQfull_s[12]$|steps450_s[12]$|^q15_untrained_redraw_", name) is not None
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--out", required=True); a = ap.parse_args(); out = {}
     for name, roots in (("gsm", ["res/runs"]), ("math", ["res/m2runs"]), ("code", ["res/cruns"])):
@@ -9,6 +12,7 @@ def main():
         for rd in sorted(x for root in roots for x in glob.glob(os.path.join(root, "*"))):
             if not os.path.exists(os.path.join(rd, "RUN.done")): continue
             if "grpo2full" in os.path.basename(rd): continue   # runs not used in the paper
+            if pipeline_run(os.path.basename(rd)): continue    # the paper counts the randomized panel; the pipeline runs are reported apart
             n += 1; s = 0.0; found = False
             for f in sorted(glob.glob(os.path.join(rd, "**", "train_log.jsonl"), recursive=True)):
                 last = None

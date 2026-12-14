@@ -1,0 +1,42 @@
+{
+ "judged_new": 234,
+ "kept_from_13dec": 40,
+ "verified_wrong": 185,
+ "by_band": {
+  "0": {
+   "WRONG": 81,
+   "AMBIGUOUS": 9,
+   "RIGHT": 4
+  },
+  "1-4": {
+   "WRONG": 79,
+   "RIGHT": 14,
+   "AMBIGUOUS": 32
+  },
+  "5plus": {
+   "WRONG": 25,
+   "AMBIGUOUS": 18,
+   "RIGHT": 12
+  }
+ },
+ "share_wrong_given_at_least_once_new": 0.5682,
+ "n_given_new": 176,
+ "repeats": 24,
+ "repeat_agreement_wrong_vs_not": 24,
+ "mc_verified": [
+  7453,
+  13535,
+  16439,
+  16776,
+  19614,
+  22525,
+  25839,
+  25991,
+  27341,
+  27679,
+  29244,
+  29480,
+  29887,
+  31058
+ ]
+}

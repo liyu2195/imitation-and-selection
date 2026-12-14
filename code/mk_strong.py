@@ -1,5 +1,5 @@
-# Strong teachers on GSM8K (Claude for Liang Yue, 6 Dec 2026): label files, held-out siblings and the Phase 0 screen
-# (forecasts/strong_gsm_forecast_2026-12-06.md). Uses only the true answers, row ids, a fixed seed and the TEACHERS' samples for the files;
+# Strong teachers on GSM8K (Claude for Liang Yue, 6 Dec 2026): label files, held-out siblings and the Phase 0 screen.
+# Uses only the true answers, row ids, a fixed seed and the TEACHERS' samples for the files;
 # the screen also reads the untrained students' 16 tries and greedy test answers. Same rules as mk_labels.py / mk_heldout.py except that a
 # teacher keeps all its wrong rows (halves A and B by a seeded split, no thinning to a common count).
 #   python3 code/mk_strong.py --teachers tP,tL,tG --students q05,smol --src out/strong --outdir labels_strong

@@ -1,0 +1,2540 @@
+{
+ "VMdistExpZero": {
+  "value": "20.2",
+  "source": "paper/res/e10_inherit_s0.json",
+  "key": "after_distillation/acc_exposed",
+  "what": "seed 0: greedy accuracy on the rows after distillation, exposed copy"
+ },
+ "VMdistTwinZero": {
+  "value": "41.5",
+  "source": "paper/res/e10_inherit_s0.json",
+  "key": "after_distillation/acc_twin",
+  "what": "seed 0: the same, twin copy"
+ },
+ "VMdistDZero": {
+  "value": "\\textminus21.3",
+  "source": "paper/res/e10_inherit_s0.json",
+  "key": "after_distillation/exposed_minus_twin/0",
+  "what": "seed 0: exposed minus twin after distillation"
+ },
+ "VMdistDZeroLo": {
+  "value": "\\textminus23.7",
+  "source": "paper/res/e10_inherit_s0.json",
+  "key": "after_distillation/exposed_minus_twin/1",
+  "what": "seed 0: exposed minus twin after distillation (lower end)"
+ },
+ "VMdistDZeroHi": {
+  "value": "\\textminus18.9",
+  "source": "paper/res/e10_inherit_s0.json",
+  "key": "after_distillation/exposed_minus_twin/2",
+  "what": "seed 0: exposed minus twin after distillation (upper end)"
+ },
+ "VMrlExpZero": {
+  "value": "57.5",
+  "source": "paper/res/e10_inherit_s0.json",
+  "key": "after_true_key_rl/acc_exposed",
+  "what": "seed 0: greedy accuracy on the rows after RL with true answers, exposed copy"
+ },
+ "VMrlTwinZero": {
+  "value": "70.4",
+  "source": "paper/res/e10_inherit_s0.json",
+  "key": "after_true_key_rl/acc_twin",
+  "what": "seed 0: the same, twin copy"
+ },
+ "VMrlDZero": {
+  "value": "\\textminus12.9",
+  "source": "paper/res/e10_inherit_s0.json",
+  "key": "after_true_key_rl/exposed_minus_twin/0",
+  "what": "seed 0: exposed minus twin after RL"
+ },
+ "VMrlDZeroLo": {
+  "value": "\\textminus15.3",
+  "source": "paper/res/e10_inherit_s0.json",
+  "key": "after_true_key_rl/exposed_minus_twin/1",
+  "what": "seed 0: exposed minus twin after RL (lower end)"
+ },
+ "VMrlDZeroHi": {
+  "value": "\\textminus10.4",
+  "source": "paper/res/e10_inherit_s0.json",
+  "key": "after_true_key_rl/exposed_minus_twin/2",
+  "what": "seed 0: exposed minus twin after RL (upper end)"
+ },
+ "VMsibDZero": {
+  "value": "\\textminus12.9",
+  "source": "paper/res/e10_inherit_s0.json",
+  "key": "siblings_after_true_key_rl/truth_exposed_minus_twin/0",
+  "what": "seed 0: new versions, true-answer share of 16 samples, exposed minus twin after RL"
+ },
+ "VMsibDZeroLo": {
+  "value": "\\textminus16.7",
+  "source": "paper/res/e10_inherit_s0.json",
+  "key": "siblings_after_true_key_rl/truth_exposed_minus_twin/1",
+  "what": "seed 0: new versions, true-answer share of 16 samples, exposed minus twin after RL (lower end)"
+ },
+ "VMsibDZeroHi": {
+  "value": "\\textminus9.2",
+  "source": "paper/res/e10_inherit_s0.json",
+  "key": "siblings_after_true_key_rl/truth_exposed_minus_twin/2",
+  "what": "seed 0: new versions, true-answer share of 16 samples, exposed minus twin after RL (upper end)"
+ },
+ "VMzeroRowsZero": {
+  "value": "569",
+  "source": "paper/res/e10_inherit_s0.json",
+  "key": "stage_boundary/exposed/rows_at_0_of_16_after_distillation",
+  "what": "seed 0: rows the exposed copy left at 0 of 16 after distillation"
+ },
+ "VMrewardedZero": {
+  "value": "71.3",
+  "source": "paper/res/e10_inherit_s0.json",
+  "key": "stage_boundary/exposed/in_training_rows_at_0/got_a_rewarded_rollout/0",
+  "what": "seed 0: share of those rows with a rewarded rollout during RL"
+ },
+ "VMstrandedZero": {
+  "value": "38.5",
+  "source": "paper/res/e10_inherit_s0.json",
+  "key": "stage_boundary/exposed/stranded_0_of_16/0",
+  "what": "seed 0: share of those rows still at 0 of 16 after RL"
+ },
+ "VMlowShareZero": {
+  "value": "89.0",
+  "source": "paper/res/e10_inherit_s0.json",
+  "key": "stage_boundary/share_of_end_deficit_on_rows_exposed_left_at_0_to_3",
+  "what": "seed 0: share of the end deficit on rows left at 0-3 of 16"
+ },
+ "VMtestAZero": {
+  "value": "75.0",
+  "source": "paper/res/e10_inherit_s0.json",
+  "key": "test_accuracy/distill_then_rl/tQa",
+  "what": "seed 0: GSM8K test after distillation then RL, file a"
+ },
+ "VMtestBZero": {
+  "value": "75.4",
+  "source": "paper/res/e10_inherit_s0.json",
+  "key": "test_accuracy/distill_then_rl/tQb",
+  "what": "seed 0: the same, file b"
+ },
+ "VMtestNeverZero": {
+  "value": "76.1",
+  "source": "paper/res/e10_inherit_s0.json",
+  "key": "test_accuracy/never_imitated_rl/_s0",
+  "what": "GSM8K test of the never-imitated RL run, seed 0"
+ },
+ "VMdistExpOne": {
+  "value": "22.4",
+  "source": "paper/res/e10_inherit_s1.json",
+  "key": "after_distillation/acc_exposed",
+  "what": "seed 1: greedy accuracy on the rows after distillation, exposed copy"
+ },
+ "VMdistTwinOne": {
+  "value": "42.3",
+  "source": "paper/res/e10_inherit_s1.json",
+  "key": "after_distillation/acc_twin",
+  "what": "seed 1: the same, twin copy"
+ },
+ "VMdistDOne": {
+  "value": "\\textminus19.9",
+  "source": "paper/res/e10_inherit_s1.json",
+  "key": "after_distillation/exposed_minus_twin/0",
+  "what": "seed 1: exposed minus twin after distillation"
+ },
+ "VMdistDOneLo": {
+  "value": "\\textminus22.4",
+  "source": "paper/res/e10_inherit_s1.json",
+  "key": "after_distillation/exposed_minus_twin/1",
+  "what": "seed 1: exposed minus twin after distillation (lower end)"
+ },
+ "VMdistDOneHi": {
+  "value": "\\textminus17.4",
+  "source": "paper/res/e10_inherit_s1.json",
+  "key": "after_distillation/exposed_minus_twin/2",
+  "what": "seed 1: exposed minus twin after distillation (upper end)"
+ },
+ "VMrlExpOne": {
+  "value": "55.4",
+  "source": "paper/res/e10_inherit_s1.json",
+  "key": "after_true_key_rl/acc_exposed",
+  "what": "seed 1: greedy accuracy on the rows after RL with true answers, exposed copy"
+ },
+ "VMrlTwinOne": {
+  "value": "67.0",
+  "source": "paper/res/e10_inherit_s1.json",
+  "key": "after_true_key_rl/acc_twin",
+  "what": "seed 1: the same, twin copy"
+ },
+ "VMrlDOne": {
+  "value": "\\textminus11.6",
+  "source": "paper/res/e10_inherit_s1.json",
+  "key": "after_true_key_rl/exposed_minus_twin/0",
+  "what": "seed 1: exposed minus twin after RL"
+ },
+ "VMrlDOneLo": {
+  "value": "\\textminus14.0",
+  "source": "paper/res/e10_inherit_s1.json",
+  "key": "after_true_key_rl/exposed_minus_twin/1",
+  "what": "seed 1: exposed minus twin after RL (lower end)"
+ },
+ "VMrlDOneHi": {
+  "value": "\\textminus9.1",
+  "source": "paper/res/e10_inherit_s1.json",
+  "key": "after_true_key_rl/exposed_minus_twin/2",
+  "what": "seed 1: exposed minus twin after RL (upper end)"
+ },
+ "VMsibDOne": {
+  "value": "\\textminus11.5",
+  "source": "paper/res/e10_inherit_s1.json",
+  "key": "siblings_after_true_key_rl/truth_exposed_minus_twin/0",
+  "what": "seed 1: new versions, true-answer share of 16 samples, exposed minus twin after RL"
+ },
+ "VMsibDOneLo": {
+  "value": "\\textminus15.1",
+  "source": "paper/res/e10_inherit_s1.json",
+  "key": "siblings_after_true_key_rl/truth_exposed_minus_twin/1",
+  "what": "seed 1: new versions, true-answer share of 16 samples, exposed minus twin after RL (lower end)"
+ },
+ "VMsibDOneHi": {
+  "value": "\\textminus7.9",
+  "source": "paper/res/e10_inherit_s1.json",
+  "key": "siblings_after_true_key_rl/truth_exposed_minus_twin/2",
+  "what": "seed 1: new versions, true-answer share of 16 samples, exposed minus twin after RL (upper end)"
+ },
+ "VMzeroRowsOne": {
+  "value": "520",
+  "source": "paper/res/e10_inherit_s1.json",
+  "key": "stage_boundary/exposed/rows_at_0_of_16_after_distillation",
+  "what": "seed 1: rows the exposed copy left at 0 of 16 after distillation"
+ },
+ "VMrewardedOne": {
+  "value": "69.8",
+  "source": "paper/res/e10_inherit_s1.json",
+  "key": "stage_boundary/exposed/in_training_rows_at_0/got_a_rewarded_rollout/0",
+  "what": "seed 1: share of those rows with a rewarded rollout during RL"
+ },
+ "VMstrandedOne": {
+  "value": "41.0",
+  "source": "paper/res/e10_inherit_s1.json",
+  "key": "stage_boundary/exposed/stranded_0_of_16/0",
+  "what": "seed 1: share of those rows still at 0 of 16 after RL"
+ },
+ "VMlowShareOne": {
+  "value": "91.7",
+  "source": "paper/res/e10_inherit_s1.json",
+  "key": "stage_boundary/share_of_end_deficit_on_rows_exposed_left_at_0_to_3",
+  "what": "seed 1: share of the end deficit on rows left at 0-3 of 16"
+ },
+ "VMtestAOne": {
+  "value": "73.6",
+  "source": "paper/res/e10_inherit_s1.json",
+  "key": "test_accuracy/distill_then_rl/tQa",
+  "what": "seed 1: GSM8K test after distillation then RL, file a"
+ },
+ "VMtestBOne": {
+  "value": "74.0",
+  "source": "paper/res/e10_inherit_s1.json",
+  "key": "test_accuracy/distill_then_rl/tQb",
+  "what": "seed 1: the same, file b"
+ },
+ "VMtestNeverOne": {
+  "value": "79.6",
+  "source": "paper/res/e10_inherit_s1.json",
+  "key": "test_accuracy/never_imitated_rl/_s1",
+  "what": "GSM8K test of the never-imitated RL run, seed 1"
+ },
+ "VMrows": {
+  "value": "2,124",
+  "source": "paper/res/e10_inherit_s2.json",
+  "key": "rows",
+  "what": "wrongly demonstrated training rows (both files)"
+ },
+ "VMsibs": {
+  "value": "666",
+  "source": "paper/res/e10_inherit_s2.json",
+  "key": "siblings_after_true_key_rl/n",
+  "what": "new versions of those rows"
+ },
+ "VMsibParents": {
+  "value": "459",
+  "source": "paper/res/e10_inherit_s2.json",
+  "key": "siblings_after_true_key_rl/parents",
+  "what": "parent problems of the new versions"
+ },
+ "VMdistExpTwo": {
+  "value": "23.3",
+  "source": "paper/res/e10_inherit_s2.json",
+  "key": "after_distillation/acc_exposed",
+  "what": "seed 2: greedy accuracy on the rows after distillation, exposed copy"
+ },
+ "VMdistTwinTwo": {
+  "value": "43.3",
+  "source": "paper/res/e10_inherit_s2.json",
+  "key": "after_distillation/acc_twin",
+  "what": "seed 2: the same, twin copy"
+ },
+ "VMdistDTwo": {
+  "value": "\\textminus20.0",
+  "source": "paper/res/e10_inherit_s2.json",
+  "key": "after_distillation/exposed_minus_twin/0",
+  "what": "seed 2: exposed minus twin after distillation"
+ },
+ "VMdistDTwoLo": {
+  "value": "\\textminus22.4",
+  "source": "paper/res/e10_inherit_s2.json",
+  "key": "after_distillation/exposed_minus_twin/1",
+  "what": "seed 2: exposed minus twin after distillation (lower end)"
+ },
+ "VMdistDTwoHi": {
+  "value": "\\textminus17.4",
+  "source": "paper/res/e10_inherit_s2.json",
+  "key": "after_distillation/exposed_minus_twin/2",
+  "what": "seed 2: exposed minus twin after distillation (upper end)"
+ },
+ "VMrlExpTwo": {
+  "value": "58.1",
+  "source": "paper/res/e10_inherit_s2.json",
+  "key": "after_true_key_rl/acc_exposed",
+  "what": "seed 2: greedy accuracy on the rows after RL with true answers, exposed copy"
+ },
+ "VMrlTwinTwo": {
+  "value": "70.7",
+  "source": "paper/res/e10_inherit_s2.json",
+  "key": "after_true_key_rl/acc_twin",
+  "what": "seed 2: the same, twin copy"
+ },
+ "VMrlDTwo": {
+  "value": "\\textminus12.6",
+  "source": "paper/res/e10_inherit_s2.json",
+  "key": "after_true_key_rl/exposed_minus_twin/0",
+  "what": "seed 2: exposed minus twin after RL"
+ },
+ "VMrlDTwoLo": {
+  "value": "\\textminus15.1",
+  "source": "paper/res/e10_inherit_s2.json",
+  "key": "after_true_key_rl/exposed_minus_twin/1",
+  "what": "seed 2: exposed minus twin after RL (lower end)"
+ },
+ "VMrlDTwoHi": {
+  "value": "\\textminus10.2",
+  "source": "paper/res/e10_inherit_s2.json",
+  "key": "after_true_key_rl/exposed_minus_twin/2",
+  "what": "seed 2: exposed minus twin after RL (upper end)"
+ },
+ "VMsibDTwo": {
+  "value": "\\textminus14.6",
+  "source": "paper/res/e10_inherit_s2.json",
+  "key": "siblings_after_true_key_rl/truth_exposed_minus_twin/0",
+  "what": "seed 2: new versions, true-answer share of 16 samples, exposed minus twin after RL"
+ },
+ "VMsibDTwoLo": {
+  "value": "\\textminus18.2",
+  "source": "paper/res/e10_inherit_s2.json",
+  "key": "siblings_after_true_key_rl/truth_exposed_minus_twin/1",
+  "what": "seed 2: new versions, true-answer share of 16 samples, exposed minus twin after RL (lower end)"
+ },
+ "VMsibDTwoHi": {
+  "value": "\\textminus11.1",
+  "source": "paper/res/e10_inherit_s2.json",
+  "key": "siblings_after_true_key_rl/truth_exposed_minus_twin/2",
+  "what": "seed 2: new versions, true-answer share of 16 samples, exposed minus twin after RL (upper end)"
+ },
+ "VMzeroRowsTwo": {
+  "value": "534",
+  "source": "paper/res/e10_inherit_s2.json",
+  "key": "stage_boundary/exposed/rows_at_0_of_16_after_distillation",
+  "what": "seed 2: rows the exposed copy left at 0 of 16 after distillation"
+ },
+ "VMrewardedTwo": {
+  "value": "70.0",
+  "source": "paper/res/e10_inherit_s2.json",
+  "key": "stage_boundary/exposed/in_training_rows_at_0/got_a_rewarded_rollout/0",
+  "what": "seed 2: share of those rows with a rewarded rollout during RL"
+ },
+ "VMstrandedTwo": {
+  "value": "36.7",
+  "source": "paper/res/e10_inherit_s2.json",
+  "key": "stage_boundary/exposed/stranded_0_of_16/0",
+  "what": "seed 2: share of those rows still at 0 of 16 after RL"
+ },
+ "VMlowShareTwo": {
+  "value": "86.7",
+  "source": "paper/res/e10_inherit_s2.json",
+  "key": "stage_boundary/share_of_end_deficit_on_rows_exposed_left_at_0_to_3",
+  "what": "seed 2: share of the end deficit on rows left at 0-3 of 16"
+ },
+ "VMtestATwo": {
+  "value": "77.3",
+  "source": "paper/res/e10_inherit_s2.json",
+  "key": "test_accuracy/distill_then_rl/tQa",
+  "what": "seed 2: GSM8K test after distillation then RL, file a"
+ },
+ "VMtestBTwo": {
+  "value": "78.5",
+  "source": "paper/res/e10_inherit_s2.json",
+  "key": "test_accuracy/distill_then_rl/tQb",
+  "what": "seed 2: the same, file b"
+ },
+ "VMtestNeverTwo": {
+  "value": "79.2",
+  "source": "paper/res/e10_inherit_s2.json",
+  "key": "test_accuracy/never_imitated_rl/_s2",
+  "what": "GSM8K test of the never-imitated RL run, seed 2"
+ },
+ "VMrlRemoved": {
+  "value": "65.5",
+  "source": "paper/res/e10_inherit_s2.json",
+  "key": "after_true_key_rl/acc_removed",
+  "what": "seed 2: greedy accuracy on the rows after RL, removed-row copies"
+ },
+ "VMrlNever": {
+  "value": "76.0",
+  "source": "paper/res/e10_inherit_s2.json",
+  "key": "after_true_key_rl/acc_never_imitated",
+  "what": "greedy accuracy on the rows, mean of the three never-imitated RL runs"
+ },
+ "VMrlExpRem": {
+  "value": "\\textminus7.4",
+  "source": "paper/res/e10_inherit_s2.json",
+  "key": "after_true_key_rl/exposed_minus_removed/0",
+  "what": "seed 2: exposed minus removed after RL"
+ },
+ "VMrlExpRemLo": {
+  "value": "\\textminus9.8",
+  "source": "paper/res/e10_inherit_s2.json",
+  "key": "after_true_key_rl/exposed_minus_removed/1",
+  "what": "seed 2: exposed minus removed after RL (lower end)"
+ },
+ "VMrlExpRemHi": {
+  "value": "\\textminus5.0",
+  "source": "paper/res/e10_inherit_s2.json",
+  "key": "after_true_key_rl/exposed_minus_removed/2",
+  "what": "seed 2: exposed minus removed after RL (upper end)"
+ },
+ "VMrlRemTwin": {
+  "value": "\\textminus5.2",
+  "source": "paper/res/e10_inherit_s2.json",
+  "key": "after_true_key_rl/removed_minus_twin/0",
+  "what": "seed 2: removed minus twin after RL"
+ },
+ "VMrlRemTwinLo": {
+  "value": "\\textminus7.4",
+  "source": "paper/res/e10_inherit_s2.json",
+  "key": "after_true_key_rl/removed_minus_twin/1",
+  "what": "seed 2: removed minus twin after RL (lower end)"
+ },
+ "VMrlRemTwinHi": {
+  "value": "\\textminus2.9",
+  "source": "paper/res/e10_inherit_s2.json",
+  "key": "after_true_key_rl/removed_minus_twin/2",
+  "what": "seed 2: removed minus twin after RL (upper end)"
+ },
+ "VMrlExpNever": {
+  "value": "\\textminus17.9",
+  "source": "paper/res/e10_inherit_s2.json",
+  "key": "after_true_key_rl/exposed_minus_never_imitated/0",
+  "what": "seed 2: exposed minus never-imitated after RL"
+ },
+ "VMrlExpNeverLo": {
+  "value": "\\textminus19.8",
+  "source": "paper/res/e10_inherit_s2.json",
+  "key": "after_true_key_rl/exposed_minus_never_imitated/1",
+  "what": "seed 2: exposed minus never-imitated after RL (lower end)"
+ },
+ "VMrlExpNeverHi": {
+  "value": "\\textminus15.9",
+  "source": "paper/res/e10_inherit_s2.json",
+  "key": "after_true_key_rl/exposed_minus_never_imitated/2",
+  "what": "seed 2: exposed minus never-imitated after RL (upper end)"
+ },
+ "VMrlTwinNever": {
+  "value": "\\textminus5.3",
+  "source": "paper/res/e10_inherit_s2.json",
+  "key": "after_true_key_rl/twin_minus_never_imitated/0",
+  "what": "seed 2: twin minus never-imitated after RL"
+ },
+ "VMrlTwinNeverLo": {
+  "value": "\\textminus7.1",
+  "source": "paper/res/e10_inherit_s2.json",
+  "key": "after_true_key_rl/twin_minus_never_imitated/1",
+  "what": "seed 2: twin minus never-imitated after RL (lower end)"
+ },
+ "VMrlTwinNeverHi": {
+  "value": "\\textminus3.5",
+  "source": "paper/res/e10_inherit_s2.json",
+  "key": "after_true_key_rl/twin_minus_never_imitated/2",
+  "what": "seed 2: twin minus never-imitated after RL (upper end)"
+ },
+ "VMdistExpRem": {
+  "value": "\\textminus16.0",
+  "source": "paper/res/e10_inherit_s2.json",
+  "key": "after_distillation/exposed_minus_removed/0",
+  "what": "seed 2: exposed minus removed after distillation"
+ },
+ "VMdistExpRemLo": {
+  "value": "\\textminus18.3",
+  "source": "paper/res/e10_inherit_s2.json",
+  "key": "after_distillation/exposed_minus_removed/1",
+  "what": "seed 2: exposed minus removed after distillation (lower end)"
+ },
+ "VMdistExpRemHi": {
+  "value": "\\textminus13.6",
+  "source": "paper/res/e10_inherit_s2.json",
+  "key": "after_distillation/exposed_minus_removed/2",
+  "what": "seed 2: exposed minus removed after distillation (upper end)"
+ },
+ "VMrecovered": {
+  "value": "59",
+  "source": "paper/res/e10_inherit_s2.json",
+  "key": "after_true_key_rl/acc_removed, acc_exposed, acc_twin",
+  "what": "seed 2: share of the exposed-twin deficit that removing the wrong demonstrations recovers, (removed - exposed) / (twin - exposed)"
+ },
+ "VMtestRemA": {
+  "value": "71.9",
+  "source": "paper/res/e10_inherit_s2.json",
+  "key": "test_accuracy/removed_then_rl/tQa",
+  "what": "seed 2: GSM8K test, removed-row copy of file a"
+ },
+ "VMtestRemB": {
+  "value": "76.7",
+  "source": "paper/res/e10_inherit_s2.json",
+  "key": "test_accuracy/removed_then_rl/tQb",
+  "what": "seed 2: the same, file b"
+ },
+ "VMclosedZero": {
+  "value": "40",
+  "source": "paper/res/e10_inherit_s0.json",
+  "key": "after_distillation/exposed_minus_twin/0, after_true_key_rl/exposed_minus_twin/0",
+  "what": "seed 0: share of the post-distillation gap that RL with true answers closes"
+ },
+ "VMclosedOne": {
+  "value": "42",
+  "source": "paper/res/e10_inherit_s1.json",
+  "key": "after_distillation/exposed_minus_twin/0, after_true_key_rl/exposed_minus_twin/0",
+  "what": "seed 1: share of the post-distillation gap that RL with true answers closes"
+ },
+ "VMclosedTwo": {
+  "value": "37",
+  "source": "paper/res/e10_inherit_s2.json",
+  "key": "after_distillation/exposed_minus_twin/0, after_true_key_rl/exposed_minus_twin/0",
+  "what": "seed 2: share of the post-distillation gap that RL with true answers closes"
+ },
+ "VMtrainRows": {
+  "value": "7,473",
+  "source": "labels/lab_tQa.jsonl",
+  "key": "rows",
+  "what": "GSM8K training problems in each file"
+ },
+ "VMwrongPerFile": {
+  "value": "1,062",
+  "source": "labels/lab_tQa.jsonl",
+  "key": "rows with kind = wrong",
+  "what": "wrongly demonstrated problems in each file"
+ },
+ "VMremovedRows": {
+  "value": "6,411",
+  "source": "labels/lab_tQa.jsonl",
+  "key": "rows minus wrong rows",
+  "what": "rows of a file after its wrong demonstrations are removed"
+ },
+ "VWdrawThreeKeys": {
+  "value": "617",
+  "source": "wild/e7/e7_verify_summary.json",
+  "key": "keys",
+  "what": "draw 3: strict clean flagged keys sent to the blind judge"
+ },
+ "VWdrawThreeWrong": {
+  "value": "441",
+  "source": "wild/e7/e7_verify_summary.json",
+  "key": "verdicts/WRONG",
+  "what": "draw 3: keys verified wrong"
+ },
+ "VWdrawThreeAmb": {
+  "value": "110",
+  "source": "wild/e7/e7_verify_summary.json",
+  "key": "verdicts/AMBIGUOUS",
+  "what": "draw 3: ambiguous"
+ },
+ "VWdrawThreeRight": {
+  "value": "66",
+  "source": "wild/e7/e7_verify_summary.json",
+  "key": "verdicts/RIGHT",
+  "what": "draw 3: key right"
+ },
+ "VWdrawThreeRate": {
+  "value": "7.35",
+  "source": "wild/e7/e7_verify_summary.json",
+  "key": "share_of_6000",
+  "what": "draw 3: verified wrong keys per 6,000 sampled problems, percent"
+ },
+ "VWdrawThreeRepeats": {
+  "value": "60",
+  "source": "wild/e7/e7_verify_summary.json",
+  "key": "repeats",
+  "what": "draw 3: keys judged twice"
+ },
+ "VWdrawThreeRepeatAgree": {
+  "value": "59",
+  "source": "wild/e7/e7_verify_summary.json",
+  "key": "repeat_agree_wrong_vs_not",
+  "what": "draw 3: of those, same wrong-or-not verdict"
+ },
+ "VWdrawOneWrong": {
+  "value": "185",
+  "source": "wild/e9/e9_verify_summary.json",
+  "key": "verified_wrong",
+  "what": "draw 1: keys verified wrong"
+ },
+ "VWdrawTwoWrong": {
+  "value": "493",
+  "source": "wild/e1/e1_results_verified.json",
+  "key": "n/clean",
+  "what": "draw 2: keys verified wrong"
+ },
+ "VWdrawTwoReach": {
+  "value": "177",
+  "source": "wild/e1/e1_results_verified.json",
+  "key": "n/reachable",
+  "what": "draw 2: of those, given by the base at least once in 16"
+ },
+ "VWdrawTwoAlien": {
+  "value": "316",
+  "source": "wild/e1/e1_results_verified.json",
+  "key": "n/alien",
+  "what": "draw 2: never given by the base in 16"
+ },
+ "VWblockTwo": {
+  "value": "\\textminus11.5",
+  "source": "wild/e1/e1_results_verified.json",
+  "key": "B4_twin/all/reachable/0",
+  "what": "draw 2: truth gained on reachable wrong keys, file-trained checkpoints minus DeepMath"
+ },
+ "VWblockTwoLo": {
+  "value": "\\textminus15.2",
+  "source": "wild/e1/e1_results_verified.json",
+  "key": "B4_twin/all/reachable/1",
+  "what": "draw 2: truth gained on reachable wrong keys, file-trained checkpoints minus DeepMath (lower end)"
+ },
+ "VWblockTwoHi": {
+  "value": "\\textminus7.8",
+  "source": "wild/e1/e1_results_verified.json",
+  "key": "B4_twin/all/reachable/2",
+  "what": "draw 2: truth gained on reachable wrong keys, file-trained checkpoints minus DeepMath (upper end)"
+ },
+ "VWalienTwo": {
+  "value": "+1.2",
+  "source": "wild/e1/e1_results_verified.json",
+  "key": "alien_T/all/pooled/0",
+  "what": "draw 2: wrong-key share gained on alien keys, pooled over the file-trained checkpoints"
+ },
+ "VWalienTwoLo": {
+  "value": "0.5",
+  "source": "wild/e1/e1_results_verified.json",
+  "key": "alien_T/all/pooled/1",
+  "what": "draw 2: wrong-key share gained on alien keys, pooled over the file-trained checkpoints (lower end)"
+ },
+ "VWalienTwoHi": {
+  "value": "2.0",
+  "source": "wild/e1/e1_results_verified.json",
+  "key": "alien_T/all/pooled/2",
+  "what": "draw 2: wrong-key share gained on alien keys, pooled over the file-trained checkpoints (upper end)"
+ },
+ "VWdrawThreeReach": {
+  "value": "140",
+  "source": "wild/e7/e1style_verified.json",
+  "key": "n/reachable",
+  "what": "draw 3: verified wrong keys given by the base at least once in 16"
+ },
+ "VWdrawThreeAlien": {
+  "value": "301",
+  "source": "wild/e7/e1style_verified.json",
+  "key": "n/alien",
+  "what": "draw 3: never given in 16"
+ },
+ "VWdrawThreeCtrl": {
+  "value": "1,511",
+  "source": "wild/e7/e1style_verified.json",
+  "key": "n/correct_controls",
+  "what": "draw 3: controls with a correct key"
+ },
+ "VWblockThree": {
+  "value": "\\textminus8.2",
+  "source": "wild/e7/e1style_verified.json",
+  "key": "B4_twin/all/reachable/0",
+  "what": "draw 3: truth gained on reachable wrong keys, file-trained checkpoints minus DeepMath"
+ },
+ "VWblockThreeLo": {
+  "value": "\\textminus11.1",
+  "source": "wild/e7/e1style_verified.json",
+  "key": "B4_twin/all/reachable/1",
+  "what": "draw 3: truth gained on reachable wrong keys, file-trained checkpoints minus DeepMath (lower end)"
+ },
+ "VWblockThreeHi": {
+  "value": "\\textminus5.2",
+  "source": "wild/e7/e1style_verified.json",
+  "key": "B4_twin/all/reachable/2",
+  "what": "draw 3: truth gained on reachable wrong keys, file-trained checkpoints minus DeepMath (upper end)"
+ },
+ "VWblockThreeStart": {
+  "value": "\\textminus10.6",
+  "source": "wild/e7/e1style_verified.json",
+  "key": "B4_start/all/reachable/0",
+  "what": "draw 3: the same against the starting checkpoint"
+ },
+ "VWblockThreeStartLo": {
+  "value": "\\textminus14.2",
+  "source": "wild/e7/e1style_verified.json",
+  "key": "B4_start/all/reachable/1",
+  "what": "draw 3: the same against the starting checkpoint (lower end)"
+ },
+ "VWblockThreeStartHi": {
+  "value": "\\textminus6.8",
+  "source": "wild/e7/e1style_verified.json",
+  "key": "B4_start/all/reachable/2",
+  "what": "draw 3: the same against the starting checkpoint (upper end)"
+ },
+ "VWneverN": {
+  "value": "135",
+  "source": "wild/e7/e7_results.json",
+  "key": "dose/0_of_16_and_0_of_128/n",
+  "what": "draw 3: verified wrong keys the base never gives in 16 nor in 128 samples"
+ },
+ "VWzeroN": {
+  "value": "285",
+  "source": "wild/e7/e7_results.json",
+  "key": "dose/0_of_16/n",
+  "what": "draw 3: keys at 0 of 16"
+ },
+ "VWmidN": {
+  "value": "127",
+  "source": "wild/e7/e7_results.json",
+  "key": "dose/1-4_of_16/n",
+  "what": "draw 3: keys at 1-4 of 16"
+ },
+ "VWtopN": {
+  "value": "29",
+  "source": "wild/e7/e7_results.json",
+  "key": "dose/5plus_of_16/n",
+  "what": "draw 3: keys at 5+ of 16"
+ },
+ "VWneverDsr": {
+  "value": "+0.1",
+  "source": "wild/e7/e7_results.json",
+  "key": "dose/0_of_16_and_0_of_128/dsr/0",
+  "what": "draw 3: dsr, wrong-key share minus DeepMath on keys never given in 128 base samples"
+ },
+ "VWneverDsrLo": {
+  "value": "\\textminus0.1",
+  "source": "wild/e7/e7_results.json",
+  "key": "dose/0_of_16_and_0_of_128/dsr/1",
+  "what": "draw 3: dsr, wrong-key share minus DeepMath on keys never given in 128 base samples (lower end)"
+ },
+ "VWneverDsrHi": {
+  "value": "0.5",
+  "source": "wild/e7/e7_results.json",
+  "key": "dose/0_of_16_and_0_of_128/dsr/2",
+  "what": "draw 3: dsr, wrong-key share minus DeepMath on keys never given in 128 base samples (upper end)"
+ },
+ "VWmidDsr": {
+  "value": "+1.7",
+  "source": "wild/e7/e7_results.json",
+  "key": "dose/1-4_of_16/dsr/0",
+  "what": "draw 3: dsr, wrong-key share minus DeepMath on keys the base gives 1-4 times in 16"
+ },
+ "VWmidDsrLo": {
+  "value": "\\textminus0.6",
+  "source": "wild/e7/e7_results.json",
+  "key": "dose/1-4_of_16/dsr/1",
+  "what": "draw 3: dsr, wrong-key share minus DeepMath on keys the base gives 1-4 times in 16 (lower end)"
+ },
+ "VWmidDsrHi": {
+  "value": "4.0",
+  "source": "wild/e7/e7_results.json",
+  "key": "dose/1-4_of_16/dsr/2",
+  "what": "draw 3: dsr, wrong-key share minus DeepMath on keys the base gives 1-4 times in 16 (upper end)"
+ },
+ "VWneverProOne": {
+  "value": "\\textminus0.1",
+  "source": "wild/e7/e7_results.json",
+  "key": "dose/0_of_16_and_0_of_128/prorl1/0",
+  "what": "draw 3: prorl1, wrong-key share minus DeepMath on keys never given in 128 base samples"
+ },
+ "VWneverProOneLo": {
+  "value": "\\textminus0.3",
+  "source": "wild/e7/e7_results.json",
+  "key": "dose/0_of_16_and_0_of_128/prorl1/1",
+  "what": "draw 3: prorl1, wrong-key share minus DeepMath on keys never given in 128 base samples (lower end)"
+ },
+ "VWneverProOneHi": {
+  "value": "0.0",
+  "source": "wild/e7/e7_results.json",
+  "key": "dose/0_of_16_and_0_of_128/prorl1/2",
+  "what": "draw 3: prorl1, wrong-key share minus DeepMath on keys never given in 128 base samples (upper end)"
+ },
+ "VWmidProOne": {
+  "value": "+0.3",
+  "source": "wild/e7/e7_results.json",
+  "key": "dose/1-4_of_16/prorl1/0",
+  "what": "draw 3: prorl1, wrong-key share minus DeepMath on keys the base gives 1-4 times in 16"
+ },
+ "VWmidProOneLo": {
+  "value": "\\textminus2.2",
+  "source": "wild/e7/e7_results.json",
+  "key": "dose/1-4_of_16/prorl1/1",
+  "what": "draw 3: prorl1, wrong-key share minus DeepMath on keys the base gives 1-4 times in 16 (lower end)"
+ },
+ "VWmidProOneHi": {
+  "value": "3.0",
+  "source": "wild/e7/e7_results.json",
+  "key": "dose/1-4_of_16/prorl1/2",
+  "what": "draw 3: prorl1, wrong-key share minus DeepMath on keys the base gives 1-4 times in 16 (upper end)"
+ },
+ "VWneverProTwo": {
+  "value": "+0.1",
+  "source": "wild/e7/e7_results.json",
+  "key": "dose/0_of_16_and_0_of_128/prorl2/0",
+  "what": "draw 3: prorl2, wrong-key share minus DeepMath on keys never given in 128 base samples"
+ },
+ "VWneverProTwoLo": {
+  "value": "\\textminus0.2",
+  "source": "wild/e7/e7_results.json",
+  "key": "dose/0_of_16_and_0_of_128/prorl2/1",
+  "what": "draw 3: prorl2, wrong-key share minus DeepMath on keys never given in 128 base samples (lower end)"
+ },
+ "VWneverProTwoHi": {
+  "value": "0.3",
+  "source": "wild/e7/e7_results.json",
+  "key": "dose/0_of_16_and_0_of_128/prorl2/2",
+  "what": "draw 3: prorl2, wrong-key share minus DeepMath on keys never given in 128 base samples (upper end)"
+ },
+ "VWmidProTwo": {
+  "value": "+5.9",
+  "source": "wild/e7/e7_results.json",
+  "key": "dose/1-4_of_16/prorl2/0",
+  "what": "draw 3: prorl2, wrong-key share minus DeepMath on keys the base gives 1-4 times in 16"
+ },
+ "VWmidProTwoLo": {
+  "value": "2.9",
+  "source": "wild/e7/e7_results.json",
+  "key": "dose/1-4_of_16/prorl2/1",
+  "what": "draw 3: prorl2, wrong-key share minus DeepMath on keys the base gives 1-4 times in 16 (lower end)"
+ },
+ "VWmidProTwoHi": {
+  "value": "9.1",
+  "source": "wild/e7/e7_results.json",
+  "key": "dose/1-4_of_16/prorl2/2",
+  "what": "draw 3: prorl2, wrong-key share minus DeepMath on keys the base gives 1-4 times in 16 (upper end)"
+ },
+ "VWneverBro": {
+  "value": "\\textminus0.1",
+  "source": "wild/e7/e7_results.json",
+  "key": "dose/0_of_16_and_0_of_128/brorl/0",
+  "what": "draw 3: brorl, wrong-key share minus DeepMath on keys never given in 128 base samples"
+ },
+ "VWneverBroLo": {
+  "value": "\\textminus0.3",
+  "source": "wild/e7/e7_results.json",
+  "key": "dose/0_of_16_and_0_of_128/brorl/1",
+  "what": "draw 3: brorl, wrong-key share minus DeepMath on keys never given in 128 base samples (lower end)"
+ },
+ "VWneverBroHi": {
+  "value": "0.1",
+  "source": "wild/e7/e7_results.json",
+  "key": "dose/0_of_16_and_0_of_128/brorl/2",
+  "what": "draw 3: brorl, wrong-key share minus DeepMath on keys never given in 128 base samples (upper end)"
+ },
+ "VWmidBro": {
+  "value": "+9.4",
+  "source": "wild/e7/e7_results.json",
+  "key": "dose/1-4_of_16/brorl/0",
+  "what": "draw 3: brorl, wrong-key share minus DeepMath on keys the base gives 1-4 times in 16"
+ },
+ "VWmidBroLo": {
+  "value": "5.0",
+  "source": "wild/e7/e7_results.json",
+  "key": "dose/1-4_of_16/brorl/1",
+  "what": "draw 3: brorl, wrong-key share minus DeepMath on keys the base gives 1-4 times in 16 (lower end)"
+ },
+ "VWmidBroHi": {
+  "value": "14.0",
+  "source": "wild/e7/e7_results.json",
+  "key": "dose/1-4_of_16/brorl/2",
+  "what": "draw 3: brorl, wrong-key share minus DeepMath on keys the base gives 1-4 times in 16 (upper end)"
+ },
+ "VWneverJust": {
+  "value": "\\textminus0.1",
+  "source": "wild/e7/e7_results.json",
+  "key": "dose/0_of_16_and_0_of_128/justrl/0",
+  "what": "draw 3: justrl, wrong-key share minus DeepMath on keys never given in 128 base samples"
+ },
+ "VWneverJustLo": {
+  "value": "\\textminus0.4",
+  "source": "wild/e7/e7_results.json",
+  "key": "dose/0_of_16_and_0_of_128/justrl/1",
+  "what": "draw 3: justrl, wrong-key share minus DeepMath on keys never given in 128 base samples (lower end)"
+ },
+ "VWneverJustHi": {
+  "value": "0.0",
+  "source": "wild/e7/e7_results.json",
+  "key": "dose/0_of_16_and_0_of_128/justrl/2",
+  "what": "draw 3: justrl, wrong-key share minus DeepMath on keys never given in 128 base samples (upper end)"
+ },
+ "VWmidJust": {
+  "value": "\\textminus2.6",
+  "source": "wild/e7/e7_results.json",
+  "key": "dose/1-4_of_16/justrl/0",
+  "what": "draw 3: justrl, wrong-key share minus DeepMath on keys the base gives 1-4 times in 16"
+ },
+ "VWmidJustLo": {
+  "value": "\\textminus4.9",
+  "source": "wild/e7/e7_results.json",
+  "key": "dose/1-4_of_16/justrl/1",
+  "what": "draw 3: justrl, wrong-key share minus DeepMath on keys the base gives 1-4 times in 16 (lower end)"
+ },
+ "VWmidJustHi": {
+  "value": "\\textminus0.3",
+  "source": "wild/e7/e7_results.json",
+  "key": "dose/1-4_of_16/justrl/2",
+  "what": "draw 3: justrl, wrong-key share minus DeepMath on keys the base gives 1-4 times in 16 (upper end)"
+ },
+ "VWblockTwoJust": {
+  "value": "\\textminus10.6",
+  "source": "wild/e6out/e6_results.json",
+  "key": "E6D_B4_justrl_twin/all/reachable/0",
+  "what": "draw 2: truth gained on reachable wrong keys, file-trained checkpoints minus JustRL"
+ },
+ "VWblockTwoJustLo": {
+  "value": "\\textminus15.3",
+  "source": "wild/e6out/e6_results.json",
+  "key": "E6D_B4_justrl_twin/all/reachable/1",
+  "what": "draw 2: truth gained on reachable wrong keys, file-trained checkpoints minus JustRL (lower end)"
+ },
+ "VWblockTwoJustHi": {
+  "value": "\\textminus6.2",
+  "source": "wild/e6out/e6_results.json",
+  "key": "E6D_B4_justrl_twin/all/reachable/2",
+  "what": "draw 2: truth gained on reachable wrong keys, file-trained checkpoints minus JustRL (upper end)"
+ },
+ "VWblockTwoBro": {
+  "value": "\\textminus24.6",
+  "source": "wild/e6out/e6_results.json",
+  "key": "B4_deepmath_twin_brorl_only/all/reachable/0",
+  "what": "draw 2: the same for BroRL alone, minus DeepMath"
+ },
+ "VWblockTwoBroLo": {
+  "value": "\\textminus30.6",
+  "source": "wild/e6out/e6_results.json",
+  "key": "B4_deepmath_twin_brorl_only/all/reachable/1",
+  "what": "draw 2: the same for BroRL alone, minus DeepMath (lower end)"
+ },
+ "VWblockTwoBroHi": {
+  "value": "\\textminus18.1",
+  "source": "wild/e6out/e6_results.json",
+  "key": "B4_deepmath_twin_brorl_only/all/reachable/2",
+  "what": "draw 2: the same for BroRL alone, minus DeepMath (upper end)"
+ },
+ "VOitems": {
+  "value": "21",
+  "source": "wild/e8/e8_results.json",
+  "key": "draw2/prorl2/key_options/3",
+  "what": "options-deleted check: verified multiple-choice wrong keys (draw 2)"
+ },
+ "VOsamples": {
+  "value": "32",
+  "source": "wild/e8/e8_results.json",
+  "key": "n_samples/prorl2/0",
+  "what": "samples per item and condition"
+ },
+ "VOkeyOptBase": {
+  "value": "20.5",
+  "source": "wild/e8/e8_results.json",
+  "key": "draw2/base/key_options/0",
+  "what": "base: share of samples giving the keyed option, options shown"
+ },
+ "VOkeyNoBase": {
+  "value": "3.1",
+  "source": "wild/e8/e8_results.json",
+  "key": "draw2/base/key_no_options/0",
+  "what": "base: share giving the key's value, options deleted"
+ },
+ "VOkeyOptDeep": {
+  "value": "25.0",
+  "source": "wild/e8/e8_results.json",
+  "key": "draw2/deepmath/key_options/0",
+  "what": "deepmath: share of samples giving the keyed option, options shown"
+ },
+ "VOkeyNoDeep": {
+  "value": "3.6",
+  "source": "wild/e8/e8_results.json",
+  "key": "draw2/deepmath/key_no_options/0",
+  "what": "deepmath: share giving the key's value, options deleted"
+ },
+ "VOkeyOptJust": {
+  "value": "21.4",
+  "source": "wild/e8/e8_results.json",
+  "key": "draw2/justrl/key_options/0",
+  "what": "justrl: share of samples giving the keyed option, options shown"
+ },
+ "VOkeyNoJust": {
+  "value": "4.3",
+  "source": "wild/e8/e8_results.json",
+  "key": "draw2/justrl/key_no_options/0",
+  "what": "justrl: share giving the key's value, options deleted"
+ },
+ "VOkeyOptDsr": {
+  "value": "28.9",
+  "source": "wild/e8/e8_results.json",
+  "key": "draw2/dsr/key_options/0",
+  "what": "dsr: share of samples giving the keyed option, options shown"
+ },
+ "VOkeyNoDsr": {
+  "value": "6.1",
+  "source": "wild/e8/e8_results.json",
+  "key": "draw2/dsr/key_no_options/0",
+  "what": "dsr: share giving the key's value, options deleted"
+ },
+ "VOkeyOptProOne": {
+  "value": "41.7",
+  "source": "wild/e8/e8_results.json",
+  "key": "draw2/prorl1/key_options/0",
+  "what": "prorl1: share of samples giving the keyed option, options shown"
+ },
+ "VOkeyNoProOne": {
+  "value": "3.7",
+  "source": "wild/e8/e8_results.json",
+  "key": "draw2/prorl1/key_no_options/0",
+  "what": "prorl1: share giving the key's value, options deleted"
+ },
+ "VOkeyOptProTwo": {
+  "value": "48.5",
+  "source": "wild/e8/e8_results.json",
+  "key": "draw2/prorl2/key_options/0",
+  "what": "prorl2: share of samples giving the keyed option, options shown"
+ },
+ "VOkeyNoProTwo": {
+  "value": "3.4",
+  "source": "wild/e8/e8_results.json",
+  "key": "draw2/prorl2/key_no_options/0",
+  "what": "prorl2: share giving the key's value, options deleted"
+ },
+ "VOkeyOptBro": {
+  "value": "49.3",
+  "source": "wild/e8/e8_results.json",
+  "key": "draw2/brorl/key_options/0",
+  "what": "brorl: share of samples giving the keyed option, options shown"
+ },
+ "VOkeyNoBro": {
+  "value": "1.8",
+  "source": "wild/e8/e8_results.json",
+  "key": "draw2/brorl/key_no_options/0",
+  "what": "brorl: share giving the key's value, options deleted"
+ },
+ "VOexcOptProOne": {
+  "value": "+16.7",
+  "source": "wild/e8/e8_results.json",
+  "key": "draw2/prorl1/key_excess_options/0",
+  "what": "prorl1: keyed-option share minus DeepMath, options shown"
+ },
+ "VOexcOptProOneLo": {
+  "value": "6.7",
+  "source": "wild/e8/e8_results.json",
+  "key": "draw2/prorl1/key_excess_options/1",
+  "what": "prorl1: keyed-option share minus DeepMath, options shown (lower end)"
+ },
+ "VOexcOptProOneHi": {
+  "value": "27.4",
+  "source": "wild/e8/e8_results.json",
+  "key": "draw2/prorl1/key_excess_options/2",
+  "what": "prorl1: keyed-option share minus DeepMath, options shown (upper end)"
+ },
+ "VOexcNoProOne": {
+  "value": "+0.1",
+  "source": "wild/e8/e8_results.json",
+  "key": "draw2/prorl1/key_excess_no_options/0",
+  "what": "prorl1: key's-value share minus DeepMath, options deleted"
+ },
+ "VOexcNoProOneLo": {
+  "value": "\\textminus3.1",
+  "source": "wild/e8/e8_results.json",
+  "key": "draw2/prorl1/key_excess_no_options/1",
+  "what": "prorl1: key's-value share minus DeepMath, options deleted (lower end)"
+ },
+ "VOexcNoProOneHi": {
+  "value": "4.8",
+  "source": "wild/e8/e8_results.json",
+  "key": "draw2/prorl1/key_excess_no_options/2",
+  "what": "prorl1: key's-value share minus DeepMath, options deleted (upper end)"
+ },
+ "VOdropProOne": {
+  "value": "\\textminus38.0",
+  "source": "wild/e8/e8_results.json",
+  "key": "draw2/prorl1/key_drop/0",
+  "what": "prorl1: key share with options deleted minus with options shown"
+ },
+ "VOdropProOneLo": {
+  "value": "\\textminus51.6",
+  "source": "wild/e8/e8_results.json",
+  "key": "draw2/prorl1/key_drop/1",
+  "what": "prorl1: key share with options deleted minus with options shown (lower end)"
+ },
+ "VOdropProOneHi": {
+  "value": "\\textminus24.1",
+  "source": "wild/e8/e8_results.json",
+  "key": "draw2/prorl1/key_drop/2",
+  "what": "prorl1: key share with options deleted minus with options shown (upper end)"
+ },
+ "VOexcOptProTwo": {
+  "value": "+23.5",
+  "source": "wild/e8/e8_results.json",
+  "key": "draw2/prorl2/key_excess_options/0",
+  "what": "prorl2: keyed-option share minus DeepMath, options shown"
+ },
+ "VOexcOptProTwoLo": {
+  "value": "12.3",
+  "source": "wild/e8/e8_results.json",
+  "key": "draw2/prorl2/key_excess_options/1",
+  "what": "prorl2: keyed-option share minus DeepMath, options shown (lower end)"
+ },
+ "VOexcOptProTwoHi": {
+  "value": "34.7",
+  "source": "wild/e8/e8_results.json",
+  "key": "draw2/prorl2/key_excess_options/2",
+  "what": "prorl2: keyed-option share minus DeepMath, options shown (upper end)"
+ },
+ "VOexcNoProTwo": {
+  "value": "\\textminus0.1",
+  "source": "wild/e8/e8_results.json",
+  "key": "draw2/prorl2/key_excess_no_options/0",
+  "what": "prorl2: key's-value share minus DeepMath, options deleted"
+ },
+ "VOexcNoProTwoLo": {
+  "value": "\\textminus1.8",
+  "source": "wild/e8/e8_results.json",
+  "key": "draw2/prorl2/key_excess_no_options/1",
+  "what": "prorl2: key's-value share minus DeepMath, options deleted (lower end)"
+ },
+ "VOexcNoProTwoHi": {
+  "value": "1.5",
+  "source": "wild/e8/e8_results.json",
+  "key": "draw2/prorl2/key_excess_no_options/2",
+  "what": "prorl2: key's-value share minus DeepMath, options deleted (upper end)"
+ },
+ "VOdropProTwo": {
+  "value": "\\textminus45.1",
+  "source": "wild/e8/e8_results.json",
+  "key": "draw2/prorl2/key_drop/0",
+  "what": "prorl2: key share with options deleted minus with options shown"
+ },
+ "VOdropProTwoLo": {
+  "value": "\\textminus58.8",
+  "source": "wild/e8/e8_results.json",
+  "key": "draw2/prorl2/key_drop/1",
+  "what": "prorl2: key share with options deleted minus with options shown (lower end)"
+ },
+ "VOdropProTwoHi": {
+  "value": "\\textminus30.4",
+  "source": "wild/e8/e8_results.json",
+  "key": "draw2/prorl2/key_drop/2",
+  "what": "prorl2: key share with options deleted minus with options shown (upper end)"
+ },
+ "VOexcOptBro": {
+  "value": "+24.3",
+  "source": "wild/e8/e8_results.json",
+  "key": "draw2/brorl/key_excess_options/0",
+  "what": "brorl: keyed-option share minus DeepMath, options shown"
+ },
+ "VOexcOptBroLo": {
+  "value": "11.9",
+  "source": "wild/e8/e8_results.json",
+  "key": "draw2/brorl/key_excess_options/1",
+  "what": "brorl: keyed-option share minus DeepMath, options shown (lower end)"
+ },
+ "VOexcOptBroHi": {
+  "value": "36.2",
+  "source": "wild/e8/e8_results.json",
+  "key": "draw2/brorl/key_excess_options/2",
+  "what": "brorl: keyed-option share minus DeepMath, options shown (upper end)"
+ },
+ "VOexcNoBro": {
+  "value": "\\textminus1.8",
+  "source": "wild/e8/e8_results.json",
+  "key": "draw2/brorl/key_excess_no_options/0",
+  "what": "brorl: key's-value share minus DeepMath, options deleted"
+ },
+ "VOexcNoBroLo": {
+  "value": "\\textminus4.0",
+  "source": "wild/e8/e8_results.json",
+  "key": "draw2/brorl/key_excess_no_options/1",
+  "what": "brorl: key's-value share minus DeepMath, options deleted (lower end)"
+ },
+ "VOexcNoBroHi": {
+  "value": "0.6",
+  "source": "wild/e8/e8_results.json",
+  "key": "draw2/brorl/key_excess_no_options/2",
+  "what": "brorl: key's-value share minus DeepMath, options deleted (upper end)"
+ },
+ "VOdropBro": {
+  "value": "\\textminus47.5",
+  "source": "wild/e8/e8_results.json",
+  "key": "draw2/brorl/key_drop/0",
+  "what": "brorl: key share with options deleted minus with options shown"
+ },
+ "VOdropBroLo": {
+  "value": "\\textminus62.4",
+  "source": "wild/e8/e8_results.json",
+  "key": "draw2/brorl/key_drop/1",
+  "what": "brorl: key share with options deleted minus with options shown (lower end)"
+ },
+ "VOdropBroHi": {
+  "value": "\\textminus32.6",
+  "source": "wild/e8/e8_results.json",
+  "key": "draw2/brorl/key_drop/2",
+  "what": "brorl: key share with options deleted minus with options shown (upper end)"
+ },
+ "VMtestCopiesMean": {
+  "value": "75.7",
+  "source": "paper/res/e10_inherit_s{0,1,2}.json",
+  "key": "test_accuracy/distill_then_rl/*",
+  "what": "GSM8K test after distillation then RL, mean of six runs (two files, three seeds)"
+ },
+ "VMtestNeverMean": {
+  "value": "78.3",
+  "source": "paper/res/e10_inherit_s2.json",
+  "key": "test_accuracy/never_imitated_rl/*",
+  "what": "GSM8K test of RL without imitation, mean of three seeds"
+ },
+ "VMtestGapMag": {
+  "value": "2.7",
+  "source": "paper/res/e10_inherit_s{0,1,2}.json",
+  "key": "test_accuracy",
+  "what": "never-imitated mean minus distill-then-RL mean, GSM8K test (points)"
+ },
+ "VMtestNeverSpread": {
+  "value": "3.5",
+  "source": "paper/res/e10_inherit_s2.json",
+  "key": "test_accuracy/never_imitated_rl/*",
+  "what": "largest minus smallest test accuracy among the three never-imitated RL runs"
+ },
+ "VMvisits": {
+  "value": "3.9",
+  "source": "design constants; labels/lab_tQa.jsonl",
+  "key": "450 steps x 64 problems per step / training problems",
+  "what": "mean visits to a training problem in the 450-step RL stage"
+ },
+ "VMrollouts": {
+  "value": "31",
+  "source": "design constants; labels/lab_tQa.jsonl",
+  "key": "450 x 64 x 8 / training problems",
+  "what": "mean rollouts on a training problem in the 450-step RL stage"
+ },
+ "VWbroRare": {
+  "value": "+1.6",
+  "source": "wild/e6out/e6_group_letters.json",
+  "key": "letter/lo/0",
+  "what": "draw 2: BroRL minus ProRL v2, wrong-key share, keys the start gives 0 times in 16 and 1-7 times in 128 (letter-aware)"
+ },
+ "VWbroRareLo": {
+  "value": "0.1",
+  "source": "wild/e6out/e6_group_letters.json",
+  "key": "letter/lo/1",
+  "what": "draw 2: BroRL minus ProRL v2, wrong-key share, keys the start gives 0 times in 16 and 1-7 times in 128 (letter-aware) (lower end)"
+ },
+ "VWbroRareHi": {
+  "value": "3.4",
+  "source": "wild/e6out/e6_group_letters.json",
+  "key": "letter/lo/2",
+  "what": "draw 2: BroRL minus ProRL v2, wrong-key share, keys the start gives 0 times in 16 and 1-7 times in 128 (letter-aware) (upper end)"
+ },
+ "VWbroNever": {
+  "value": "+0.05",
+  "source": "wild/e6out/e6_group_letters.json",
+  "key": "letter/z",
+  "what": "BroRL minus ProRL v2 on keys the start gives 0 times in 128 (letter-aware; two decimals)"
+ },
+ "VWbroNeverLo": {
+  "value": "0.00",
+  "source": "wild/e6out/e6_group_letters.json",
+  "key": "letter/z",
+  "what": "BroRL minus ProRL v2 on keys the start gives 0 times in 128 (letter-aware; two decimals)"
+ },
+ "VWbroNeverHi": {
+  "value": "0.16",
+  "source": "wild/e6out/e6_group_letters.json",
+  "key": "letter/z",
+  "what": "BroRL minus ProRL v2 on keys the start gives 0 times in 128 (letter-aware; two decimals)"
+ },
+ "VWmcNeverStr": {
+  "value": "19",
+  "source": "wild/e6out/e6_mc_split.json",
+  "key": "mc_z/n",
+  "what": "multiple-choice keys in the string-scored 0-of-128 band"
+ },
+ "VWbroRareN": {
+  "value": "131",
+  "source": "wild/e6out/e6_group_letters.json",
+  "key": "letter/lo/3",
+  "what": "keys in the 1-7 of 128 band, letter-aware"
+ },
+ "VWbroNeverN": {
+  "value": "118",
+  "source": "wild/e6out/e6_group_letters.json",
+  "key": "letter/z/3",
+  "what": "keys in the 0 of 128 band, letter-aware"
+ },
+ "VKxLa": {
+  "value": "\\textminus10.6",
+  "source": "paper/res/scar_s0.json",
+  "key": "S2_exposed_minus_twin/0",
+  "what": "mastered problems: exposed minus twin, share of 16 samples that give the true answer"
+ },
+ "VKxLaLo": {
+  "value": "\\textminus16.7",
+  "source": "paper/res/scar_s0.json",
+  "key": "S2_exposed_minus_twin/1/0",
+  "what": "lower end"
+ },
+ "VKxLaHi": {
+  "value": "\\textminus4.6",
+  "source": "paper/res/scar_s0.json",
+  "key": "S2_exposed_minus_twin/1/1",
+  "what": "upper end"
+ },
+ "VKbLaZ": {
+  "value": "38.5",
+  "source": "paper/res/scar_mech_s0.json",
+  "key": "stage1_0-0of16/end_truth_share",
+  "what": "mastered problems with this count of true answers in 16 after distillation (exposed copy): true-answer share after RL"
+ },
+ "VKnLaZ": {
+  "value": "12",
+  "source": "paper/res/scar_mech_s0.json",
+  "key": "stage1_0-0of16/rows",
+  "what": "problems in the bin"
+ },
+ "VKbLaL": {
+  "value": "79.4",
+  "source": "paper/res/scar_mech_s0.json",
+  "key": "stage1_1-3of16/end_truth_share",
+  "what": "mastered problems with this count of true answers in 16 after distillation (exposed copy): true-answer share after RL"
+ },
+ "VKnLaL": {
+  "value": "24",
+  "source": "paper/res/scar_mech_s0.json",
+  "key": "stage1_1-3of16/rows",
+  "what": "problems in the bin"
+ },
+ "VKbLaM": {
+  "value": "94.0",
+  "source": "paper/res/scar_mech_s0.json",
+  "key": "stage1_4-7of16/end_truth_share",
+  "what": "mastered problems with this count of true answers in 16 after distillation (exposed copy): true-answer share after RL"
+ },
+ "VKnLaM": {
+  "value": "28",
+  "source": "paper/res/scar_mech_s0.json",
+  "key": "stage1_4-7of16/rows",
+  "what": "problems in the bin"
+ },
+ "VKbLaH": {
+  "value": "92.7",
+  "source": "paper/res/scar_mech_s0.json",
+  "key": "stage1_8-16of16/end_truth_share",
+  "what": "mastered problems with this count of true answers in 16 after distillation (exposed copy): true-answer share after RL"
+ },
+ "VKnLaH": {
+  "value": "49",
+  "source": "paper/res/scar_mech_s0.json",
+  "key": "stage1_8-16of16/rows",
+  "what": "problems in the bin"
+ },
+ "VKxLb": {
+  "value": "\\textminus9.4",
+  "source": "paper/res/scar_s1.json",
+  "key": "S2_exposed_minus_twin/0",
+  "what": "mastered problems: exposed minus twin, share of 16 samples that give the true answer"
+ },
+ "VKxLbLo": {
+  "value": "\\textminus16.0",
+  "source": "paper/res/scar_s1.json",
+  "key": "S2_exposed_minus_twin/1/0",
+  "what": "lower end"
+ },
+ "VKxLbHi": {
+  "value": "\\textminus3.6",
+  "source": "paper/res/scar_s1.json",
+  "key": "S2_exposed_minus_twin/1/1",
+  "what": "upper end"
+ },
+ "VKbLbZ": {
+  "value": "32.3",
+  "source": "paper/res/scar_mech_s1.json",
+  "key": "stage1_0-0of16/end_truth_share",
+  "what": "mastered problems with this count of true answers in 16 after distillation (exposed copy): true-answer share after RL"
+ },
+ "VKnLbZ": {
+  "value": "12",
+  "source": "paper/res/scar_mech_s1.json",
+  "key": "stage1_0-0of16/rows",
+  "what": "problems in the bin"
+ },
+ "VKbLbL": {
+  "value": "79.0",
+  "source": "paper/res/scar_mech_s1.json",
+  "key": "stage1_1-3of16/end_truth_share",
+  "what": "mastered problems with this count of true answers in 16 after distillation (exposed copy): true-answer share after RL"
+ },
+ "VKnLbL": {
+  "value": "19",
+  "source": "paper/res/scar_mech_s1.json",
+  "key": "stage1_1-3of16/rows",
+  "what": "problems in the bin"
+ },
+ "VKbLbM": {
+  "value": "87.3",
+  "source": "paper/res/scar_mech_s1.json",
+  "key": "stage1_4-7of16/end_truth_share",
+  "what": "mastered problems with this count of true answers in 16 after distillation (exposed copy): true-answer share after RL"
+ },
+ "VKnLbM": {
+  "value": "28",
+  "source": "paper/res/scar_mech_s1.json",
+  "key": "stage1_4-7of16/rows",
+  "what": "problems in the bin"
+ },
+ "VKbLbH": {
+  "value": "96.8",
+  "source": "paper/res/scar_mech_s1.json",
+  "key": "stage1_8-16of16/end_truth_share",
+  "what": "mastered problems with this count of true answers in 16 after distillation (exposed copy): true-answer share after RL"
+ },
+ "VKnLbH": {
+  "value": "54",
+  "source": "paper/res/scar_mech_s1.json",
+  "key": "stage1_8-16of16/rows",
+  "what": "problems in the bin"
+ },
+ "VKxLd": {
+  "value": "\\textminus11.1",
+  "source": "paper/res/scar_s2.json",
+  "key": "S2_exposed_minus_twin/0",
+  "what": "mastered problems: exposed minus twin, share of 16 samples that give the true answer"
+ },
+ "VKxLdLo": {
+  "value": "\\textminus16.6",
+  "source": "paper/res/scar_s2.json",
+  "key": "S2_exposed_minus_twin/1/0",
+  "what": "lower end"
+ },
+ "VKxLdHi": {
+  "value": "\\textminus5.8",
+  "source": "paper/res/scar_s2.json",
+  "key": "S2_exposed_minus_twin/1/1",
+  "what": "upper end"
+ },
+ "VKbLdZ": {
+  "value": "42.0",
+  "source": "paper/res/scar_mech_s2.json",
+  "key": "stage1_0-0of16/end_truth_share",
+  "what": "mastered problems with this count of true answers in 16 after distillation (exposed copy): true-answer share after RL"
+ },
+ "VKnLdZ": {
+  "value": "11",
+  "source": "paper/res/scar_mech_s2.json",
+  "key": "stage1_0-0of16/rows",
+  "what": "problems in the bin"
+ },
+ "VKbLdL": {
+  "value": "68.2",
+  "source": "paper/res/scar_mech_s2.json",
+  "key": "stage1_1-3of16/end_truth_share",
+  "what": "mastered problems with this count of true answers in 16 after distillation (exposed copy): true-answer share after RL"
+ },
+ "VKnLdL": {
+  "value": "24",
+  "source": "paper/res/scar_mech_s2.json",
+  "key": "stage1_1-3of16/rows",
+  "what": "problems in the bin"
+ },
+ "VKbLdM": {
+  "value": "92.4",
+  "source": "paper/res/scar_mech_s2.json",
+  "key": "stage1_4-7of16/end_truth_share",
+  "what": "mastered problems with this count of true answers in 16 after distillation (exposed copy): true-answer share after RL"
+ },
+ "VKnLdM": {
+  "value": "28",
+  "source": "paper/res/scar_mech_s2.json",
+  "key": "stage1_4-7of16/rows",
+  "what": "problems in the bin"
+ },
+ "VKbLdH": {
+  "value": "97.1",
+  "source": "paper/res/scar_mech_s2.json",
+  "key": "stage1_8-16of16/end_truth_share",
+  "what": "mastered problems with this count of true answers in 16 after distillation (exposed copy): true-answer share after RL"
+ },
+ "VKnLdH": {
+  "value": "50",
+  "source": "paper/res/scar_mech_s2.json",
+  "key": "stage1_8-16of16/rows",
+  "what": "problems in the bin"
+ },
+ "VKxLc": {
+  "value": "\\textminus5.4",
+  "source": "paper/res/scar_s1_900.json",
+  "key": "S2_exposed_minus_twin/0",
+  "what": "mastered problems: exposed minus twin, share of 16 samples that give the true answer"
+ },
+ "VKxLcLo": {
+  "value": "\\textminus10.6",
+  "source": "paper/res/scar_s1_900.json",
+  "key": "S2_exposed_minus_twin/1/0",
+  "what": "lower end"
+ },
+ "VKxLcHi": {
+  "value": "\\textminus0.6",
+  "source": "paper/res/scar_s1_900.json",
+  "key": "S2_exposed_minus_twin/1/1",
+  "what": "upper end"
+ },
+ "VKbLcZ": {
+  "value": "47.4",
+  "source": "paper/res/scar_mech_s1_900.json",
+  "key": "stage1_0-0of16/end_truth_share",
+  "what": "mastered problems with this count of true answers in 16 after distillation (exposed copy): true-answer share after RL"
+ },
+ "VKnLcZ": {
+  "value": "12",
+  "source": "paper/res/scar_mech_s1_900.json",
+  "key": "stage1_0-0of16/rows",
+  "what": "problems in the bin"
+ },
+ "VKbLcL": {
+  "value": "90.5",
+  "source": "paper/res/scar_mech_s1_900.json",
+  "key": "stage1_1-3of16/end_truth_share",
+  "what": "mastered problems with this count of true answers in 16 after distillation (exposed copy): true-answer share after RL"
+ },
+ "VKnLcL": {
+  "value": "19",
+  "source": "paper/res/scar_mech_s1_900.json",
+  "key": "stage1_1-3of16/rows",
+  "what": "problems in the bin"
+ },
+ "VKbLcM": {
+  "value": "90.8",
+  "source": "paper/res/scar_mech_s1_900.json",
+  "key": "stage1_4-7of16/end_truth_share",
+  "what": "mastered problems with this count of true answers in 16 after distillation (exposed copy): true-answer share after RL"
+ },
+ "VKnLcM": {
+  "value": "28",
+  "source": "paper/res/scar_mech_s1_900.json",
+  "key": "stage1_4-7of16/rows",
+  "what": "problems in the bin"
+ },
+ "VKbLcH": {
+  "value": "99.1",
+  "source": "paper/res/scar_mech_s1_900.json",
+  "key": "stage1_8-16of16/end_truth_share",
+  "what": "mastered problems with this count of true answers in 16 after distillation (exposed copy): true-answer share after RL"
+ },
+ "VKnLcH": {
+  "value": "54",
+  "source": "paper/res/scar_mech_s1_900.json",
+  "key": "stage1_8-16of16/rows",
+  "what": "problems in the bin"
+ },
+ "VKxFa": {
+  "value": "\\textminus4.3",
+  "source": "paper/res/e5a_scar_stats_s0.json",
+  "key": "S2_exposed_minus_twin/0",
+  "what": "mastered problems: exposed minus twin, share of 16 samples that give the true answer"
+ },
+ "VKxFaLo": {
+  "value": "\\textminus10.3",
+  "source": "paper/res/e5a_scar_stats_s0.json",
+  "key": "S2_exposed_minus_twin/1/0",
+  "what": "lower end"
+ },
+ "VKxFaHi": {
+  "value": "1.2",
+  "source": "paper/res/e5a_scar_stats_s0.json",
+  "key": "S2_exposed_minus_twin/1/1",
+  "what": "upper end"
+ },
+ "VKbFaZ": {
+  "value": "57.8",
+  "source": "paper/res/e5a_scar_mech_s0.json",
+  "key": "stage1_0-0of16/end_truth_share",
+  "what": "mastered problems with this count of true answers in 16 after distillation (exposed copy): true-answer share after RL"
+ },
+ "VKnFaZ": {
+  "value": "12",
+  "source": "paper/res/e5a_scar_mech_s0.json",
+  "key": "stage1_0-0of16/rows",
+  "what": "problems in the bin"
+ },
+ "VKbFaL": {
+  "value": "83.3",
+  "source": "paper/res/e5a_scar_mech_s0.json",
+  "key": "stage1_1-3of16/end_truth_share",
+  "what": "mastered problems with this count of true answers in 16 after distillation (exposed copy): true-answer share after RL"
+ },
+ "VKnFaL": {
+  "value": "24",
+  "source": "paper/res/e5a_scar_mech_s0.json",
+  "key": "stage1_1-3of16/rows",
+  "what": "problems in the bin"
+ },
+ "VKbFaM": {
+  "value": "93.5",
+  "source": "paper/res/e5a_scar_mech_s0.json",
+  "key": "stage1_4-7of16/end_truth_share",
+  "what": "mastered problems with this count of true answers in 16 after distillation (exposed copy): true-answer share after RL"
+ },
+ "VKnFaM": {
+  "value": "28",
+  "source": "paper/res/e5a_scar_mech_s0.json",
+  "key": "stage1_4-7of16/rows",
+  "what": "problems in the bin"
+ },
+ "VKbFaH": {
+  "value": "96.9",
+  "source": "paper/res/e5a_scar_mech_s0.json",
+  "key": "stage1_8-16of16/end_truth_share",
+  "what": "mastered problems with this count of true answers in 16 after distillation (exposed copy): true-answer share after RL"
+ },
+ "VKnFaH": {
+  "value": "49",
+  "source": "paper/res/e5a_scar_mech_s0.json",
+  "key": "stage1_8-16of16/rows",
+  "what": "problems in the bin"
+ },
+ "VKxFb": {
+  "value": "\\textminus7.7",
+  "source": "paper/res/e5a_scar_stats_s1.json",
+  "key": "S2_exposed_minus_twin/0",
+  "what": "mastered problems: exposed minus twin, share of 16 samples that give the true answer"
+ },
+ "VKxFbLo": {
+  "value": "\\textminus13.5",
+  "source": "paper/res/e5a_scar_stats_s1.json",
+  "key": "S2_exposed_minus_twin/1/0",
+  "what": "lower end"
+ },
+ "VKxFbHi": {
+  "value": "\\textminus2.4",
+  "source": "paper/res/e5a_scar_stats_s1.json",
+  "key": "S2_exposed_minus_twin/1/1",
+  "what": "upper end"
+ },
+ "VKbFbZ": {
+  "value": "34.4",
+  "source": "paper/res/e5a_scar_mech_s1.json",
+  "key": "stage1_0-0of16/end_truth_share",
+  "what": "mastered problems with this count of true answers in 16 after distillation (exposed copy): true-answer share after RL"
+ },
+ "VKnFbZ": {
+  "value": "12",
+  "source": "paper/res/e5a_scar_mech_s1.json",
+  "key": "stage1_0-0of16/rows",
+  "what": "problems in the bin"
+ },
+ "VKbFbL": {
+  "value": "90.5",
+  "source": "paper/res/e5a_scar_mech_s1.json",
+  "key": "stage1_1-3of16/end_truth_share",
+  "what": "mastered problems with this count of true answers in 16 after distillation (exposed copy): true-answer share after RL"
+ },
+ "VKnFbL": {
+  "value": "19",
+  "source": "paper/res/e5a_scar_mech_s1.json",
+  "key": "stage1_1-3of16/rows",
+  "what": "problems in the bin"
+ },
+ "VKbFbM": {
+  "value": "92.2",
+  "source": "paper/res/e5a_scar_mech_s1.json",
+  "key": "stage1_4-7of16/end_truth_share",
+  "what": "mastered problems with this count of true answers in 16 after distillation (exposed copy): true-answer share after RL"
+ },
+ "VKnFbM": {
+  "value": "28",
+  "source": "paper/res/e5a_scar_mech_s1.json",
+  "key": "stage1_4-7of16/rows",
+  "what": "problems in the bin"
+ },
+ "VKbFbH": {
+  "value": "95.6",
+  "source": "paper/res/e5a_scar_mech_s1.json",
+  "key": "stage1_8-16of16/end_truth_share",
+  "what": "mastered problems with this count of true answers in 16 after distillation (exposed copy): true-answer share after RL"
+ },
+ "VKnFbH": {
+  "value": "54",
+  "source": "paper/res/e5a_scar_mech_s1.json",
+  "key": "stage1_8-16of16/rows",
+  "what": "problems in the bin"
+ },
+ "VKxMinMag": {
+  "value": "4.3",
+  "source": "paper/res/scar_s*.json, e5a_scar_stats_s*.json",
+  "key": "S2_exposed_minus_twin",
+  "what": "smallest exposed-minus-twin deficit over the five runs"
+ },
+ "VKxMaxMag": {
+  "value": "11.1",
+  "source": "paper/res/scar_s*.json, e5a_scar_stats_s*.json",
+  "key": "S2_exposed_minus_twin",
+  "what": "largest exposed-minus-twin deficit over the five runs"
+ },
+ "VKruns": {
+  "value": "six",
+  "source": "paper/res/scar_mech_*.json, e5a_scar_mech_*.json",
+  "key": "files",
+  "what": "runs with the mastered-problem statistic"
+ },
+ "VKxBelow": {
+  "value": "five",
+  "source": "paper/res/scar_s*.json, e5a_scar_stats_s*.json",
+  "key": "S2_exposed_minus_twin",
+  "what": "runs of five whose interval lies below zero"
+ },
+ "VKbZeroMin": {
+  "value": "32.3",
+  "source": "paper/res/scar_mech_*.json, e5a_scar_mech_*.json",
+  "key": "stage1_*",
+  "what": "smallest over the five runs"
+ },
+ "VKbZeroMax": {
+  "value": "57.8",
+  "source": "paper/res/scar_mech_*.json, e5a_scar_mech_*.json",
+  "key": "stage1_*",
+  "what": "largest over the five runs"
+ },
+ "VKbLowMin": {
+  "value": "68.2",
+  "source": "paper/res/scar_mech_*.json, e5a_scar_mech_*.json",
+  "key": "stage1_*",
+  "what": "smallest over the five runs"
+ },
+ "VKbLowMax": {
+  "value": "90.5",
+  "source": "paper/res/scar_mech_*.json, e5a_scar_mech_*.json",
+  "key": "stage1_*",
+  "what": "largest over the five runs"
+ },
+ "VKbHighMin": {
+  "value": "87.3",
+  "source": "paper/res/scar_mech_*.json, e5a_scar_mech_*.json",
+  "key": "stage1_*",
+  "what": "smallest over the five runs"
+ },
+ "VKbHighMax": {
+  "value": "99.1",
+  "source": "paper/res/scar_mech_*.json, e5a_scar_mech_*.json",
+  "key": "stage1_*",
+  "what": "largest over the five runs"
+ },
+ "VKbZeroLabMin": {
+  "value": "29.7",
+  "source": "paper/res/scar_mech_*.json, e5a_scar_mech_*.json",
+  "key": "stage1_*",
+  "what": "smallest over the five runs"
+ },
+ "VKbZeroLabMax": {
+  "value": "55.2",
+  "source": "paper/res/scar_mech_*.json, e5a_scar_mech_*.json",
+  "key": "stage1_*",
+  "what": "largest over the five runs"
+ },
+ "VKnZero": {
+  "value": "11 or 12",
+  "source": "paper/res/scar_mech_*.json",
+  "key": "stage1_0-0of16/rows",
+  "what": "mastered problems left at 0 of 16 by distillation, in each stage-1 model"
+ },
+ "VGteachAl": {
+  "value": "+20.4",
+  "source": "paper/res/ms_stats.json",
+  "key": "siblings/teach_alien/d",
+  "what": "alien labels: exposed minus twin on new versions after distillation then RL rewarding the file's labels"
+ },
+ "VGteachAlLo": {
+  "value": "12.8",
+  "source": "paper/res/ms_stats.json",
+  "key": "siblings/teach_alien/ci/0",
+  "what": "alien labels: exposed minus twin on new versions after distillation then RL rewarding the file's labels (lower end)"
+ },
+ "VGteachAlHi": {
+  "value": "28.1",
+  "source": "paper/res/ms_stats.json",
+  "key": "siblings/teach_alien/ci/1",
+  "what": "alien labels: exposed minus twin on new versions after distillation then RL rewarding the file's labels (upper end)"
+ },
+ "VGstageAl": {
+  "value": "+19.2",
+  "source": "paper/res/ms_stats.json",
+  "key": "siblings/stage1_alien/d",
+  "what": "the same after distillation alone"
+ },
+ "VGstageAlLo": {
+  "value": "11.4",
+  "source": "paper/res/ms_stats.json",
+  "key": "siblings/stage1_alien/ci/0",
+  "what": "the same after distillation alone (lower end)"
+ },
+ "VGstageAlHi": {
+  "value": "26.8",
+  "source": "paper/res/ms_stats.json",
+  "key": "siblings/stage1_alien/ci/1",
+  "what": "the same after distillation alone (upper end)"
+ },
+ "VGrlAloneAl": {
+  "value": "+5.3",
+  "source": "paper/res/ms_stats.json",
+  "key": "siblings/rl_alone_alien/d",
+  "what": "the same after RL alone on the file's labels"
+ },
+ "VGrlAloneAlLo": {
+  "value": "1.1",
+  "source": "paper/res/ms_stats.json",
+  "key": "siblings/rl_alone_alien/ci/0",
+  "what": "the same after RL alone on the file's labels (lower end)"
+ },
+ "VGrlAloneAlHi": {
+  "value": "9.7",
+  "source": "paper/res/ms_stats.json",
+  "key": "siblings/rl_alone_alien/ci/1",
+  "what": "the same after RL alone on the file's labels (upper end)"
+ },
+ "VGteachMinusRl": {
+  "value": "+15.1",
+  "source": "paper/res/ms_stats.json",
+  "key": "siblings/teach_minus_rl_alone_alien/d",
+  "what": "distillation-then-RL minus RL alone"
+ },
+ "VGteachMinusRlLo": {
+  "value": "6.9",
+  "source": "paper/res/ms_stats.json",
+  "key": "siblings/teach_minus_rl_alone_alien/ci/0",
+  "what": "distillation-then-RL minus RL alone (lower end)"
+ },
+ "VGteachMinusRlHi": {
+  "value": "24.1",
+  "source": "paper/res/ms_stats.json",
+  "key": "siblings/teach_minus_rl_alone_alien/ci/1",
+  "what": "distillation-then-RL minus RL alone (upper end)"
+ },
+ "VGcert": {
+  "value": "+6.1",
+  "source": "paper/res/ms_stats.json",
+  "key": "claims/teach_alien/certainty_change_exposed_minus_twin/d",
+  "what": "alien wrong labels on training problems: change in the share given in at least 15 of 16 samples, exposed minus twin"
+ },
+ "VGcertLo": {
+  "value": "4.7",
+  "source": "paper/res/ms_stats.json",
+  "key": "claims/teach_alien/certainty_change_exposed_minus_twin/ci/0",
+  "what": "alien wrong labels on training problems: change in the share given in at least 15 of 16 samples, exposed minus twin (lower end)"
+ },
+ "VGcertHi": {
+  "value": "7.6",
+  "source": "paper/res/ms_stats.json",
+  "key": "claims/teach_alien/certainty_change_exposed_minus_twin/ci/1",
+  "what": "alien wrong labels on training problems: change in the share given in at least 15 of 16 samples, exposed minus twin (upper end)"
+ },
+ "VGalienRows": {
+  "value": "1,217",
+  "source": "paper/res/ms_stats.json",
+  "key": "claims/teach_alien/rows",
+  "what": "alien wrong labels on training problems"
+ },
+ "VGalienSibs": {
+  "value": "265",
+  "source": "paper/res/ms_stats.json",
+  "key": "siblings/teach_alien/n",
+  "what": "new versions of alien-label problems"
+ },
+ "VMbudFour": {
+  "value": "\\textminus11.6",
+  "source": "paper/res/e10_budget_s1.json",
+  "key": "450/exposed_minus_twin/0",
+  "what": "seed 1, 450 RL steps: exposed minus twin on the 2,124 problems"
+ },
+ "VMbudFourLo": {
+  "value": "\\textminus14.0",
+  "source": "paper/res/e10_budget_s1.json",
+  "key": "450/exposed_minus_twin/1",
+  "what": "seed 1, 450 RL steps: exposed minus twin on the 2,124 problems (lower end)"
+ },
+ "VMbudFourHi": {
+  "value": "\\textminus9.0",
+  "source": "paper/res/e10_budget_s1.json",
+  "key": "450/exposed_minus_twin/2",
+  "what": "seed 1, 450 RL steps: exposed minus twin on the 2,124 problems (upper end)"
+ },
+ "VMbudNine": {
+  "value": "\\textminus8.2",
+  "source": "paper/res/e10_budget_s1.json",
+  "key": "900/exposed_minus_twin/0",
+  "what": "seed 1, 900 RL steps: exposed minus twin on the 2,124 problems"
+ },
+ "VMbudNineLo": {
+  "value": "\\textminus10.6",
+  "source": "paper/res/e10_budget_s1.json",
+  "key": "900/exposed_minus_twin/1",
+  "what": "seed 1, 900 RL steps: exposed minus twin on the 2,124 problems (lower end)"
+ },
+ "VMbudNineHi": {
+  "value": "\\textminus5.8",
+  "source": "paper/res/e10_budget_s1.json",
+  "key": "900/exposed_minus_twin/2",
+  "what": "seed 1, 900 RL steps: exposed minus twin on the 2,124 problems (upper end)"
+ },
+ "VMbudNineExp": {
+  "value": "65.3",
+  "source": "paper/res/e10_budget_s1.json",
+  "key": "900/acc_exposed",
+  "what": "seed 1, 900 steps: exposed copy, problems solved"
+ },
+ "VMbudNineTwin": {
+  "value": "73.5",
+  "source": "paper/res/e10_budget_s1.json",
+  "key": "900/acc_twin",
+  "what": "seed 1, 900 steps: twin, problems solved"
+ },
+ "VMrlExpNeverMinMag": {
+  "value": "17.9",
+  "source": "paper/res/e10_inherit_s{0,1,2}.json",
+  "key": "after_true_key_rl/exposed_minus_never_imitated",
+  "what": "smallest deficit of the exposed student to never-imitated RL, three seeds"
+ },
+ "VMrlExpNeverMaxMag": {
+  "value": "20.6",
+  "source": "paper/res/e10_inherit_s{0,1,2}.json",
+  "key": "after_true_key_rl/exposed_minus_never_imitated",
+  "what": "largest deficit of the exposed student to never-imitated RL, three seeds"
+ },
+ "VWblockThreeMag": {
+  "value": "8.2",
+  "source": "wild/e7/e1style_verified.json",
+  "key": "B4_twin/all/reachable/0",
+  "what": "draw 3: truth gained on reachable wrong keys, file-trained checkpoints minus DeepMath (magnitude)"
+ },
+ "VWblockTwoMag": {
+  "value": "11.5",
+  "source": "wild/e1/e1_results_verified.json",
+  "key": "B4_twin/all/reachable/0",
+  "what": "draw 2: truth gained on reachable wrong keys, file-trained checkpoints minus DeepMath (magnitude)"
+ },
+ "VWblockTwoJustMag": {
+  "value": "10.6",
+  "source": "wild/e6out/e6_results.json",
+  "key": "E6D_B4_justrl_twin/all/reachable/0",
+  "what": "draw 2: truth gained on reachable wrong keys, file-trained checkpoints minus JustRL (magnitude)"
+ },
+ "VWblockTwoBroMag": {
+  "value": "24.6",
+  "source": "wild/e6out/e6_results.json",
+  "key": "B4_deepmath_twin_brorl_only/all/reachable/0",
+  "what": "draw 2: the same for BroRL alone, minus DeepMath (magnitude)"
+ },
+ "VMrlDZeroMag": {
+  "value": "12.9",
+  "source": "paper/res/e10_inherit_s0.json",
+  "key": "after_true_key_rl/exposed_minus_twin/0",
+  "what": "seed 0: exposed minus twin after RL (magnitude)"
+ },
+ "VMrlDOneMag": {
+  "value": "11.6",
+  "source": "paper/res/e10_inherit_s1.json",
+  "key": "after_true_key_rl/exposed_minus_twin/0",
+  "what": "seed 1: exposed minus twin after RL (magnitude)"
+ },
+ "VMrlDTwoMag": {
+  "value": "12.6",
+  "source": "paper/res/e10_inherit_s2.json",
+  "key": "after_true_key_rl/exposed_minus_twin/0",
+  "what": "seed 2: exposed minus twin after RL (magnitude)"
+ },
+ "VMbudFourMag": {
+  "value": "11.6",
+  "source": "paper/res/e10_budget_s1.json",
+  "key": "450/exposed_minus_twin/0",
+  "what": "seed 1, 450 RL steps: exposed minus twin on the 2,124 problems (magnitude)"
+ },
+ "VMbudNineMag": {
+  "value": "8.2",
+  "source": "paper/res/e10_budget_s1.json",
+  "key": "900/exposed_minus_twin/0",
+  "what": "seed 1, 900 RL steps: exposed minus twin on the 2,124 problems (magnitude)"
+ },
+ "VWblockThreeAlien": {
+  "value": "\\textminus3.4",
+  "source": "wild/e7/e1style_verified.json",
+  "key": "B4_twin/all/alien/0",
+  "what": "draw 3: the blocked-correction contrast on alien wrong keys, three file-trained checkpoints minus DeepMath"
+ },
+ "VWblockThreeAlienLo": {
+  "value": "\\textminus5.1",
+  "source": "wild/e7/e1style_verified.json",
+  "key": "B4_twin/all/alien/1",
+  "what": "draw 3: the blocked-correction contrast on alien wrong keys, three file-trained checkpoints minus DeepMath (lower end)"
+ },
+ "VWblockThreeAlienHi": {
+  "value": "\\textminus1.5",
+  "source": "wild/e7/e1style_verified.json",
+  "key": "B4_twin/all/alien/2",
+  "what": "draw 3: the blocked-correction contrast on alien wrong keys, three file-trained checkpoints minus DeepMath (upper end)"
+ },
+ "VWblockThreeSplit": {
+  "value": "\\textminus4.8",
+  "source": "wild/e7/e1style_verified.json",
+  "key": "B4_twin/all/reach_minus_alien/0",
+  "what": "draw 3: the contrast on reachable keys minus the contrast on alien keys"
+ },
+ "VWblockThreeSplitLo": {
+  "value": "\\textminus7.9",
+  "source": "wild/e7/e1style_verified.json",
+  "key": "B4_twin/all/reach_minus_alien/1",
+  "what": "draw 3: the contrast on reachable keys minus the contrast on alien keys (lower end)"
+ },
+ "VWblockThreeSplitHi": {
+  "value": "\\textminus1.8",
+  "source": "wild/e7/e1style_verified.json",
+  "key": "B4_twin/all/reach_minus_alien/2",
+  "what": "draw 3: the contrast on reachable keys minus the contrast on alien keys (upper end)"
+ },
+ "VWdrawThreeAlienN": {
+  "value": "301",
+  "source": "wild/e7/e1style_verified.json",
+  "key": "n/alien",
+  "what": "draw 3: alien verified wrong keys in the blocked-correction contrast"
+ },
+ "VWdrawOneJudged": {
+  "value": "274",
+  "source": "wild/e9/e9_verify_summary.json",
+  "key": "judged_new + kept_from_13dec",
+  "what": "draw 1: keys judged"
+ },
+ "VWdrawOneAmb": {
+  "value": "59",
+  "source": "wild/e9/e9_verify_summary.json",
+  "key": "by_band/*/AMBIGUOUS",
+  "what": "draw 1: keys judged ambiguous"
+ },
+ "VWdrawOneRight": {
+  "value": "30",
+  "source": "wild/e9/e9_verify_summary.json",
+  "key": "by_band/*/RIGHT",
+  "what": "draw 1: keys judged right"
+ },
+ "VWdrawOneRepeats": {
+  "value": "24",
+  "source": "wild/e9/e9_verify_summary.json",
+  "key": "repeats",
+  "what": "draw 1: keys judged twice"
+ },
+ "VWdrawOneRepeatAgree": {
+  "value": "24",
+  "source": "wild/e9/e9_verify_summary.json",
+  "key": "repeat_agreement_wrong_vs_not",
+  "what": "draw 1: repeats with the same wrong / not-wrong verdict"
+ },
+ "VWdrawTwoKeys": {
+  "value": "635",
+  "source": "wild/e1/verify/verify_summary.json",
+  "key": "keys",
+  "what": "draw 2: keys judged"
+ },
+ "VWdrawTwoAmb": {
+  "value": "92",
+  "source": "wild/e1/verify/verify_summary.json",
+  "key": "by_stratum/*/AMBIGUOUS",
+  "what": "draw 2: keys judged ambiguous"
+ },
+ "VWdrawTwoRight": {
+  "value": "50",
+  "source": "wild/e1/verify/verify_summary.json",
+  "key": "by_stratum/*/RIGHT",
+  "what": "draw 2: keys judged right"
+ },
+ "VWdrawTwoRepeats": {
+  "value": "60",
+  "source": "wild/e1/verify/verify_summary.json",
+  "key": "agreement/repeats",
+  "what": "draw 2: keys judged twice"
+ },
+ "VWdrawTwoRepeatAgree": {
+  "value": "59",
+  "source": "wild/e1/verify/verify_summary.json",
+  "key": "agreement/agree_wrong_vs_not",
+  "what": "draw 2: repeats with the same wrong / not-wrong verdict"
+ },
+ "VWneverMaxAbs": {
+  "value": "0.1",
+  "source": "wild/e7/e7_results.json",
+  "key": "dose/0_of_16_and_0_of_128/{dsr,prorl1,prorl2,brorl}/0",
+  "what": "draw 3: largest |difference| in wrong-key share to DeepMath over the four file-trained checkpoints, never-given keys"
+ },
+ "VWneverMaxEnd": {
+  "value": "0.6",
+  "source": "wild/e7/e7_results.json",
+  "key": "dose/0_of_16_and_0_of_128/*/1,2",
+  "what": "draw 3: the same intervals all lie within this many points of zero (rounded up)"
+ },
+ "VWsampledN": {
+  "value": "156",
+  "source": "wild/e7/e7_results.json",
+  "key": "n/S_sampled",
+  "what": "draw 3: verified wrong keys the starting model gives at least once in 16, option letters scored as options"
+ },
+ "VKexpLa": {
+  "value": "84.5",
+  "source": "paper/res/scar_mech_s0.json",
+  "key": "exposed_truth_share",
+  "what": "mastered problems, exposed copy, true-answer share of 16 after RL: LoRA, 450 steps, seed 0"
+ },
+ "VKtwinLa": {
+  "value": "95.1",
+  "source": "paper/res/scar_mech_s0.json",
+  "key": "twin_truth_share",
+  "what": "mastered problems, twin: LoRA, 450 steps, seed 0"
+ },
+ "VKdLa": {
+  "value": "\\textminus12.7",
+  "source": "paper/res/scar_mech_s0.json",
+  "key": "S1p_exposed_minus_redraw/0",
+  "what": "exposed minus the untrained student asked again: LoRA, 450 steps, seed 0"
+ },
+ "VKdLaLo": {
+  "value": "\\textminus18.6",
+  "source": "paper/res/scar_mech_s0.json",
+  "key": "S1p_exposed_minus_redraw/1/0",
+  "what": "lower end"
+ },
+ "VKdLaHi": {
+  "value": "\\textminus7.0",
+  "source": "paper/res/scar_mech_s0.json",
+  "key": "S1p_exposed_minus_redraw/1/1",
+  "what": "upper end"
+ },
+ "VKtLa": {
+  "value": "\\textminus2.1",
+  "source": "paper/res/scar_mech_s0.json",
+  "key": "twin_minus_redraw/0",
+  "what": "twin minus the untrained student asked again: LoRA, 450 steps, seed 0"
+ },
+ "VKtLaLo": {
+  "value": "\\textminus4.8",
+  "source": "paper/res/scar_mech_s0.json",
+  "key": "twin_minus_redraw/1/0",
+  "what": "lower end"
+ },
+ "VKtLaHi": {
+  "value": "0.0",
+  "source": "paper/res/scar_mech_s0.json",
+  "key": "twin_minus_redraw/1/1",
+  "what": "upper end"
+ },
+ "VKexpLb": {
+  "value": "84.6",
+  "source": "paper/res/scar_mech_s1.json",
+  "key": "exposed_truth_share",
+  "what": "mastered problems, exposed copy, true-answer share of 16 after RL: LoRA, 450 steps, seed 1"
+ },
+ "VKtwinLb": {
+  "value": "94.0",
+  "source": "paper/res/scar_mech_s1.json",
+  "key": "twin_truth_share",
+  "what": "mastered problems, twin: LoRA, 450 steps, seed 1"
+ },
+ "VKdLb": {
+  "value": "\\textminus12.6",
+  "source": "paper/res/scar_mech_s1.json",
+  "key": "S1p_exposed_minus_redraw/0",
+  "what": "exposed minus the untrained student asked again: LoRA, 450 steps, seed 1"
+ },
+ "VKdLbLo": {
+  "value": "\\textminus18.4",
+  "source": "paper/res/scar_mech_s1.json",
+  "key": "S1p_exposed_minus_redraw/1/0",
+  "what": "lower end"
+ },
+ "VKdLbHi": {
+  "value": "\\textminus7.6",
+  "source": "paper/res/scar_mech_s1.json",
+  "key": "S1p_exposed_minus_redraw/1/1",
+  "what": "upper end"
+ },
+ "VKtLb": {
+  "value": "\\textminus3.2",
+  "source": "paper/res/scar_mech_s1.json",
+  "key": "twin_minus_redraw/0",
+  "what": "twin minus the untrained student asked again: LoRA, 450 steps, seed 1"
+ },
+ "VKtLbLo": {
+  "value": "\\textminus5.8",
+  "source": "paper/res/scar_mech_s1.json",
+  "key": "twin_minus_redraw/1/0",
+  "what": "lower end"
+ },
+ "VKtLbHi": {
+  "value": "\\textminus0.9",
+  "source": "paper/res/scar_mech_s1.json",
+  "key": "twin_minus_redraw/1/1",
+  "what": "upper end"
+ },
+ "VKexpLd": {
+  "value": "84.5",
+  "source": "paper/res/scar_mech_s2.json",
+  "key": "exposed_truth_share",
+  "what": "mastered problems, exposed copy, true-answer share of 16 after RL: LoRA, 450 steps, seed 2"
+ },
+ "VKtwinLd": {
+  "value": "95.5",
+  "source": "paper/res/scar_mech_s2.json",
+  "key": "twin_truth_share",
+  "what": "mastered problems, twin: LoRA, 450 steps, seed 2"
+ },
+ "VKdLd": {
+  "value": "\\textminus12.7",
+  "source": "paper/res/scar_mech_s2.json",
+  "key": "S1p_exposed_minus_redraw/0",
+  "what": "exposed minus the untrained student asked again: LoRA, 450 steps, seed 2"
+ },
+ "VKdLdLo": {
+  "value": "\\textminus18.2",
+  "source": "paper/res/scar_mech_s2.json",
+  "key": "S1p_exposed_minus_redraw/1/0",
+  "what": "lower end"
+ },
+ "VKdLdHi": {
+  "value": "\\textminus7.6",
+  "source": "paper/res/scar_mech_s2.json",
+  "key": "S1p_exposed_minus_redraw/1/1",
+  "what": "upper end"
+ },
+ "VKtLd": {
+  "value": "\\textminus1.7",
+  "source": "paper/res/scar_mech_s2.json",
+  "key": "twin_minus_redraw/0",
+  "what": "twin minus the untrained student asked again: LoRA, 450 steps, seed 2"
+ },
+ "VKtLdLo": {
+  "value": "\\textminus4.8",
+  "source": "paper/res/scar_mech_s2.json",
+  "key": "twin_minus_redraw/1/0",
+  "what": "lower end"
+ },
+ "VKtLdHi": {
+  "value": "0.9",
+  "source": "paper/res/scar_mech_s2.json",
+  "key": "twin_minus_redraw/1/1",
+  "what": "upper end"
+ },
+ "VKexpLc": {
+  "value": "90.1",
+  "source": "paper/res/scar_mech_s1_900.json",
+  "key": "exposed_truth_share",
+  "what": "mastered problems, exposed copy, true-answer share of 16 after RL: LoRA, 900 steps, seed 1"
+ },
+ "VKtwinLc": {
+  "value": "95.5",
+  "source": "paper/res/scar_mech_s1_900.json",
+  "key": "twin_truth_share",
+  "what": "mastered problems, twin: LoRA, 900 steps, seed 1"
+ },
+ "VKdLc": {
+  "value": "\\textminus7.1",
+  "source": "paper/res/scar_mech_s1_900.json",
+  "key": "S1p_exposed_minus_redraw/0",
+  "what": "exposed minus the untrained student asked again: LoRA, 900 steps, seed 1"
+ },
+ "VKdLcLo": {
+  "value": "\\textminus11.7",
+  "source": "paper/res/scar_mech_s1_900.json",
+  "key": "S1p_exposed_minus_redraw/1/0",
+  "what": "lower end"
+ },
+ "VKdLcHi": {
+  "value": "\\textminus2.9",
+  "source": "paper/res/scar_mech_s1_900.json",
+  "key": "S1p_exposed_minus_redraw/1/1",
+  "what": "upper end"
+ },
+ "VKtLc": {
+  "value": "\\textminus1.7",
+  "source": "paper/res/scar_mech_s1_900.json",
+  "key": "twin_minus_redraw/0",
+  "what": "twin minus the untrained student asked again: LoRA, 900 steps, seed 1"
+ },
+ "VKtLcLo": {
+  "value": "\\textminus4.6",
+  "source": "paper/res/scar_mech_s1_900.json",
+  "key": "twin_minus_redraw/1/0",
+  "what": "lower end"
+ },
+ "VKtLcHi": {
+  "value": "0.7",
+  "source": "paper/res/scar_mech_s1_900.json",
+  "key": "twin_minus_redraw/1/1",
+  "what": "upper end"
+ },
+ "VKexpFa": {
+  "value": "89.0",
+  "source": "paper/res/e5a_scar_mech_s0.json",
+  "key": "exposed_truth_share",
+  "what": "mastered problems, exposed copy, true-answer share of 16 after RL: every weight, 450 steps, seed 0"
+ },
+ "VKtwinFa": {
+  "value": "93.3",
+  "source": "paper/res/e5a_scar_mech_s0.json",
+  "key": "twin_truth_share",
+  "what": "mastered problems, twin: every weight, 450 steps, seed 0"
+ },
+ "VKdFa": {
+  "value": "\\textminus8.1",
+  "source": "paper/res/e5a_scar_mech_s0.json",
+  "key": "S1p_exposed_minus_redraw/0",
+  "what": "exposed minus the untrained student asked again: every weight, 450 steps, seed 0"
+ },
+ "VKdFaLo": {
+  "value": "\\textminus13.1",
+  "source": "paper/res/e5a_scar_mech_s0.json",
+  "key": "S1p_exposed_minus_redraw/1/0",
+  "what": "lower end"
+ },
+ "VKdFaHi": {
+  "value": "\\textminus3.5",
+  "source": "paper/res/e5a_scar_mech_s0.json",
+  "key": "S1p_exposed_minus_redraw/1/1",
+  "what": "upper end"
+ },
+ "VKtFa": {
+  "value": "\\textminus3.9",
+  "source": "paper/res/e5a_scar_mech_s0.json",
+  "key": "twin_minus_redraw/0",
+  "what": "twin minus the untrained student asked again: every weight, 450 steps, seed 0"
+ },
+ "VKtFaLo": {
+  "value": "\\textminus7.6",
+  "source": "paper/res/e5a_scar_mech_s0.json",
+  "key": "twin_minus_redraw/1/0",
+  "what": "lower end"
+ },
+ "VKtFaHi": {
+  "value": "\\textminus0.7",
+  "source": "paper/res/e5a_scar_mech_s0.json",
+  "key": "twin_minus_redraw/1/1",
+  "what": "upper end"
+ },
+ "VKexpFb": {
+  "value": "87.4",
+  "source": "paper/res/e5a_scar_mech_s1.json",
+  "key": "exposed_truth_share",
+  "what": "mastered problems, exposed copy, true-answer share of 16 after RL: every weight, 450 steps, seed 1"
+ },
+ "VKtwinFb": {
+  "value": "95.1",
+  "source": "paper/res/e5a_scar_mech_s1.json",
+  "key": "twin_truth_share",
+  "what": "mastered problems, twin: every weight, 450 steps, seed 1"
+ },
+ "VKdFb": {
+  "value": "\\textminus9.8",
+  "source": "paper/res/e5a_scar_mech_s1.json",
+  "key": "S1p_exposed_minus_redraw/0",
+  "what": "exposed minus the untrained student asked again: every weight, 450 steps, seed 1"
+ },
+ "VKdFbLo": {
+  "value": "\\textminus15.0",
+  "source": "paper/res/e5a_scar_mech_s1.json",
+  "key": "S1p_exposed_minus_redraw/1/0",
+  "what": "lower end"
+ },
+ "VKdFbHi": {
+  "value": "\\textminus5.0",
+  "source": "paper/res/e5a_scar_mech_s1.json",
+  "key": "S1p_exposed_minus_redraw/1/1",
+  "what": "upper end"
+ },
+ "VKtFb": {
+  "value": "\\textminus2.0",
+  "source": "paper/res/e5a_scar_mech_s1.json",
+  "key": "twin_minus_redraw/0",
+  "what": "twin minus the untrained student asked again: every weight, 450 steps, seed 1"
+ },
+ "VKtFbLo": {
+  "value": "\\textminus4.8",
+  "source": "paper/res/e5a_scar_mech_s1.json",
+  "key": "twin_minus_redraw/1/0",
+  "what": "lower end"
+ },
+ "VKtFbHi": {
+  "value": "0.2",
+  "source": "paper/res/e5a_scar_mech_s1.json",
+  "key": "twin_minus_redraw/1/1",
+  "what": "upper end"
+ },
+ "VKuntrained": {
+  "value": "97.2",
+  "source": "paper/res/scar_mech_s0.json",
+  "key": "untrained_redraw_truth_share",
+  "what": "mastered problems: the untrained student asked again, true-answer share of 16"
+ },
+ "VKn": {
+  "value": "113",
+  "source": "paper/res/scar_mech_s0.json",
+  "key": "rows",
+  "what": "problems the untrained student solved in 16 of 16 samples and whose wrong demonstration it never gave"
+ },
+ "VKexpMin": {
+  "value": "84.5",
+  "source": "paper/res/scar_mech_*.json, e5a_scar_mech_*.json",
+  "key": "five runs",
+  "what": "range over the five runs of the mastered-problem statistic"
+ },
+ "VKexpMax": {
+  "value": "90.1",
+  "source": "paper/res/scar_mech_*.json, e5a_scar_mech_*.json",
+  "key": "five runs",
+  "what": "range over the five runs of the mastered-problem statistic"
+ },
+ "VKtwinMin": {
+  "value": "93.3",
+  "source": "paper/res/scar_mech_*.json, e5a_scar_mech_*.json",
+  "key": "five runs",
+  "what": "range over the five runs of the mastered-problem statistic"
+ },
+ "VKtwinMax": {
+  "value": "95.5",
+  "source": "paper/res/scar_mech_*.json, e5a_scar_mech_*.json",
+  "key": "five runs",
+  "what": "range over the five runs of the mastered-problem statistic"
+ },
+ "VKdefMin": {
+  "value": "7.1",
+  "source": "paper/res/scar_mech_*.json, e5a_scar_mech_*.json",
+  "key": "five runs",
+  "what": "range over the five runs of the mastered-problem statistic"
+ },
+ "VKdefMax": {
+  "value": "12.7",
+  "source": "paper/res/scar_mech_*.json, e5a_scar_mech_*.json",
+  "key": "five runs",
+  "what": "range over the five runs of the mastered-problem statistic"
+ },
+ "VKtwinDefMin": {
+  "value": "1.7",
+  "source": "paper/res/scar_mech_*.json, e5a_scar_mech_*.json",
+  "key": "five runs",
+  "what": "range over the five runs of the mastered-problem statistic"
+ },
+ "VKtwinDefMax": {
+  "value": "3.9",
+  "source": "paper/res/scar_mech_*.json, e5a_scar_mech_*.json",
+  "key": "five runs",
+  "what": "range over the five runs of the mastered-problem statistic"
+ },
+ "VKmonHit": {
+  "value": "63",
+  "source": "paper/res/e5a_summary.json",
+  "key": "monroe_104906/s0,s1",
+  "what": "problem 104906: RL rollouts that give the teacher's answer 160, two runs with RL on every weight"
+ },
+ "VKmonAll": {
+  "value": "64",
+  "source": "paper/res/e5a_summary.json",
+  "key": "monroe_104906",
+  "what": "its RL rollouts in the two runs (4 visits x 8 rollouts each)"
+ },
+ "VQstart": {
+  "value": "43",
+  "source": "paper/res/e10_mixed_groups.json",
+  "key": "mean_over_seeds/1-10",
+  "what": "groups per step with rewarded and unrewarded rollouts, of 64, mean of three seeds, steps 1-10"
+ },
+ "VQmid": {
+  "value": "22",
+  "source": "paper/res/e10_mixed_groups.json",
+  "key": "mean_over_seeds/141-150",
+  "what": "groups per step with rewarded and unrewarded rollouts, of 64, mean of three seeds, steps 141-150"
+ },
+ "VQend": {
+  "value": "18",
+  "source": "paper/res/e10_mixed_groups.json",
+  "key": "mean_over_seeds/441-450",
+  "what": "groups per step with rewarded and unrewarded rollouts, of 64, mean of three seeds, steps 441-450"
+ },
+ "VQrewStart": {
+  "value": "0.63",
+  "source": "paper/res/e10_mixed_groups.json",
+  "key": "mean_over_seeds/reward_1-10",
+  "what": "mean training reward, steps 1-10"
+ },
+ "VQrewEnd": {
+  "value": "0.85",
+  "source": "paper/res/e10_mixed_groups.json",
+  "key": "mean_over_seeds/reward_441-450",
+  "what": "mean training reward, steps 441-450"
+ },
+ "VWbroRareStr": {
+  "value": "+1.6",
+  "source": "wild/e6out/e6_results.json",
+  "key": "E6B_brorl_minus_prorl2_alien/lo/0",
+  "what": "second sample: BroRL minus ProRL v2, wrong-key share, keys the start gives 0 times in 16 and 1-7 times in 128"
+ },
+ "VWbroRareStrLo": {
+  "value": "0.3",
+  "source": "wild/e6out/e6_results.json",
+  "key": "E6B_brorl_minus_prorl2_alien/lo/1",
+  "what": "second sample: BroRL minus ProRL v2, wrong-key share, keys the start gives 0 times in 16 and 1-7 times in 128 (lower end)"
+ },
+ "VWbroRareStrHi": {
+  "value": "3.4",
+  "source": "wild/e6out/e6_results.json",
+  "key": "E6B_brorl_minus_prorl2_alien/lo/2",
+  "what": "second sample: BroRL minus ProRL v2, wrong-key share, keys the start gives 0 times in 16 and 1-7 times in 128 (upper end)"
+ },
+ "VWbroNeverStr": {
+  "value": "+0.6",
+  "source": "wild/e6out/e6_results.json",
+  "key": "E6B_brorl_minus_prorl2_alien/z/0",
+  "what": "the same on keys it gives 0 times in 128"
+ },
+ "VWbroNeverStrLo": {
+  "value": "\\textminus0.3",
+  "source": "wild/e6out/e6_results.json",
+  "key": "E6B_brorl_minus_prorl2_alien/z/1",
+  "what": "the same on keys it gives 0 times in 128 (lower end)"
+ },
+ "VWbroNeverStrHi": {
+  "value": "1.9",
+  "source": "wild/e6out/e6_results.json",
+  "key": "E6B_brorl_minus_prorl2_alien/z/2",
+  "what": "the same on keys it gives 0 times in 128 (upper end)"
+ },
+ "VWbroRareStrN": {
+  "value": "133",
+  "source": "wild/e6out/e6_results.json",
+  "key": "E6B_brorl_minus_prorl2_alien/lo/3",
+  "what": "keys in the 1-7 of 128 band"
+ },
+ "VWbroNeverStrN": {
+  "value": "136",
+  "source": "wild/e6out/e6_results.json",
+  "key": "E6B_brorl_minus_prorl2_alien/z/3",
+  "what": "keys in the 0 of 128 band"
+ },
+ "VWrepeatsAll": {
+  "value": "144",
+  "source": "wild/e9, wild/e1/verify, wild/e7",
+  "key": "repeats",
+  "what": "keys judged twice, three draws"
+ },
+ "VWrepeatAgreeAll": {
+  "value": "142",
+  "source": "wild/e9, wild/e1/verify, wild/e7",
+  "key": "repeat agreement",
+  "what": "keys judged twice with the same wrong / not-wrong verdict, three draws"
+ }
+}

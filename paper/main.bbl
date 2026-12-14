@@ -1,25 +1,9 @@
-\begin{thebibliography}{51}
+\begin{thebibliography}{50}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
   \providecommand{\doi}[1]{doi: #1}\else
   \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
-
-\bibitem[Ahmadian et~al.(2024)Ahmadian, Cremer, Gall{\'e}, Fadaee, Kreutzer,
-  Pietquin, {\"U}st{\"u}n, and Hooker]{ahmadian2024back}
-Ahmadian, A., Cremer, C., Gall{\'e}, M., Fadaee, M., Kreutzer, J., Pietquin,
-  O., {\"U}st{\"u}n, A., and Hooker, S.
-\newblock Back to basics: Revisiting {REINFORCE}-style optimization for
-  learning from human feedback in {LLMs}.
-\newblock In \emph{Proceedings of the 62nd Annual Meeting of the Association
-  for Computational Linguistics}, 2024.
-
-\bibitem[Arazo et~al.(2020)Arazo, Ortego, Albert, O'Connor, and
-  McGuinness]{arazo2020pseudo}
-Arazo, E., Ortego, D., Albert, P., O'Connor, N.~E., and McGuinness, K.
-\newblock Pseudo-labeling and confirmation bias in deep semi-supervised
-  learning.
-\newblock In \emph{International Joint Conference on Neural Networks}, 2020.
 
 \bibitem[Arpit et~al.(2017)Arpit, Jastrzebski, Ballas, Krueger, Bengio, Kanwal,
   Maharaj, Fischer, Courville, Bengio, and Lacoste-Julien]{arpit2017closer}
@@ -47,25 +31,28 @@ Burns, C., Izmailov, P., Kirchner, J.~H., Baker, B., Gao, L., Aschenbrenner,
   Learning}, volume 235 of \emph{Proceedings of Machine Learning Research},
   pp.\  4971--5012, 2024.
 
-\bibitem[Cai et~al.(2025)Cai, Wang, Liu, Liu, Niu, and Sugiyama]{cai2025noisy}
-Cai, X.-Q., Wang, W., Liu, F., Liu, T., Niu, G., and Sugiyama, M.
-\newblock Reinforcement learning with verifiable yet noisy rewards under
-  imperfect verifiers.
-\newblock \emph{arXiv preprint arXiv:2510.00915}, 2025.
-
 \bibitem[Charikar et~al.(2024)Charikar, Pabbaraju, and
   Shiragur]{charikar2024quantifying}
 Charikar, M., Pabbaraju, C., and Shiragur, K.
 \newblock Quantifying the gain in weak-to-strong generalization.
 \newblock In \emph{Advances in Neural Information Processing Systems}, 2024.
 
-\bibitem[Cloud et~al.(2025)Cloud, Le, Chua, Betley, Sztyber-Betley, Hilton,
-  Marks, and Evans]{cloud2025subliminal}
-Cloud, A., Le, M., Chua, J., Betley, J., Sztyber-Betley, A., Hilton, J., Marks,
-  S., and Evans, O.
-\newblock Subliminal learning: Language models transmit behavioral traits via
-  hidden signals in data.
-\newblock \emph{arXiv preprint arXiv:2507.14805}, 2025.
+\bibitem[Chung et~al.(2021)Chung, Thomas, Machado, and
+  Le~Roux]{chung2021beyond}
+Chung, W., Thomas, V., Machado, M.~C., and Le~Roux, N.
+\newblock Beyond variance reduction: Understanding the true impact of baselines
+  on policy optimization.
+\newblock In \emph{Proceedings of the 38th International Conference on Machine
+  Learning}, pp.\  1999--2009, 2021.
+
+\bibitem[Cloud et~al.(2026)Cloud, Le, Chua, Betley, Sztyber-Betley, Mindermann,
+  Hilton, Marks, and Evans]{cloud2025subliminal}
+Cloud, A., Le, M., Chua, J., Betley, J., Sztyber-Betley, A., Mindermann, S.,
+  Hilton, J., Marks, S., and Evans, O.
+\newblock Language models transmit behavioural traits through hidden signals in
+  data.
+\newblock \emph{Nature}, 652\penalty0 (8110):\penalty0 615--621, 2026.
+\newblock \doi{10.1038/s41586-026-10319-8}.
 
 \bibitem[{DeepSeek-AI}(2025)]{guo2025deepseekr1}
 {DeepSeek-AI}.
@@ -86,15 +73,6 @@ Grattafiori, A. et~al.
 \newblock The {Llama 3} herd of models.
 \newblock \emph{arXiv preprint arXiv:2407.21783}, 2024.
 
-\bibitem[Gulcehre et~al.(2023)Gulcehre, Paine, Srinivasan, Konyushkova, Weerts,
-  Sharma, Siddhant, Ahern, Wang, Gu, Macherey, Doucet, Firat, and
-  de~Freitas]{gulcehre2023reinforced}
-Gulcehre, C., Paine, T.~L., Srinivasan, S., Konyushkova, K., Weerts, L.,
-  Sharma, A., Siddhant, A., Ahern, A., Wang, M., Gu, C., Macherey, W., Doucet,
-  A., Firat, O., and de~Freitas, N.
-\newblock Reinforced self-training ({ReST}) for language modeling.
-\newblock \emph{arXiv preprint arXiv:2308.08998}, 2023.
-
 \bibitem[Guo et~al.(2024)Guo, Zhu, Yang, Xie, Dong, Zhang,
   et~al.]{guo2024deepseekcoder}
 Guo, D., Zhu, Q., Yang, D., Xie, Z., Dong, K., Zhang, W., et~al.
@@ -110,6 +88,32 @@ Han, B., Yao, Q., Yu, X., Niu, G., Xu, M., Hu, W., Tsang, I.~W., and Sugiyama,
   noisy labels.
 \newblock In \emph{Advances in Neural Information Processing Systems}, 2018.
 
+\bibitem[Han et~al.(2026)Han, Xiao, Lu, Jin, Yao, Liu, Hao, Sun, Yang, Song,
+  Cai, and Xiong]{han2026rstg}
+Han, Z., Xiao, J., Lu, Z., Jin, R., Yao, Z., Liu, Y., Hao, H., Sun, Y., Yang,
+  Y., Song, X., Cai, X., and Xiong, D.
+\newblock Distill where you fail: Recovering learning signals of negative
+  {RL}-groups from adaptive teacher guidance.
+\newblock In \emph{Proceedings of the 2026 Conference on Empirical Methods in
+  Natural Language Processing}, pp.\  47593--47606. Association for
+  Computational Linguistics, 2026.
+\newblock URL \url{https://aclanthology.org/2026.emnlp-main.2089/}.
+
+\bibitem[He et~al.(2025)He, Qu, Liu, Chen, Zuo, Qian, Zhang, Chen, Xiao, Cui,
+  Ding, and Liu]{he2025justrl}
+He, B., Qu, Z., Liu, Z., Chen, Y., Zuo, Y., Qian, C., Zhang, K., Chen, W.,
+  Xiao, C., Cui, G., Ding, N., and Liu, Z.
+\newblock {JustRL}: Scaling a 1.5{B} {LLM} with a simple {RL} recipe.
+\newblock \emph{arXiv preprint arXiv:2512.16649}, 2025.
+
+\bibitem[He et~al.(2026)He, Liang, Xu, Liu, Chen, Wang, Song, Yu, Liang, Wang,
+  Zhang, Wang, Tu, Mi, and Yu]{he2026deepmath}
+He, Z., Liang, T., Xu, J., Liu, Q., Chen, X., Wang, Y., Song, L., Yu, D.,
+  Liang, Z., Wang, W., Zhang, Z., Wang, R., Tu, Z., Mi, H., and Yu, D.
+\newblock {DeepMath-103K}: A large-scale, challenging, decontaminated, and
+  verifiable mathematical dataset for advancing reasoning.
+\newblock In \emph{International Conference on Learning Representations}, 2026.
+
 \bibitem[Hendrycks et~al.(2021)Hendrycks, Burns, Kadavath, Arora, Basart, Tang,
   Song, and Steinhardt]{hendrycks2021math}
 Hendrycks, D., Burns, C., Kadavath, S., Arora, A., Basart, S., Tang, E., Song,
@@ -118,13 +122,6 @@ Hendrycks, D., Burns, C., Kadavath, S., Arora, A., Basart, S., Tang, E., Song,
 \newblock In \emph{Advances in Neural Information Processing Systems, Datasets
   and Benchmarks Track}, 2021.
 
-\bibitem[Ho et~al.(2023)Ho, Schmid, and Yun]{ho2023large}
-Ho, N., Schmid, L., and Yun, S.-Y.
-\newblock Large language models are reasoning teachers.
-\newblock In \emph{Proceedings of the 61st Annual Meeting of the Association
-  for Computational Linguistics (Volume 1: Long Papers)}, pp.\  14852--14882,
-  2023.
-
 \bibitem[Hu et~al.(2022)Hu, Shen, Wallis, Allen-Zhu, Li, Wang, Wang, and
   Chen]{hu2022lora}
 Hu, E.~J., Shen, Y., Wallis, P., Allen-Zhu, Z., Li, Y., Wang, S., Wang, L., and
@@ -132,18 +129,21 @@ Hu, E.~J., Shen, Y., Wallis, P., Allen-Zhu, Z., Li, Y., Wang, S., Wang, L., and
 \newblock {LoRA}: Low-rank adaptation of large language models.
 \newblock In \emph{International Conference on Learning Representations}, 2022.
 
-\bibitem[Hui et~al.(2024)Hui, Yang, Cui, Yang, Liu, Zhang, Liu, Zhang, Yu, Lu,
-  et~al.]{hui2024qwen25coder}
-Hui, B., Yang, J., Cui, Z., Yang, J., Liu, D., Zhang, L., Liu, T., Zhang, J.,
-  Yu, B., Lu, K., et~al.
-\newblock {Qwen2.5-Coder} technical report.
-\newblock \emph{arXiv preprint arXiv:2409.12186}, 2024.
+\bibitem[Hu et~al.(2026)Hu, Liu, Lu, Wu, Harchaoui, Diao, Choi, Molchanov,
+  Yang, Kautz, and Dong]{hu2026brorl}
+Hu, J., Liu, M., Lu, X., Wu, F., Harchaoui, Z., Diao, S., Choi, Y., Molchanov,
+  P., Yang, J., Kautz, J., and Dong, Y.
+\newblock {BroRL}: Scaling reinforcement learning via broadened exploration.
+\newblock In \emph{Proceedings of the 43rd International Conference on Machine
+  Learning}, 2026.
 
-\bibitem[{IBM Granite Team}(2024)]{granite2024}
-{IBM Granite Team}.
-\newblock {Granite-3.1-8B-Instruct}.
-\newblock \url{https://huggingface.co/ibm-granite/granite-3.1-8b-instruct},
-  2024.
+\bibitem[Huang et~al.(2026)Huang, Jiang, Kakade, Malladi, Krishnamurthy, and
+  Foster]{huang2026coverage}
+Huang, A., Jiang, N., Kakade, S.~M., Malladi, S., Krishnamurthy, A., and
+  Foster, D.~J.
+\newblock A theory of policy optimization in post-training: Coverage collapse
+  and reference resets.
+\newblock \emph{arXiv preprint arXiv:2611.14467}, 2026.
 
 \bibitem[Kwon et~al.(2023)Kwon, Li, Zhuang, Sheng, Zheng, Yu, Gonzalez, Zhang,
   and Stoica]{kwon2023vllm}
@@ -167,17 +167,33 @@ Le, T.-L.~V., Jeon, M., Vu, K., Lai, V.~D., and Yang, E.
   reinforcement learning via entropy-guided advantage shaping.
 \newblock In \emph{International Conference on Learning Representations}, 2026.
 
-\bibitem[Li \& Cai(2026)Li and Cai]{li2026accuracy}
-Li, R. and Cai, X.
-\newblock Accuracy is not value: Choosing weak supervisors by what the student
-  inherits.
-\newblock \emph{arXiv preprint arXiv:2611.08959}, 2026.
+\bibitem[Li et~al.(2021)Li, Wei, Chi, Gu, and Chen]{li2021softmax}
+Li, G., Wei, Y., Chi, Y., Gu, Y., and Chen, Y.
+\newblock Softmax policy gradient methods can take exponential time to
+  converge.
+\newblock In \emph{Proceedings of the 34th Conference on Learning Theory}, pp.\
+   3107--3110, 2021.
 
-\bibitem[Liu et~al.(2025)Liu, Chen, Li, Qi, Pang, Du, Lee, and
-  Lin]{liu2025understanding}
-Liu, Z., Chen, C., Li, W., Qi, P., Pang, T., Du, C., Lee, W.~S., and Lin, M.
-\newblock Understanding {R1-Zero}-like training: A critical perspective.
-\newblock \emph{arXiv preprint arXiv:2503.20783}, 2025.
+\bibitem[Li et~al.(2026)Li, Pandey, and Chen]{li2026wrongsame}
+Li, M., Pandey, R., and Chen, R.
+\newblock Wrong the same way: Cross-prompt sharing both suppresses and
+  amplifies reward hacking in {RLVR}.
+\newblock \emph{arXiv preprint arXiv:2611.13218}, 2026.
+
+\bibitem[Li et~al.(2025)Li, Chen, Yang, Ding, Sun, Zhang, Huang, and
+  Luo]{li2025knapsack}
+Li, Z., Chen, C., Yang, T., Ding, T., Sun, R., Zhang, G., Huang, W., and Luo,
+  Z.-Q.
+\newblock Knapsack {RL}: Unlocking exploration of {LLMs} via optimizing budget
+  allocation.
+\newblock \emph{arXiv preprint arXiv:2509.25849}, 2025.
+
+\bibitem[Liu et~al.(2025)Liu, Diao, Lu, Hu, Dong, Choi, Kautz, and
+  Dong]{liu2025prorl}
+Liu, M., Diao, S., Lu, X., Hu, J., Dong, X., Choi, Y., Kautz, J., and Dong, Y.
+\newblock {ProRL}: Prolonged reinforcement learning expands reasoning
+  boundaries in large language models.
+\newblock In \emph{Advances in Neural Information Processing Systems}, 2025.
 
 \bibitem[Lukasik et~al.(2022)Lukasik, Bhojanapalli, Menon, and
   Kumar]{lukasik2022teacher}
@@ -185,13 +201,35 @@ Lukasik, M., Bhojanapalli, S., Menon, A.~K., and Kumar, S.
 \newblock Teacher's pet: Understanding and mitigating biases in distillation.
 \newblock \emph{Transactions on Machine Learning Research}, 2022.
 
-\bibitem[Magister et~al.(2023)Magister, Mallinson, Adamek, Malmi, and
-  Severyn]{magister2023teaching}
-Magister, L.~C., Mallinson, J., Adamek, J., Malmi, E., and Severyn, A.
-\newblock Teaching small language models to reason.
-\newblock In \emph{Proceedings of the 61st Annual Meeting of the Association
-  for Computational Linguistics (Volume 2: Short Papers)}, pp.\  1773--1781,
-  2023.
+\bibitem[Luo et~al.(2025)Luo, Tan, Wong, Shi, Tang, Roongta, Cai, Luo, Li,
+  Popa, and Stoica]{luo2025deepscaler}
+Luo, M., Tan, S., Wong, J., Shi, X., Tang, W.~Y., Roongta, M., Cai, C., Luo,
+  J., Li, L.~E., Popa, R.~A., and Stoica, I.
+\newblock {DeepScaleR}: Surpassing {O1-Preview} with a 1.5{B} model by scaling
+  {RL}.
+\newblock Blog post and model release, Agentica, 2025.
+
+\bibitem[Ma et~al.(2026)Ma, Liang, Qiang, Tang, Ma, Wong, Niu, Shen, He, Li,
+  Cui, and Zhang]{ma2026relift}
+Ma, L., Liang, H., Qiang, M., Tang, L., Ma, X., Wong, Z.~H., Niu, J., Shen, C.,
+  He, R., Li, Y., Cui, B., and Zhang, W.
+\newblock Learning what reinforcement learning can't: Interleaved online
+  fine-tuning for hardest questions.
+\newblock In \emph{International Conference on Learning Representations}, 2026.
+
+\bibitem[Mei et~al.(2020)Mei, Xiao, Szepesv{\'a}ri, and
+  Schuurmans]{mei2020global}
+Mei, J., Xiao, C., Szepesv{\'a}ri, C., and Schuurmans, D.
+\newblock On the global convergence rates of softmax policy gradient methods.
+\newblock In \emph{Proceedings of the 37th International Conference on Machine
+  Learning}, pp.\  6820--6829, 2020.
+
+\bibitem[Mei et~al.(2021)Mei, Dai, Xiao, Szepesv{\'a}ri, and
+  Schuurmans]{mei2021stochasticity}
+Mei, J., Dai, B., Xiao, C., Szepesv{\'a}ri, C., and Schuurmans, D.
+\newblock Understanding the effect of stochasticity in policy optimization.
+\newblock In \emph{Advances in Neural Information Processing Systems},
+  volume~34, 2021.
 
 \bibitem[{Microsoft}(2025)]{abdin2025phi4mini}
 {Microsoft}.
@@ -199,67 +237,33 @@ Magister, L.~C., Mallinson, J., Adamek, J., Malmi, E., and Severyn, A.
   language models via mixture-of-{LoRAs}.
 \newblock \emph{arXiv preprint arXiv:2503.01743}, 2025.
 
+\bibitem[Misra et~al.(2026)Misra, Vinod, and Dai]{misra2026restores}
+Misra, A., Vinod, S., and Dai, H.
+\newblock Reinforcement learning restores reasoning after corrupted {SFT}.
+\newblock \emph{arXiv preprint arXiv:2611.26756}, 2026.
+
 \bibitem[Natarajan et~al.(2013)Natarajan, Dhillon, Ravikumar, and
   Tewari]{natarajan2013learning}
 Natarajan, N., Dhillon, I.~S., Ravikumar, P.~K., and Tewari, A.
 \newblock Learning with noisy labels.
 \newblock In \emph{Advances in Neural Information Processing Systems}, 2013.
 
-\bibitem[Northcutt et~al.(2021)Northcutt, Jiang, and
-  Chuang]{northcutt2021confident}
-Northcutt, C.~G., Jiang, L., and Chuang, I.~L.
-\newblock Confident learning: Estimating uncertainty in dataset labels.
-\newblock \emph{Journal of Artificial Intelligence Research}, 70:\penalty0
-  1373--1411, 2021.
-
-\bibitem[Peters \& Schaal(2007)Peters and Schaal]{peters2007reinforcement}
-Peters, J. and Schaal, S.
-\newblock Reinforcement learning by reward-weighted regression for operational
-  space control.
-\newblock In \emph{Proceedings of the 24th International Conference on Machine
-  Learning}, pp.\  745--750, 2007.
-
-\bibitem[Plesner et~al.(2026)Plesner, Guzm{\'a}n, and
-  Athalye]{plesner2026imperfect}
-Plesner, A., Guzm{\'a}n, F., and Athalye, A.
-\newblock An imperfect verifier is good enough: Learning with noisy rewards.
-\newblock \emph{arXiv preprint arXiv:2604.07666}, 2026.
-
-\bibitem[Qin \& Springenberg(2025)Qin and Springenberg]{qin2025supervised}
-Qin, C. and Springenberg, J.~T.
-\newblock Supervised fine tuning on curated data is reinforcement learning (and
-  can be improved).
-\newblock \emph{arXiv preprint arXiv:2507.12856}, 2025.
+\bibitem[{NVIDIA Research}(2025)]{nvidia2025prorlv2}
+{NVIDIA Research}.
+\newblock Scaling {LLM} reinforcement learning with prolonged training using
+  {ProRL} v2.
+\newblock NVIDIA Technical Blog, 2025.
 
 \bibitem[{Qwen Team}(2024)]{qwen2025qwen25}
 {Qwen Team}.
 \newblock {Qwen2.5} technical report.
 \newblock \emph{arXiv preprint arXiv:2412.15115}, 2024.
 
-\bibitem[Rad et~al.(2026)Rad, Filom, Keivan, Mohajerin~Esfahani, and
-  Kamalinejad]{rad2026rate}
-Rad, A., Filom, K., Keivan, D., Mohajerin~Esfahani, P., and Kamalinejad, E.
-\newblock Rate or fate? {RLV$^\varepsilon$R}: Reinforcement learning with
-  verifiable noisy rewards.
-\newblock \emph{arXiv preprint arXiv:2601.04411}, 2026.
-
-\bibitem[Rahman et~al.(2026)Rahman, Shen, Mordvina, Palangi, Gabriel, and
-  Izmailov]{rahman2026weak}
-Rahman, S., Shen, J., Mordvina, A., Palangi, H., Gabriel, S., and Izmailov, P.
-\newblock When can {LLMs} learn to reason with weak supervision?
-\newblock \emph{arXiv preprint arXiv:2604.18574}, 2026.
-
 \bibitem[Rolnick et~al.(2017)Rolnick, Veit, Belongie, and
   Shavit]{rolnick2017deep}
 Rolnick, D., Veit, A., Belongie, S., and Shavit, N.
 \newblock Deep learning is robust to massive label noise.
 \newblock \emph{arXiv preprint arXiv:1705.10694}, 2017.
-
-\bibitem[Shafayat et~al.(2025)Shafayat, Tajwar, Salakhutdinov, Schneider, and
-  Zanette]{shafayat2025can}
-Shafayat, S., Tajwar, F., Salakhutdinov, R., Schneider, J., and Zanette, A.
-\newblock Can large reasoning models self-train?
-\newblock \emph{arXiv preprint arXiv:2505.21444}, 2025.
 
 \bibitem[Shao et~al.(2026)Shao, Li, Xin, Geng, Wang, Oh, Du, Lambert, Min,
   Krishna, Tsvetkov, Hajishirzi, Koh, and Zettlemoyer]{shao2026spurious}
@@ -279,11 +283,12 @@ Shao, Z., Wang, P., Zhu, Q., Xu, R., Song, J., Bi, X., Zhang, H., Zhang, M.,
   language models.
 \newblock \emph{arXiv preprint arXiv:2402.03300}, 2024.
 
-\bibitem[Singh et~al.(2024)Singh, Co-Reyes, Agarwal, et~al.]{singh2024beyond}
-Singh, A., Co-Reyes, J.~D., Agarwal, R., et~al.
-\newblock Beyond human data: Scaling self-training for problem-solving with
-  language models.
-\newblock \emph{Transactions on Machine Learning Research}, 2024.
+\bibitem[Sheng et~al.(2026)Sheng, Gu, Zeng, Zhou, Viel, Wang, Tajwar, and
+  Zanette]{sheng2026replay}
+Sheng, J., Gu, J., Zeng, G., Zhou, Z., Viel, S., Wang, Q., Tajwar, F., and
+  Zanette, A.
+\newblock Reinforcement learning can be recovered from its own rollouts.
+\newblock \emph{arXiv preprint arXiv:2611.33102}, 2026.
 
 \bibitem[Toshniwal et~al.(2025)Toshniwal, Du, Moshkov, Kisacanin, Ayrapetyan,
   and Gitman]{toshniwal2025openmathinstruct2}
@@ -315,6 +320,13 @@ Xue, Y., Li, J., and Mirzasoleiman, B.
   Learning}, volume 267 of \emph{Proceedings of Machine Learning Research},
   pp.\  70120--70159, 2025.
 
+\bibitem[Yan et~al.(2025)Yan, Li, Hu, Wang, Cui, Qu, Cheng, and
+  Zhang]{yan2025luffy}
+Yan, J., Li, Y., Hu, Z., Wang, Z., Cui, G., Qu, X., Cheng, Y., and Zhang, Y.
+\newblock Learning to reason under off-policy guidance.
+\newblock In \emph{Advances in Neural Information Processing Systems},
+  volume~38, 2025.
+
 \bibitem[Yang et~al.(2026)Yang, Zhu, Song, Li, Wang, Zheng, Ma, Chen, Wang, and
   Chen]{yang2026noisy}
 Yang, S., Zhu, G., Song, B., Li, S., Wang, H., Zheng, X., Ma, Y., Chen, Z.,
@@ -329,16 +341,11 @@ Yuan, Z., Yuan, H., Li, C., Dong, G., Lu, K., Tan, C., Zhou, C., and Zhou, J.
   language models.
 \newblock \emph{arXiv preprint arXiv:2308.01825}, 2023.
 
-\bibitem[Yue \& Vance(2026{\natexlab{a}})Yue and Vance]{yue2026blind}
+\bibitem[Yue \& Vance(2026)Yue and Vance]{yue2026blind}
 Yue, L. and Vance, E.~A.
 \newblock Blind spots travel, knowledge stays home: What {RL} inherits from an
   {LLM} judge.
-\newblock \emph{arXiv preprint arXiv:2611.25191}, 2026{\natexlab{a}}.
-
-\bibitem[Yue \& Vance(2026{\natexlab{b}})Yue and Vance]{yue2026taught}
-Yue, L. and Vance, E.~A.
-\newblock Taught alike, graded alike: Why better models make the same mistakes.
-\newblock \emph{arXiv preprint arXiv:2612.02380}, 2026{\natexlab{b}}.
+\newblock \emph{arXiv preprint arXiv:2611.25191}, 2026.
 
 \bibitem[Yue et~al.(2025)Yue, Chen, Lu, Zhao, Wang, Yue, Song, and
   Huang]{yue2025does}
@@ -352,10 +359,10 @@ Zelikman, E., Wu, Y., Mu, J., and Goodman, N.~D.
 \newblock {STaR}: Bootstrapping reasoning with reasoning.
 \newblock In \emph{Advances in Neural Information Processing Systems}, 2022.
 
-\bibitem[Zhu \& Kang(2026)Zhu and Kang]{zhu2026noisy}
-Zhu, Y. and Kang, D.
-\newblock Noisy data is destructive to reinforcement learning with verifiable
-  rewards.
-\newblock \emph{arXiv preprint arXiv:2603.16140}, 2026.
+\bibitem[Zhang(2026)]{zhang2026leaky}
+Zhang, C.
+\newblock When the reward suite is leaky: A preregistered causal contrast of
+  natural verifier false positives in {RLVR}.
+\newblock \emph{arXiv preprint arXiv:2607.11022}, 2026.
 
 \end{thebibliography}

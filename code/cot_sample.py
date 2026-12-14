@@ -22,7 +22,9 @@ def main():
     rows = C.load_jsonl(a.data)
     kw = dict(model=a.model, dtype="bfloat16", max_model_len=a.max_model_len, gpu_memory_utilization=a.gpu_mem, seed=a.seed,
               tensor_parallel_size=a.tp)
-    if a.lora: kw.update(enable_lora=True, max_lora_rank=16, max_loras=1)
+    if a.lora:   # 10 Dec 2026: the slot follows the adapter's own rank (16 unless the adapter is larger)
+        _r = int(json.load(open(os.path.join(a.lora, "adapter_config.json"))).get("r", 16))
+        kw.update(enable_lora=True, max_lora_rank=max(16, _r), max_loras=1)
     llm = None
     for attempt in range(2):
         try:

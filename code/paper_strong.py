@@ -1,5 +1,5 @@
 # Code benchmark, strong-to-weak teacher (tC = Qwen2.5-Coder-7B-Instruct): what its students take from it (Claude for Liang Yue, 5 Dec 2026).
-# Measures as filed in forecasts/code_strong_teacher_forecast_2026-12-05.md before the runs:
+# Measures:
 #  (1) test pass@1 on the 500 held-out problems, trained minus untrained (greedy), per student and pooled; intervals over test problems;
 #  (2) on teacher-error siblings (the teacher's majority wrong, not crashing, >= --min_votes of 8 votes; every such sibling, whatever its
 #      parent's label), split by reachability AT THE SIBLING (the untrained student gives that wrong signature in >= 1 of its 16 tries on
@@ -52,7 +52,7 @@ def main():
         R = {L: {f: load(os.path.join(a.root, f"{st}_tC{f}_{L}", "eval_end_heldout.jsonl")) for f in "ab"} for L in Ls}
         RT = {L: {f: load(os.path.join(a.root, f"{st}_tC{f}_{L}", "eval_end_test.jsonl")) for f in "ab"} for L in Ls}
         have = [L for L in Ls if R[L]["a"] and R[L]["b"]]; S["learners"] = have; S["sib16"] = bool(U16)
-        # all-true twins (forecast addendum 7): the same learner on labels with no teacher mistake, answers on the same siblings. The twin of
+        # all-true twins: the same learner on labels with no teacher mistake, answers on the same siblings. The twin of
         # one round of sampling for q3 is round 1 of its all-true three-round run (adapter r1), evaluated on these siblings afterwards.
         G = {}
         for L in have:

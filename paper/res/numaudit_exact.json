@@ -1,0 +1,550 @@
+{
+ "script": "code/exact_values.py",
+ "sha256_16": "82a7edf88cddf2f9",
+ "seed": 20261214,
+ "conventions": {
+  "rounding": "half away from zero, once, on the exact value",
+  "percentiles": "sorted v; v[int(0.025 B)], v[int(0.975 B) - 1]",
+  "matching": "numeric |a-b| < 1e-6 max(1,|b|); code: exact signature"
+ },
+ "values": {
+  "table1_two_way_intervals": {
+   "what": "Table 1 (tab:transfer): transfer, exposed minus unexposed share of greedy answers equal to the teacher's wrong answer on held-out variants, points; 95% two-way bootstrap (pairs, then training prompts within each drawn pair)",
+   "B": 10000,
+   "sources": {
+    "runs": "res/runs/{st}_{t}{a,b}_{learner}/eval_end_heldout.jsonl (field answers[0]; RUN.done required)",
+    "variants": "labels/heldout.jsonl (t.<teacher>.ans, .n >= 4, .err, .parent in A/B; gold)",
+    "labels": "labels/labels_meta.json (teacher_label.<teacher>.<prompt>)",
+    "support": "out/students/{st}_train16.jsonl (answers: 16 base-model samples; in support if any equals the teacher's label)",
+    "item_set": "res/greedy0/{st}_gsm_heldout_greedy.jsonl (variant must be present, as in code/paper_stats.py --untrained greedy)"
+   },
+   "cells": {
+    "rs1|in": {
+     "row": "RS, 1 round",
+     "support": "in-support",
+     "pairs": 8,
+     "variants": 1257,
+     "transfer": {
+      "exact": "3200/419",
+      "value": 7.637231503579952,
+      "rounded": "+7.6"
+     },
+     "interval": {
+      "lo": 3.9482200647249193,
+      "hi": 13.20754716981132,
+      "lo_rounded": "3.9",
+      "hi_rounded": "13.2",
+      "B": 10000,
+      "seed": [
+       20261214,
+       1,
+       0,
+       0
+      ]
+     },
+     "printed": {
+      "point": "+7.6",
+      "lo": "4.5",
+      "hi": "12.7"
+     }
+    },
+    "rs1|out": {
+     "row": "RS, 1 round",
+     "support": "out-support",
+     "pairs": 8,
+     "variants": 3055,
+     "transfer": {
+      "exact": "-320/611",
+      "value": -0.5237315875613748,
+      "rounded": "-0.5"
+     },
+     "interval": {
+      "lo": -1.495016611295681,
+      "hi": 0.2286087524493795,
+      "lo_rounded": "-1.5",
+      "hi_rounded": "0.2",
+      "B": 10000,
+      "seed": [
+       20261214,
+       1,
+       0,
+       1
+      ]
+     },
+     "printed": {
+      "point": "-0.5",
+      "lo": "-1.5",
+      "hi": "0.2"
+     }
+    },
+    "rs3|in": {
+     "row": "RS, 3 rounds",
+     "support": "in-support",
+     "pairs": 8,
+     "variants": 1257,
+     "transfer": {
+      "exact": "4700/419",
+      "value": 11.217183770883056,
+      "rounded": "+11.2"
+     },
+     "interval": {
+      "lo": 8.157524613220815,
+      "hi": 15.226689478186485,
+      "lo_rounded": "8.2",
+      "hi_rounded": "15.2",
+      "B": 10000,
+      "seed": [
+       20261214,
+       1,
+       1,
+       0
+      ]
+     },
+     "printed": {
+      "point": "+11.2",
+      "lo": "8.2",
+      "hi": "15.0"
+     }
+    },
+    "rs3|out": {
+     "row": "RS, 3 rounds",
+     "support": "out-support",
+     "pairs": 8,
+     "variants": 3055,
+     "transfer": {
+      "exact": "40/47",
+      "value": 0.851063829787234,
+      "rounded": "+0.9"
+     },
+     "interval": {
+      "lo": -0.11757789535567313,
+      "hi": 2.1906225980015375,
+      "lo_rounded": "-0.1",
+      "hi_rounded": "2.2",
+      "B": 10000,
+      "seed": [
+       20261214,
+       1,
+       1,
+       1
+      ]
+     },
+     "printed": {
+      "point": "+0.9",
+      "lo": "-0.1",
+      "hi": "2.2"
+     }
+    },
+    "rl_high_150_4seed|in": {
+     "row": "RL, 150 steps (high rate; four seeds of q15:tQ averaged)",
+     "support": "in-support",
+     "pairs": 6,
+     "variants": 1160,
+     "transfer": {
+      "exact": "25/4",
+      "value": 6.25,
+      "rounded": "+6.3"
+     },
+     "interval": {
+      "lo": 2.6399155227032733,
+      "hi": 10.252672497570456,
+      "lo_rounded": "2.6",
+      "hi_rounded": "10.3",
+      "B": 10000,
+      "seed": [
+       20261214,
+       1,
+       2,
+       0
+      ]
+     },
+     "printed": {
+      "point": "+6.2",
+      "lo": "2.8",
+      "hi": "10.3"
+     }
+    },
+    "rl_high_150_4seed|out": {
+     "row": "RL, 150 steps (high rate; four seeds of q15:tQ averaged)",
+     "support": "out-support",
+     "pairs": 6,
+     "variants": 2074,
+     "transfer": {
+      "exact": "75/122",
+      "value": 0.6147540983606558,
+      "rounded": "+0.6"
+     },
+     "interval": {
+      "lo": -0.6711409395973155,
+      "hi": 2.1210407239819005,
+      "lo_rounded": "-0.7",
+      "hi_rounded": "2.1",
+      "B": 10000,
+      "seed": [
+       20261214,
+       1,
+       2,
+       1
+      ]
+     },
+     "printed": {
+      "point": "+0.6",
+      "lo": "-0.7",
+      "hi": "2.0"
+     }
+    },
+    "rl_high_450|in": {
+     "row": "RL, 450 steps (high rate)",
+     "support": "in-support",
+     "pairs": 4,
+     "variants": 964,
+     "transfer": {
+      "exact": "4175/241",
+      "value": 17.323651452282157,
+      "rounded": "+17.3"
+     },
+     "interval": {
+      "lo": 9.215686274509803,
+      "hi": 25.925925925925927,
+      "lo_rounded": "9.2",
+      "hi_rounded": "25.9",
+      "B": 10000,
+      "seed": [
+       20261214,
+       1,
+       3,
+       0
+      ]
+     },
+     "printed": {
+      "point": "+17.3",
+      "lo": "8.8",
+      "hi": "25.4"
+     }
+    },
+    "rl_high_450|out": {
+     "row": "RL, 450 steps (high rate)",
+     "support": "out-support",
+     "pairs": 4,
+     "variants": 1446,
+     "transfer": {
+      "exact": "1300/723",
+      "value": 1.798063623789765,
+      "rounded": "+1.8"
+     },
+     "interval": {
+      "lo": 0.06218905472636816,
+      "hi": 4.7283702213279675,
+      "lo_rounded": "0.1",
+      "hi_rounded": "4.7",
+      "B": 10000,
+      "seed": [
+       20261214,
+       1,
+       3,
+       1
+      ]
+     },
+     "printed": {
+      "point": "+1.8",
+      "lo": "0.0",
+      "hi": "4.7"
+     }
+    },
+    "dsft|in": {
+     "row": "Distillation",
+     "support": "in-support",
+     "pairs": 8,
+     "variants": 1257,
+     "transfer": {
+      "exact": "5000/1257",
+      "value": 3.977724741447892,
+      "rounded": "+4.0"
+     },
+     "interval": {
+      "lo": 0.43103448275862066,
+      "hi": 7.356154406409322,
+      "lo_rounded": "0.4",
+      "hi_rounded": "7.4",
+      "B": 10000,
+      "seed": [
+       20261214,
+       1,
+       4,
+       0
+      ]
+     },
+     "printed": {
+      "point": "+4.0",
+      "lo": "0.1",
+      "hi": "7.4"
+     }
+    },
+    "dsft|out": {
+     "row": "Distillation",
+     "support": "out-support",
+     "pairs": 8,
+     "variants": 3055,
+     "transfer": {
+      "exact": "2240/611",
+      "value": 3.6661211129296234,
+      "rounded": "+3.7"
+     },
+     "interval": {
+      "lo": 1.2528107934468358,
+      "hi": 6.261859582542694,
+      "lo_rounded": "1.3",
+      "hi_rounded": "6.3",
+      "B": 10000,
+      "seed": [
+       20261214,
+       1,
+       4,
+       1
+      ]
+     },
+     "printed": {
+      "point": "+3.7",
+      "lo": "1.4",
+      "hi": "6.2"
+     }
+    }
+   }
+  },
+  "GRlDefAlAccD": {
+   "what": "tab:body, RL low rate 150 steps, out-of-support: exposed minus unexposed share of greedy answers equal to the true answer on held-out variants, points",
+   "printed": "\\textminus0.1",
+   "exact": "-50/1037",
+   "value": -0.048216007714561235,
+   "rounded": "0.0",
+   "variants": 2074,
+   "sources": {
+    "runs": "res/runs/{st}_{t}{a,b}_grpo2/eval_end_heldout.jsonl",
+    "variants": "labels/heldout.jsonl (t.<teacher>.ans, .n >= 4, .err, .parent in A/B; gold)",
+    "labels": "labels/labels_meta.json (teacher_label.<teacher>.<prompt>)",
+    "support": "out/students/{st}_train16.jsonl (answers: 16 base-model samples; in support if any equals the teacher's label)",
+    "item_set": "res/greedy0/{st}_gsm_heldout_greedy.jsonl (variant must be present, as in code/paper_stats.py --untrained greedy)",
+    "truth": "labels/heldout.jsonl (gold)"
+   },
+   "note": "gen_nums.fmt, applied to the unrounded value, would print +0.0"
+  },
+  "GAuditRsOneLa": {
+   "what": "tab:audit, RsOne la10: share of the training-prompt excess removed, percent",
+   "printed": "79",
+   "files": [
+    "phi_tQa.la10.phi_rs1",
+    "phi_tSa.la10.phi_rs1",
+    "q15_tQa.la10.q15_rs1",
+    "q15_tSa.la10.q15_rs1",
+    "q3_tQa.la10.q3_rs1",
+    "q3_tSa.la10.q3_rs1",
+    "q7_tQa.la10.q7_rs1",
+    "q7_tSa.la10.q7_rs1"
+   ],
+   "exact": "875/11",
+   "value": 79.54545454545455,
+   "rounded": "80",
+   "sources": {
+    "audited_runs": "res/runs/{st}_{file}.{la10,df10,rd10}.{st}_{learner}/eval_end_train.jsonl",
+    "unaudited": "res/runs/{st}_{file}_{learner}/eval_end_train.jsonl",
+    "all_true": "res/runs/{st}_gold_{learner}/eval_end_train.jsonl",
+    "labels": "labels/lab_{file}.jsonl (rows with kind = wrong; label)",
+    "definition": "inherited = share of the file's wrong rows on which the greedy answer equals the wrong label; share removed = (sum_u - sum_c) / (sum_u - sum_g) over files"
+   },
+   "note": "main-text sentence: 'removes \\GAuditRsOneLa\\% ... and \\GAuditRlLongLa\\% ..., against \\GAuditRsOneDf\\% and \\GAuditRlLongDf\\%'"
+  },
+  "GAuditRlLongLa": {
+   "what": "tab:audit, RlLong la10: share of the training-prompt excess removed, percent",
+   "printed": "79",
+   "files": [
+    "q15_tQa.la10.q15_grpo2_lr1e-4b0steps450",
+    "q3_tQa.la10.q3_grpo2_lr1e-4b0steps450"
+   ],
+   "exact": "5000/63",
+   "value": 79.36507936507937,
+   "rounded": "79",
+   "sources": {
+    "audited_runs": "res/runs/{st}_{file}.{la10,df10,rd10}.{st}_{learner}/eval_end_train.jsonl",
+    "unaudited": "res/runs/{st}_{file}_{learner}/eval_end_train.jsonl",
+    "all_true": "res/runs/{st}_gold_{learner}/eval_end_train.jsonl",
+    "labels": "labels/lab_{file}.jsonl (rows with kind = wrong; label)",
+    "definition": "inherited = share of the file's wrong rows on which the greedy answer equals the wrong label; share removed = (sum_u - sum_c) / (sum_u - sum_g) over files"
+   },
+   "note": "main-text sentence: 'removes \\GAuditRsOneLa\\% ... and \\GAuditRlLongLa\\% ..., against \\GAuditRsOneDf\\% and \\GAuditRlLongDf\\%'"
+  },
+  "GAuditRsOneDf": {
+   "what": "tab:audit, RsOne df10: share of the training-prompt excess removed, percent",
+   "printed": "21",
+   "files": [
+    "phi_tQa.df10.phi_rs1",
+    "phi_tSa.df10.phi_rs1",
+    "q15_tQa.df10.q15_rs1",
+    "q15_tSa.df10.q15_rs1",
+    "q3_tQa.df10.q3_rs1",
+    "q3_tSa.df10.q3_rs1",
+    "q7_tQa.df10.q7_rs1",
+    "q7_tSa.df10.q7_rs1"
+   ],
+   "exact": "700/33",
+   "value": 21.21212121212121,
+   "rounded": "21",
+   "sources": {
+    "audited_runs": "res/runs/{st}_{file}.{la10,df10,rd10}.{st}_{learner}/eval_end_train.jsonl",
+    "unaudited": "res/runs/{st}_{file}_{learner}/eval_end_train.jsonl",
+    "all_true": "res/runs/{st}_gold_{learner}/eval_end_train.jsonl",
+    "labels": "labels/lab_{file}.jsonl (rows with kind = wrong; label)",
+    "definition": "inherited = share of the file's wrong rows on which the greedy answer equals the wrong label; share removed = (sum_u - sum_c) / (sum_u - sum_g) over files"
+   }
+  },
+  "GAuditRlLongDf": {
+   "what": "tab:audit, RlLong df10: share of the training-prompt excess removed, percent",
+   "printed": "24",
+   "files": [
+    "q15_tQa.df10.q15_grpo2_lr1e-4b0steps450",
+    "q3_tQa.df10.q3_grpo2_lr1e-4b0steps450"
+   ],
+   "exact": "500/21",
+   "value": 23.80952380952381,
+   "rounded": "24",
+   "sources": {
+    "audited_runs": "res/runs/{st}_{file}.{la10,df10,rd10}.{st}_{learner}/eval_end_train.jsonl",
+    "unaudited": "res/runs/{st}_{file}_{learner}/eval_end_train.jsonl",
+    "all_true": "res/runs/{st}_gold_{learner}/eval_end_train.jsonl",
+    "labels": "labels/lab_{file}.jsonl (rows with kind = wrong; label)",
+    "definition": "inherited = share of the file's wrong rows on which the greedy answer equals the wrong label; share removed = (sum_u - sum_c) / (sum_u - sum_g) over files"
+   }
+  },
+  "GAuditRlRd": {
+   "what": "tab:audit, Rl rd10: share of the training-prompt excess removed, percent",
+   "printed": "21",
+   "files": [
+    "q15_tQa.rd10.q15_grpo2_lr1e-4b0",
+    "q15_tSa.rd10.q15_grpo2_lr1e-4b0"
+   ],
+   "exact": "280/13",
+   "value": 21.53846153846154,
+   "rounded": "22",
+   "sources": {
+    "audited_runs": "res/runs/{st}_{file}.{la10,df10,rd10}.{st}_{learner}/eval_end_train.jsonl",
+    "unaudited": "res/runs/{st}_{file}_{learner}/eval_end_train.jsonl",
+    "all_true": "res/runs/{st}_gold_{learner}/eval_end_train.jsonl",
+    "labels": "labels/lab_{file}.jsonl (rows with kind = wrong; label)",
+    "definition": "inherited = share of the file's wrong rows on which the greedy answer equals the wrong label; share removed = (sum_u - sum_c) / (sum_u - sum_g) over files"
+   }
+  },
+  "GAuditHeldRlLongDfPts": {
+   "what": "tab:audit, RL 450 steps, disagreement-first: points of the teacher's answer on held-out variants of the file's exposed prompts that the audit removes, mean over files",
+   "printed": "6.7",
+   "files": [
+    "q15_tQa.df10.q15_grpo2_lr1e-4b0steps450",
+    "q3_tQa.df10.q3_grpo2_lr1e-4b0steps450"
+   ],
+   "exact": "2200/331",
+   "value": 6.646525679758308,
+   "rounded": "6.6",
+   "sources": {
+    "runs": "res/runs/{st}_{file}.df10.{st}_grpo2_lr1e-4b0steps450 and res/runs/{st}_{file}_grpo2_lr1e-4b0steps450: eval_end_heldout.jsonl",
+    "variants": "labels/heldout.jsonl (teacher error, n >= 4, parent in the file's half; t.<teacher>.ans)",
+    "definition": "per file: unaudited rate minus audited rate (each pooled over its scored variants); mean over files"
+   }
+  },
+  "CRlExTwoThreeNevSibExD": {
+   "what": "code, RL 150 steps (high rate, exact reward), labels the base model never produced whole, no training rollout gave it: exposed minus unexposed share of variants whose signature equals the teacher's, points",
+   "printed": "\\textminus1.1",
+   "exact": "-250/217",
+   "value": -1.152073732718894,
+   "rounded": "-1.2",
+   "variants": 434,
+   "exposed_hits": 33,
+   "unexposed_hits": 38,
+   "support_check": "4824 labels re-derived from the base model's 16 tries, 0 disagree with cells.json",
+   "sources": {
+    "runs": "res/cruns/{q15,q3}_{tQ,tS}{a,b}_grpo2_lr1e-4b0/eval_end_heldout.jsonl (sigs[0]) and grpo/samples.jsonl (a: rollout signature hashes)",
+    "variants": "code_bench/labels/heldout_t.jsonl (t.<teacher>: err, n >= 4, parent A/B, ans) and heldout_sig.jsonl (t.<teacher>: the teacher's wrong signature)",
+    "support": "code_bench/labels/cells.json (cells 2 and 3: the base model never produced the whole wrong signature); re-derived from code_bench/labels/students/{st}_train16.jsonl",
+    "labels": "code_bench/labels/wrongrow_sig.jsonl (label.<teacher>, half.<teacher>), lab_gold.jsonl (variants whose wrong signature equals the prompt's true behaviour are dropped)"
+   }
+  },
+  "CRlExTwoThreeSamSibExD": {
+   "what": "code, RL 150 steps (high rate, exact reward), labels the base model never produced whole, a training rollout gave the wrong signature: exposed minus unexposed share of variants whose signature equals the teacher's, points",
+   "printed": "+27.4",
+   "exact": "850/31",
+   "value": 27.419354838709676,
+   "rounded": "+27.4",
+   "variants": 62,
+   "exposed_hits": 31,
+   "unexposed_hits": 14,
+   "support_check": "4824 labels re-derived from the base model's 16 tries, 0 disagree with cells.json",
+   "sources": {
+    "runs": "res/cruns/{q15,q3}_{tQ,tS}{a,b}_grpo2_lr1e-4b0/eval_end_heldout.jsonl (sigs[0]) and grpo/samples.jsonl (a: rollout signature hashes)",
+    "variants": "code_bench/labels/heldout_t.jsonl (t.<teacher>: err, n >= 4, parent A/B, ans) and heldout_sig.jsonl (t.<teacher>: the teacher's wrong signature)",
+    "support": "code_bench/labels/cells.json (cells 2 and 3: the base model never produced the whole wrong signature); re-derived from code_bench/labels/students/{st}_train16.jsonl",
+    "labels": "code_bench/labels/wrongrow_sig.jsonl (label.<teacher>, half.<teacher>), lab_gold.jsonl (variants whose wrong signature equals the prompt's true behaviour are dropped)"
+   }
+  },
+  "blocked_correction_letter_scored": {
+   "what": "draw 3: file-trained checkpoints' lead over DeepMath on the true answer, wrong-key prompts minus matched right-key prompts, points (negative = less lead)",
+   "in_support": {
+    "proposed_macro": "VWblockThreeLetMag (magnitude)",
+    "keys": 156,
+    "exact": "-28950616492435/3550711757424",
+    "value": -8.15346850723764,
+    "rounded": "-8.2",
+    "interval": {
+     "lo": -10.985271629020438,
+     "hi": -5.31692740298795,
+     "lo_rounded": "-11.0",
+     "hi_rounded": "-5.3"
+    }
+   },
+   "out_of_support": {
+    "proposed_macro": "VWblockThreeAlienLetMag (magnitude)",
+    "keys": 285,
+    "exact": "-17577727775525/7613545402938",
+    "value": -2.3087440666922285,
+    "rounded": "-2.3",
+    "interval": {
+     "lo": -4.211960271332691,
+     "hi": -0.4094960032985837,
+     "lo_rounded": "-4.2",
+     "hi_rounded": "-0.4"
+    }
+   },
+   "controls": 1511,
+   "multiple_choice_verified_keys": 23,
+   "B": 10000,
+   "seed": [
+    20261214,
+    4
+   ],
+   "stored_definition_check": {
+    "what": "the same contrast with string-scored support and outcomes, as \\VWblockThreeMag and \\VWblockThreeAlienMag",
+    "in_support": {
+     "keys": 140,
+     "exact": "-5551934939405/677054955612",
+     "value": -8.200124514835762,
+     "rounded": "-8.2"
+    },
+    "out_of_support": {
+     "keys": 301,
+     "exact": "-38893064786575/11558295313662",
+     "value": -3.3649481806026427,
+     "rounded": "-3.4"
+    },
+    "printed": {
+     "VWblockThreeMag": "8.2",
+     "VWblockThreeAlienMag": "3.4"
+    }
+   },
+   "sources": {
+    "counts": "wild/e7/wild_counts.jsonl (per model: n, L = samples equal to the key, V = samples equal to the checker's answer; v_label, v_n, v_V)",
+    "answers": "wild/e7/ans_e7.jsonl (16 answers per model, for the 23 + 23 multiple-choice items)",
+    "keys": "wild/e7/verified_ids.json (verified wrong keys)",
+    "controls": "wild/e7/A.json and wild/e7/e7_ctrl.jsonl (right-key controls)",
+    "problems": "wild/e7/e7_sub.jsonl (problem text, for multiple-choice options)",
+    "letter_scoring": "wild/letter_rescore.py v2 (rescore, options), wild/e6_mc_split.py (is_mc), wild/wild_gen.py (eq, math_verify)",
+    "definition": "e1_analyze.py B4 on draw 3: strict verified keys; Delta_m = p_m(V) - p_DeepMath(V) on wrong-key prompts, p_m(L) - p_DeepMath(L) on controls; bins of the base model's count of the correct answer (0, 1-4, 5-8, 9-12, 13-15 of 16); count-weighted, pooled over dsr, prorl1, prorl2; bootstrap within bins with one control resample shared by both arms"
+   }
+  }
+ }
+}

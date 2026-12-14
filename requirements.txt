@@ -5,3 +5,4 @@ accelerate
 # Analyses and figures (CPU)
 numpy
 matplotlib
+sympy

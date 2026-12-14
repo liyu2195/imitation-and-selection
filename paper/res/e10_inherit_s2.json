@@ -1,0 +1,238 @@
+{
+ "seed": 2,
+ "rows": 2124,
+ "after_distillation": {
+  "n": 2124,
+  "acc_exposed": 23.31,
+  "acc_twin": 43.27,
+  "exposed_minus_twin": [
+   -19.96,
+   -22.41,
+   -17.42,
+   2124
+  ],
+  "teacher_answer_exposed_minus_twin": [
+   15.77,
+   13.61,
+   17.8,
+   2124
+  ],
+  "acc_removed": 39.27,
+  "exposed_minus_removed": [
+   -15.96,
+   -18.31,
+   -13.56,
+   2124
+  ],
+  "removed_minus_twin": [
+   -4.0,
+   -6.59,
+   -1.46,
+   2124
+  ],
+  "n_removed": 2124
+ },
+ "after_true_key_rl": {
+  "n": 2124,
+  "acc_exposed": 58.15,
+  "acc_twin": 70.72,
+  "exposed_minus_twin": [
+   -12.57,
+   -15.07,
+   -10.17,
+   2124
+  ],
+  "teacher_answer_exposed_minus_twin": [
+   6.07,
+   4.66,
+   7.53,
+   2124
+  ],
+  "acc_removed": 65.54,
+  "exposed_minus_removed": [
+   -7.39,
+   -9.84,
+   -5.04,
+   2124
+  ],
+  "removed_minus_twin": [
+   -5.18,
+   -7.44,
+   -2.92,
+   2124
+  ],
+  "n_removed": 2124,
+  "never_imitated_runs": 3,
+  "acc_never_imitated": 76.02,
+  "exposed_minus_never_imitated": [
+   -17.88,
+   -19.82,
+   -15.9,
+   2124
+  ],
+  "twin_minus_never_imitated": [
+   -5.3,
+   -7.11,
+   -3.45,
+   2124
+  ]
+ },
+ "siblings_after_distillation": {
+  "n": 666,
+  "parents": 459,
+  "truth_exposed_minus_twin": [
+   -17.76,
+   -20.33,
+   -15.17
+  ]
+ },
+ "siblings_after_true_key_rl": {
+  "n": 666,
+  "parents": 459,
+  "truth_exposed_minus_twin": [
+   -14.6,
+   -18.16,
+   -11.12
+  ]
+ },
+ "stage_boundary": {
+  "n": 2124,
+  "exposed": {
+   "rows_at_0_of_16_after_distillation": 534,
+   "share_of_rows": 25.14,
+   "woke_up_ge1_of_16": [
+    63.3,
+    58.99,
+    67.23,
+    534
+   ],
+   "stranded_0_of_16": [
+    36.7,
+    32.77,
+    40.82,
+    534
+   ],
+   "end_majority_ge9_of_16": [
+    20.41,
+    16.85,
+    23.97,
+    534
+   ],
+   "end_truth_share": [
+    25.5,
+    23.05,
+    28.1,
+    534
+   ],
+   "end_truth_share_by_stage1_count": {
+    "0": [
+     25.5,
+     534
+    ],
+    "1-3": [
+     50.84,
+     744
+    ],
+    "4-7": [
+     77.59,
+     512
+    ],
+    "8-16": [
+     87.18,
+     334
+    ]
+   },
+   "in_training_rows_at_0": {
+    "rows_visited": 534,
+    "mean_visits": 3.87,
+    "got_a_rewarded_rollout": [
+     70.04,
+     66.1,
+     73.78,
+     534
+    ],
+    "visits_with_no_reward": 52.83
+   }
+  },
+  "twin": {
+   "rows_at_0_of_16_after_distillation": 216,
+   "share_of_rows": 10.17,
+   "woke_up_ge1_of_16": [
+    53.7,
+    47.22,
+    60.19,
+    216
+   ],
+   "stranded_0_of_16": [
+    46.3,
+    39.81,
+    53.24,
+    216
+   ],
+   "end_majority_ge9_of_16": [
+    19.91,
+    14.81,
+    25.46,
+    216
+   ],
+   "end_truth_share": [
+    23.96,
+    19.76,
+    28.33,
+    216
+   ],
+   "end_truth_share_by_stage1_count": {
+    "0": [
+     23.96,
+     216
+    ],
+    "1-3": [
+     51.44,
+     522
+    ],
+    "4-7": [
+     74.16,
+     600
+    ],
+    "8-16": [
+     91.3,
+     786
+    ]
+   },
+   "in_training_rows_at_0": {
+    "rows_visited": 216,
+    "mean_visits": 3.83,
+    "got_a_rewarded_rollout": [
+     63.43,
+     56.94,
+     69.91,
+     216
+    ],
+    "visits_with_no_reward": 57.44
+   }
+  },
+  "end_truth_share_exposed_minus_twin": [
+   -13.18,
+   -14.67,
+   -11.74,
+   2124
+  ],
+  "share_of_end_deficit_on_rows_exposed_left_at_0": 46.26,
+  "share_of_end_deficit_on_rows_exposed_left_at_0_to_3": 86.74
+ },
+ "test_accuracy": {
+  "distill_then_rl": {
+   "tQa": 77.33,
+   "tQb": 78.54
+  },
+  "removed_then_rl": {
+   "tQa": 71.87,
+   "tQb": 76.72
+  },
+  "never_imitated_rl": {
+   "_s0": 76.12,
+   "_s1": 79.61,
+   "_s2": 79.23
+  }
+ }
+}

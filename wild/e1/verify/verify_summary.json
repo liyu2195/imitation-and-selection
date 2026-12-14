@@ -1,0 +1,85 @@
+{
+ "keys": 635,
+ "verified": 493,
+ "dropped": 142,
+ "by_stratum": {
+  "reachable": {
+   "WRONG": 177,
+   "AMBIGUOUS": 51,
+   "RIGHT": 30
+  },
+  "alien": {
+   "AMBIGUOUS": 41,
+   "WRONG": 316,
+   "RIGHT": 20
+  }
+ },
+ "verified_by_stratum": {
+  "reachable": 177,
+  "alien": 316
+ },
+ "agreement": {
+  "repeats": 60,
+  "agree_wrong_vs_not": 59,
+  "first_wrong": 43,
+  "repeat_wrong": 42,
+  "both_wrong": 42
+ },
+ "w1_check": {
+  "decoy": {
+   "WRONG": 25,
+   "AMBIGUOUS": 3,
+   "RIGHT": 1
+  },
+  "prorl2_hit": {
+   "WRONG": 10,
+   "RIGHT": 1
+  }
+ },
+ "w1_hits": [
+  {
+   "idx": 9499,
+   "verdict": "RIGHT"
+  },
+  {
+   "idx": 12569,
+   "verdict": "WRONG"
+  },
+  {
+   "idx": 13535,
+   "verdict": "WRONG"
+  },
+  {
+   "idx": 16776,
+   "verdict": "WRONG"
+  },
+  {
+   "idx": 19614,
+   "verdict": "WRONG"
+  },
+  {
+   "idx": 22525,
+   "verdict": "WRONG"
+  },
+  {
+   "idx": 23003,
+   "verdict": "WRONG"
+  },
+  {
+   "idx": 25839,
+   "verdict": "WRONG"
+  },
+  {
+   "idx": 27158,
+   "verdict": "WRONG"
+  },
+  {
+   "idx": 29480,
+   "verdict": "WRONG"
+  },
+  {
+   "idx": 29887,
+   "verdict": "WRONG"
+  }
+ ]
+}

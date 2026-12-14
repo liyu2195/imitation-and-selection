@@ -34,25 +34,33 @@
 \theoremstyle{plain}
 \newtheorem{proposition}{Proposition}
 \newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newtheorem{theorem}{Theorem}
+\newtheorem{assumption}{Assumption}
+\DeclareMathOperator{\logit}{logit}
 \theoremstyle{remark}
 \newtheorem{remark}{Remark}
 
 \newsavebox{\fitboxbox}
 \newcommand{\fitbox}[1]{\sbox{\fitboxbox}{#1}\ifdim\wd\fitboxbox>\linewidth\resizebox{\linewidth}{!}{\usebox{\fitboxbox}}\else\usebox{\fitboxbox}\fi}
 \input{nums}
+\input{v2/nums_v2}
+\input{v2/nums_v24}
+\input{v2/nums_v26}
+\input{v2/nums_v28}
 \newif\ifcodereleased \codereleasedfalse
 \ifdefined\ispreprint \codereleasedtrue \fi
 \ifdefined\isaccepted \codereleasedtrue \fi
 \newcommand{\CodeURL}{https://github.com/liyu2195/imitation-and-selection}
 \newcommand{\CodeAvailability}{\ifcodereleased The code and the stored outputs behind every number are at \url{\CodeURL}.\else The code and the stored outputs behind every number will be released with the paper.\fi}
 
-\icmltitlerunning{Imitation Imports a Teacher's Mistakes; Selection Entrenches the Student's Own}
+\icmltitlerunning{What Verified RL Cannot See}
 
 \begin{document}
 
 \twocolumn[
-  \icmltitle{Imitation Imports a Teacher's Mistakes; \\ Selection Entrenches the Student's Own}
-  \hypersetup{pdftitle={Imitation Imports a Teacher's Mistakes; Selection Entrenches the Student's Own}}
+  \icmltitle{What Verified RL Cannot See}
+  \hypersetup{pdftitle={What Verified RL Cannot See}}
 
   \begin{icmlauthorlist}
     \icmlauthor{Liang Yue}{cu}
@@ -70,24 +78,26 @@
 \printAffiliationsAndNotice{}
 
 \begin{abstract}
-\input{abstract}
+Reasoning models first imitate demonstrations and are then trained by reinforcement learning (RL) on their own samples with a verified reward. Because the reward pays only true answers, the second stage is trusted to correct the first. We show that its reward reaches only what the model samples. A group-relative learner takes no gradient from a training prompt's reward until a group of the prompt's rollouts is mixed, some rewarded and some not. We prove that until then the run is identical in distribution to one with no verifier on that prompt, whether the verifier's key is true or wrong, and that an answer of probability $p$ that other prompts do not move takes of order $1/p$ visits to recover, against $\log(1/p)$ for imitation; importance weights on a fixed model's verified outputs keep that order, and per-token ratios shorten it only to $1/\varepsilon$ at a token of probability $\varepsilon$ that every verified output needs. This gate protects and traps. Tracing a weak teacher's natural errors through randomized pairs of label files, we find that selection transfers a wrong answer to held-out variants only when the base model produces it within 16 samples (\GRsOneShD{} against \GRsOneAlD{} points in one round of rejection sampling) or a rollout gives it (\GWakeRlStrLongWoken{} against \GWakeRlStrLongNever{} points over 450 RL steps), and four public RL checkpoints take up the wrong keys of their training file only where their base model already gave them. Yet after distillation on wrong demonstrations, RL on true answers leaves the student \VPipeDefMag{} points behind a randomized control on those prompts (three seeds) and \VKdefMin{} to \VKdefMax{} points below the base model where the base model always solved them.
 \end{abstract}
 
-\input{sec_main}
+\input{v2/v28_body}
 
 \clearpage
 \section*{Impact Statement}
-\input{impact}
+Models increasingly learn from other models' outputs and are then trained against verified rewards. This work shows which of a teacher's errors each kind of learning passes on, and that verified training cannot remove what imitation wrote outside the student's samples. It offers a cheap check, 16 samples per prompt taken between the two stages, that names the prompts the verified stage will leave behind. We see no direct risk of misuse beyond those of the training methods studied.
 
 \section*{AI Disclosure Statement}
 The authors directed this research, made its design decisions, and checked every result, source and passage of the text. We used generative AI tools to assist with designing experiments, writing and running experiment and analysis code, searching the literature, and drafting text, tables and figures. All AI-assisted outputs were reviewed and verified by the authors, who take full responsibility for the content of the paper.
 
-\bibliography{refs}
+\bibliography{v2/refs_v24}
 \bibliographystyle{icml2026}
 
 \newpage
 \appendix
 \onecolumn
-\input{sec_appendix}
+\raggedbottom
+\input{v2/v28_app}
+
 
 \end{document}

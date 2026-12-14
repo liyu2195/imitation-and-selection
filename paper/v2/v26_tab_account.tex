@@ -1,0 +1,20 @@
+\begin{table*}[t]
+  \caption{\textbf{Where the deficit of \cref{sec:multistage} sits.} The \VMrows{} prompts sorted by the exposed student's own rollouts on them during RL (8 per visit): no rollout rewarded; some rewarded but no mixed group; one mixed group; two or more. Each entry is the part of the deficit (exposed minus unexposed, greedy answers, in points) carried by one class of prompts, so the parts sum to the deficit. Three seeds after 450 RL steps, with 95\% intervals that resample seeds and then prompts within seeds; seed 1 after 450 and 900 steps, with the classes fixed by its first 450 steps (intervals resample prompts). On prompts with no rollout rewarded, the exposed student's share of 16 samples that give the true answer changed by \VAcNbgLo{} to \VAcNbgHi{} points during RL, by the background alone (\cref{thm:coupling}); on the \VAcNoUpdMin{} to \VAcNoUpdMax{} prompts per seed at which it received no update, its greedy answer turned wrong on \VAcLossMin{} to \VAcLossMax.}
+  \label{tab:account}
+  \centering\small
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}lcccccc@{}}
+    \toprule
+     & & \multicolumn{3}{c}{Three seeds, 450 steps} & \multicolumn{2}{c}{Seed 1} \\
+    \cmidrule(lr){3-5}\cmidrule(lr){6-7}
+    Exposed student's rollouts & Prompts (\%) & Distilled & After RL & RL's change & 450 steps & 900 steps \\
+    \midrule
+    No rollout rewarded & 9.8 & \textminus1.8 {\scriptsize[\textminus2.2, \textminus1.4]} & \textminus2.7 {\scriptsize[\textminus3.2, \textminus2.2]} & \textminus0.9 {\scriptsize[\textminus1.4, \textminus0.4]} & \textminus2.4 {\scriptsize[\textminus3.2, \textminus1.7]} & \textminus3.2 {\scriptsize[\textminus4.0, \textminus2.4]} \\
+    Rewarded, never mixed & 2.8 & \textminus0.1 {\scriptsize[\textminus0.4, 0.2]} & 0.0 {\scriptsize[\textminus0.1, 0.2]} & +0.1 {\scriptsize[\textminus0.2, 0.4]} & \textminus0.1 {\scriptsize[\textminus0.3, 0.1]} & 0.0 {\scriptsize[\textminus0.1, 0.1]} \\
+    One mixed group & 14.0 & \textminus2.6 {\scriptsize[\textminus3.8, \textminus1.5]} & \textminus2.6 {\scriptsize[\textminus3.2, \textminus2.0]} & 0.0 {\scriptsize[\textminus1.5, 1.4]} & \textminus2.2 {\scriptsize[\textminus3.1, \textminus1.4]} & \textminus1.9 {\scriptsize[\textminus2.7, \textminus1.0]} \\
+    Two or more mixed groups & 73.4 & \textminus16.0 {\scriptsize[\textminus17.4, \textminus14.5]} & \textminus7.1 {\scriptsize[\textminus8.5, \textminus5.7]} & +8.9 {\scriptsize[6.9, 10.8]} & \textminus6.8 {\scriptsize[\textminus9.0, \textminus4.7]} & \textminus3.2 {\scriptsize[\textminus5.2, \textminus1.2]} \\
+    \midrule
+    All prompts & 100 & \textminus20.4 & \textminus12.4 & +8.1 & \textminus11.6 & \textminus8.2 \\
+    \bottomrule
+  \end{tabular}
+\end{table*}

@@ -1,4 +1,4 @@
-# Crossover plans for the strong-teacher study on GSM8K (Claude for Liang, 6 Dec 2026; forecasts/strong_gsm_forecast_2026-12-06.md).
+# Crossover plans for the strong-teacher study on GSM8K (Claude for Liang, 6 Dec 2026).
 # One plan per student-teacher pair: full fine-tuning distillation and one-round rejection sampling on files a and b (four runs), derived
 # from the plans behind Table 8's full fine-tuning rows (q15_tQa_dsftQfull, q15_tQa_rs1full) so that training and evaluation settings are
 # the same (cot_sft.py --full 1 --lr 1e-5 --micro 4, 2 epochs, seed 0; greedy evaluation on training rows, test and held-out siblings).

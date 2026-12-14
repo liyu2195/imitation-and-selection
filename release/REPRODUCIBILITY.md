@@ -1,40 +1,40 @@
-# Reproducing arXiv v1
+# Reproducing arXiv v2
 
-The release uses the completed-directory definition in Appendix G. Each manifest row identifies a unique benchmark and run path, its matching shell plan and line, the count and size of its stored files, and the training time recorded in its logs. A missing training time is represented by JSON null. Multiple jobs can share a shell script. Diagnostic and evaluation jobs with a completion marker are included in the published count.
+The release uses the completed-directory definition of arXiv v1. Each manifest row identifies a unique benchmark and run path, its study, its matching shell plan and line, the count and size of its stored files, and the training time recorded in its logs. A missing training time is represented by JSON null. Multiple jobs can share a shell script. Diagnostic and evaluation jobs with a completion marker are included in the count. The compute paragraph of Appendix L counts the randomized panel and names the distill-then-RL pipeline as outside its counts.
 
-| Benchmark | Completed directories | With recorded training time | Logged hours |
-|---|---:|---:|---:|
-| GSM8K | 365 | 306 | 483.3 |
-| MATH | 73 | 25 | 71.4 |
-| Code | 99 | 60 | 100.5 |
-| Total | 537 | 391 | 655.2 |
+| Study | Benchmark | Completed directories | With recorded training time | Logged hours |
+|---|---|---:|---:|---:|
+| Randomized panel | GSM8K | 365 | 306 | 483.3 |
+| Randomized panel | MATH | 73 | 25 | 71.4 |
+| Randomized panel | Code | 99 | 60 | 100.5 |
+| Randomized panel | Total | 537 | 391 | 655.2 |
+| Distill-then-RL pipeline (Section 6) | GSM8K | 32 | 21 | 88.8 |
 
-Use the source from the **arxiv-v1** tag together with its **artifacts.tar.gz** asset. The archive contains 4,321 original data and output files, plus the run index, compute summary and file hashes. These records have the same bytes as their counterparts in the earlier release. This version excludes the 37 stronger-teacher MATH pilot runs and their dedicated inputs and baseline, and a separate unused NuminaMath screening file. The stronger-teacher GSM8K study and the Yi samples used to select MATH problems for sibling generation are included.
+Use the source from the **arxiv-v2** tag together with its **artifacts.tar.gz** asset. The archive contains 4,719 data and output files, plus the run index, compute summary and file hashes. The 4,321 files of the arXiv v1 archive are among them with the same bytes. Version 2 adds 398 files: the 32 pipeline runs and their label files; the 16 sampled answers per training problem of the first rejection-sampling round in 24 panel runs, without their text; and the 162 files of the public-checkpoint study of Section 5. Like the arXiv v1 archive, it leaves out the 37 stronger-teacher MATH pilot runs with their dedicated inputs and baseline, and the unused NuminaMath screening file. Completed directories that no analysis of the paper reads are not in the archive.
 
-[Source, arXiv v1 tag](https://github.com/liyu2195/imitation-and-selection/tree/arxiv-v1) · [Data archive](https://github.com/liyu2195/imitation-and-selection/releases/download/arxiv-v1/artifacts.tar.gz) · [Paper and Appendix G](https://arxiv.org/html/2612.11691v1)
+[Source, arXiv v2 tag](https://github.com/liyu2195/imitation-and-selection/tree/arxiv-v2) · [Data archive](https://github.com/liyu2195/imitation-and-selection/releases/download/arxiv-v2/artifacts.tar.gz) · [Paper](https://arxiv.org/abs/2612.11691v2)
 
 ## CPU reproduction
 
-Extract the archive into a fresh checkout. Run `python3 code/verify_release.py --root .` before rebuilding. It checks individual files, run membership and recorded time. The 48 pooled analyses feed 14 generated table files and the numeric macros used by the text and the three inline appendix tables. The repository includes the official v1 PDF. All 38 files from the arXiv v1 source submission, including the ten published figure PDFs, are byte-identical in this tag. Training checkpoints, complete rejection-sampling replies and full RL reply text were not distributed.
+Extract the archive into a fresh checkout. Run `python3 code/verify_release.py --root .` before rebuilding. It checks individual files, run membership and recorded time. The repository includes the arXiv v2 PDF as `paper/paper.pdf`. Training checkpoints, complete rejection-sampling replies and full RL reply text were not distributed.
 
-The reference figure files were produced with two versions of Matplotlib. From the checkout root, the following uses Python 3.12 for analysis and recreates both plotting environments. An installed `latexmk` also enables local typesetting.
+The stored analyses and figures were produced with Python 3.13, NumPy 2.5.3, SymPy 1.14.0 and Matplotlib 3.11.2. From the checkout root, the following recreates that environment. An installed `pdflatex` also typesets the manuscript.
 
 ```bash
-python3.12 -m venv .venv-analysis
-python3.12 -m venv .venv-figure6
-.venv-analysis/bin/python -m pip install numpy matplotlib==3.11.2
-.venv-figure6/bin/python -m pip install matplotlib==3.10.1
-PATH="$PWD/.venv-analysis/bin:$PATH" FIG6_PYTHON="$PWD/.venv-figure6/bin/python" bash paper/rebuild_all.sh
+python3 -m venv .venv
+.venv/bin/python -m pip install numpy==2.5.3 sympy==1.14.0 matplotlib==3.11.2
+PATH="$PWD/.venv/bin:$PATH" bash paper/rebuild_all.sh
 ```
 
-A fresh build from this archive reproduced all 48 pooled JSON files, 14 generated tables, 11,101 numeric macros and their provenance byte for byte. All ten regenerated figures matched the published pixels at both 180 and 300 dpi, with identical extracted text.
+A fresh build from this archive reproduced, byte for byte, the 78 pooled JSON files that the command writes, the output of the theorem checks, the 36 generated table files, the 11,653 numeric macros of the 5 macro files and their provenance. All ten regenerated figures matched the published pixels at both 180 and 300 dpi, with identical extracted text, and the typeset manuscript has the same text as the arXiv v2 PDF on each of its 35 pages. Apart from Python's bytecode caches, the rebuild writes only under `paper/`.
 
-## Reading the published values
+## What the rebuild reads as stored
 
-- The headline label audit uses GSM8K training rows, one rejection-sampling round, eight student–teacher files and a 10% audit budget. The unaudited runs kept 481 wrong labels and the all-true baseline kept 349. Reachable-first auditing reduced the count to 376 and disagreement-first to 453. The published estimator rounds each run's rate to four decimal places before pooling, which yields the displayed **79% and 21%**. Pooling the integer counts gives **105/132** and **28/132**, or **79.55% and 21.21%**. In a separate appendix condition, random auditing for high-rate 150-step RL removes 14/65, or 21.54%, displayed as 21% by the published estimator.
-- The held-out 450-step RL audit compares two students on 331 variants from 222 parent problems. The policies differ by 33 teacher-error answers across 662 student–variant observations, or **4.98 percentage points**. Paired resampling over parent problems gives the printed **+5.0 [1.8, 8.4]**.
-- Figure 2's earring example is parent `106411`, sibling `s:106411_1`. The source checks a matched LoRA seed-3 run pair yielding **30/60**, with the exact paths in `paper/specs/figure2_example.json`. Full fine-tuning also yields 30/60. The default LoRA pair and seed 2 yield 30/30. The v1 caption does not specify a seed.
-- In the GSM8K crossover, a given wrong label is exposed in one file and corrected in the other. Each file has 1,062 wrong labels on disjoint sets of rows, so the files differ on 2,124 of 7,473 labels. This is the randomized design described in the methods.
-- The GSM8K and MATH main tables' 24 point estimates agree with calculations from individual predictions at the published precision. Rounding only at the end changes the last displayed decimal by 0.1 percentage point in 13 audited appendix cells across three tables. The detailed comparison records the published precision and full-precision calculation. Additional bootstrap limits were not independently recalculated at a different numerical precision.
+- `paper/res/e5a_summary.json` holds the rollout trace that Figure 1a draws, and `paper/res/wild_uptake_split.json` the split of the public uptake by answer format. No script in this repository rewrites them.
+- The result files of the public-checkpoint study under `wild/e1`, `wild/e6out`, `wild/e7`, `wild/e8` and `wild/e9` are read as stored. The scripts that wrote them are in `wild/`; they need `math-verify` and the sampled answers in the archive.
+- `paper/v2/v28_tab_body.tex` and `paper/v2/v28_tab_audit.tex` are source files. The first prints the cells of the generated `paper/v2/v24t_tab_body.tex` beside columns of macros, and `paper/v2/tables_v24.py` checks them cell for cell on every rebuild. Every cell of the second is a macro.
+- `paper/provenance.json` gives the source file and key of the macros of `paper/nums.tex` and `paper/v2/nums_v2.tex`. The macros of `paper/v2/nums_v24.tex`, `nums_v26.tex` and `nums_v28.tex` are written by three short scripts that name each source in the line that reads it.
 
-[Counts and rounding checks](record-checks.json) · [Published tables and figures](https://arxiv.org/html/2612.11691v1)
+## Records of arXiv v1
+
+[record-checks.json](record-checks.json) holds the counts and rounding checks recorded for arXiv v1, and the [arxiv-v1 tag](https://github.com/liyu2195/imitation-and-selection/tree/arxiv-v1) holds its reproduction notes. The pooled analyses they cover are unchanged in this release: a fresh rebuild writes the same bytes for 47 of the 48 pooled files of arXiv v1; `gsm_test.json` gains 25 rows for runs of the pipeline and keeps every earlier row.

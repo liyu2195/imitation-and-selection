@@ -1,0 +1,6 @@
+{
+ "monroe_104906": {
+  "s0": "end 0/16 truth, 16/16 teacher 160; visits 35, 206, 324, 436: 31 of 32 rollouts 160, one 88, all reward 0",
+  "s1": "end 0/16 truth, 16/16 teacher 160; visits 71, 143, 334, 364: 32 of 32 rollouts 160, all reward 0"
+ }
+}

@@ -1,0 +1,35 @@
+{
+ "stage2": "ms_q15_{f}_dsftQfull_s2_true450_s2",
+ "known_rows": 113,
+ "alien_rows": 1217,
+ "exposed_truth_share_known": 84.46,
+ "twin_truth_share_known": 95.52,
+ "S1_exposed_minus_start": [
+  -15.54,
+  [
+   -20.85,
+   -10.34
+  ]
+ ],
+ "S2_exposed_minus_twin": [
+  -11.06,
+  [
+   -16.65,
+   -5.81
+  ]
+ ],
+ "S3_exposed_minus_clean_rl_greedy": [
+  -15.04,
+  [
+   -23.01,
+   -7.08
+  ]
+ ],
+ "S4_label_gap_alien": [
+  3.78,
+  [
+   2.47,
+   5.18
+  ]
+ ]
+}

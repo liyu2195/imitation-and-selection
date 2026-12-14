@@ -1,4 +1,4 @@
-# Code benchmark, phase B plans (Claude for Liang, 5 Dec 2026; forecasts/code_phaseB_forecast_2026-12-05.md):
+# Code benchmark, phase B plans (Claude for Liang, 5 Dec 2026):
 #  - strong RL, 150 steps, all-or-nothing and partial-credit reward: q15 and q3 on tQa, tQb, tSa, tSb;
 #  - strong RL, 150 steps, all-or-nothing, q15 on the coder teacher's files tCa, tCb (evaluated on heldout_C.jsonl);
 #  - three rounds of rejection sampling: q15 and q3 on tQa, tQb, tSa, tSb and the all-true file; round 1 reuses the one-round run's
@@ -21,7 +21,7 @@ def rl(st, f, reward="exact"):
     return name, s
 def ext(st, f, reward="exact"):
     """steps 151-450 of an RL-150 run, from its step-150 adapter in the bucket (LoRA weights; fresh optimizer; same data order and
-    rollout seeds as an uninterrupted run), as the GSM8K runs past 450 steps; rule and go: forecast addendum 3, Liang 16:23 MT 5 Dec"""
+    rollout seeds as an uninterrupted run), as the GSM8K runs past 450 steps"""
     name, s = rl(st, f, reward); base = name[2:]; new = base + "steps450"
     def one(a, b):
         nonlocal s

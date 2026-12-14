@@ -1,4 +1,4 @@
-"""Verify the extracted arXiv v1 data release against the paper's source checkout."""
+"""Verify the extracted arXiv v2 data release against the paper's source checkout."""
 import argparse
 import hashlib
 import json
@@ -8,13 +8,18 @@ from collections import defaultdict
 from pathlib import Path, PurePosixPath
 
 
-# Values from Appendix G and its compute table.
+# The randomized panel: values from the compute paragraph of Appendix L.
 BENCHMARKS = {
     "res/runs": ("GSM8K", "gsm", 365, 306, 483.3, 7.6),
     "res/m2runs": ("MATH", "math", 73, 25, 71.4, 7.0),
     "res/cruns": ("code", "code", 99, 60, 100.5, 4.1),
 }
-DATA_DIRECTORIES = ("code_bench/labels", "data", "labels", "labels_strong", "math", "math2", "out", "res")
+# The distill-then-RL pipeline of Section 6 (GSM8K): runs, runs with recorded training time, logged hours, longest run.
+# Appendix L leaves these runs out of its counts; code/paper_compute.py recognizes them by the same name rule.
+PIPELINE = (32, 21, 88.8, 7.0)
+PIPELINE_RUN = re.compile(r"^ms_|_dsftQfull_s[12]$|steps450_s[12]$|^q15_untrained_redraw_")
+DATA_DIRECTORIES = ("code_bench/labels", "data", "labels", "labels_strong", "math", "math2", "out", "res",
+                    "wild/e1", "wild/e6out", "wild/e7", "wild/e8", "wild/e9", "wild/letters")
 METADATA = ("runs.jsonl", "compute.json", "files.sha256")
 
 
@@ -85,10 +90,15 @@ def verify_plan(source, row):
     line = lines[number - 1]
     run = re.escape(row["run"])
     group = PurePosixPath(row["path"]).parent.name
-    require(not line.lstrip().startswith("#")
-            and re.search(rf"(?:^|[;\s])R={run}(?=[;\s]|$)", line)
-            and re.search(rf"(?:^|[;\s])W=\$D/out/{group}/\$R(?=[;\s]|$)", line),
-            f"{name}:{number} does not declare both the run and output directory for {row['path']}")
+    output = rf"(?:^|[;\s])W=\$D/out/{group}/\$R(?=[;\s]|$)"
+    declares = re.search(rf"(?:^|[;\s])R={run}(?=[;\s]|$)", line) and re.search(output, line)
+    # A launcher function that sets R and W from its arguments, called with the run as its last argument.
+    launches = (re.search(rf"(?:^|[;\s])run\s[^;#&]*\s{run}\s*(?:[;&]|$)", line)
+                and any(re.search(output, other) for other in lines if not other.lstrip().startswith("#")))
+    # A sampling job that writes straight into its own output directory.
+    assigns = re.search(rf"(?:^|[;\s])[A-Z]=\$D/out/{group}/{run}(?=[;\s]|$)", line)
+    require(not line.lstrip().startswith("#") and (declares or launches or assigns),
+            f"{name}:{number} does not declare the run and output directory for {row['path']}")
 
 
 def verify(root, source):
@@ -133,10 +143,17 @@ def verify(root, source):
         on_disk = {path.relative_to(root).as_posix() for path in (root / group).iterdir() if path.is_dir()}
         same_names(on_disk, names, group)
         run_seconds = []
+        pipeline_seconds = []
+        pipeline_runs = 0
         for name in names:
             row = rows[name]
             require(row["benchmark"] == benchmark and row["run"] == PurePosixPath(name).name
                     and "grpo2full" not in row["run"], f"Incorrect benchmark or run name for {name}")
+            in_pipeline = bool(PIPELINE_RUN.search(row["run"]))
+            require(row["study"] == ("pipeline" if in_pipeline else "panel") and not (in_pipeline and group != "res/runs"),
+                    f"Incorrect study for {name}")
+            pipeline_runs += in_pipeline
+            timed = pipeline_seconds if in_pipeline else run_seconds
             verify_plan(source, row)
             members = run_files[name]
             require(row["stored_files"] == len(members) and row["stored_bytes"] == sum(n for _, n in members),
@@ -149,23 +166,29 @@ def verify(root, source):
                 elapsed = sum(times)
                 require(type(seconds) in (int, float) and math.isclose(seconds, elapsed, rel_tol=0, abs_tol=1e-9),
                         f"Recorded seconds {seconds!r} disagree with logs ({elapsed}) for {name}")
-                run_seconds.append(elapsed)
+                timed.append(elapsed)
             else:
                 require(seconds is None, f"Unexpected training time for {name}")
         hours = round(sum(run_seconds) / 3600, 1)
         longest = round(max(run_seconds, default=0) / 3600, 1)
-        actual = (len(names), len(run_seconds), hours, longest)
+        actual = (len(names) - pipeline_runs, len(run_seconds), hours, longest)
         require(actual == (expected_runs, expected_logged, expected_hours, expected_longest),
-                f"Appendix G totals disagree for {benchmark}: {actual}")
-        summary[key] = dict(runs=len(names), runs_with_training_log=len(run_seconds),
+                f"Appendix L totals disagree for {benchmark}: {actual}")
+        summary[key] = dict(runs=len(names) - pipeline_runs, runs_with_training_log=len(run_seconds),
                             training_hours=hours, longest_run_hours=longest)
+        if group == "res/runs":
+            pipeline = (pipeline_runs, len(pipeline_seconds), round(sum(pipeline_seconds) / 3600, 1),
+                        round(max(pipeline_seconds, default=0) / 3600, 1))
+            require(pipeline == PIPELINE, f"Pipeline totals disagree: {pipeline}")
     summary["all"] = dict(runs=sum(v["runs"] for v in summary.values()),
                           runs_with_training_log=sum(v["runs_with_training_log"] for v in summary.values()),
                           training_hours=round(sum(v["training_hours"] for v in summary.values()), 1),
                           longest_run_hours=max(v["longest_run_hours"] for v in summary.values()))
     for path in (release / "compute.json", local_file(source, "paper/res/compute.json")):
         require(json.loads(path.read_text(encoding="utf-8")) == summary, f"Compute summary mismatch: {path}")
-    print(f"Verified {len(hashes):,} data files ({total_bytes:,} bytes) and {len(rows)} completed runs.")
+    print(f"Verified {len(hashes):,} data files ({total_bytes:,} bytes) and {len(rows)} completed runs: "
+          f"{summary['all']['runs']} of the randomized panel and {PIPELINE[0]} of the pipeline "
+          f"({PIPELINE[1]} with recorded training time, {PIPELINE[2]} hours).")
     print(json.dumps(summary, indent=2))
 
 

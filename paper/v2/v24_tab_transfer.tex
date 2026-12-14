@@ -1,0 +1,20 @@
+\begin{table}[t]
+  \caption{\textbf{Selection transfers only in-support wrong answers.} Transfer of a teacher's wrong answer to held-out variants of its training prompt: how much more often the exposed student gives that answer than the unexposed student, in points, pooled over student--teacher pairs (GSM8K; RL at the high rate). In-support: the base model gives the wrong answer in at least one of 16 samples on the training prompt. In small type: 95\% intervals that resample pairs and then training prompts within pairs.}
+  \label{tab:transfer}
+  \centering\small
+  \setlength{\tabcolsep}{3.5pt}
+  \begin{tabular}{@{}lccc@{}}
+    \toprule
+    Learner & Pairs & In-support & Out-of-support \\
+    \midrule
+    \multicolumn{4}{@{}l}{Rejection sampling} \\
+    \quad 1 round & 8 & +7.6 {\scriptsize[4.5, 12.7]} & \textminus0.5 {\scriptsize[\textminus1.5, 0.2]} \\
+    \quad 3 rounds & 8 & +11.2 {\scriptsize[8.2, 15.0]} & +0.9 {\scriptsize[\textminus0.1, 2.2]} \\
+    \multicolumn{4}{@{}l}{RL} \\
+    \quad 150 steps & 6 & +6.2 {\scriptsize[2.8, 10.3]} & +0.6 {\scriptsize[\textminus0.7, 2.0]} \\
+    \quad 450 steps & 4 & +17.3 {\scriptsize[8.8, 25.4]} & +1.8 {\scriptsize[0.0, 4.7]} \\
+    \midrule
+    Distillation & 8 & +4.0 {\scriptsize[0.1, 7.4]} & +3.7 {\scriptsize[1.4, 6.2]} \\
+    \bottomrule
+  \end{tabular}
+\end{table}

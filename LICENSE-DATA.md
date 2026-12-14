@@ -7,8 +7,14 @@ The stored outputs (`artifacts.tar.gz`) and the pooled analyses under `paper/res
 
 Label files, siblings, teachers' and students' samples, stored run outputs and pooled analyses for GSM8K and MATH (`data/`, `labels/`,
 `labels_strong/`, `out/`, `math/`, `math2/`, `res/runs/`, `res/m2runs/`, `res/greedy0/`, `paper/res/gsm_*.json`,
-`paper/res/m2_*.json`) are licensed under the Creative Commons Attribution 4.0 International License:
+`paper/res/m2_*.json` and the other pooled analyses of GSM8K runs under `paper/res/`) are licensed under the Creative Commons Attribution 4.0 International License:
 https://creativecommons.org/licenses/by/4.0/
+
+## Public-checkpoint study: CC BY 4.0
+
+The drawn problems and answer keys, the key checks, the public checkpoints' sampled answers and the result files of the
+public-checkpoint study (`wild/e1/`, `wild/e6out/`, `wild/e7/`, `wild/e8/`, `wild/e9/`, `wild/letters/`, `paper/res/wild_*.json`) are
+licensed under the Creative Commons Attribution 4.0 International License: https://creativecommons.org/licenses/by/4.0/
 
 ## Code-benchmark material derived from KodCode: CC BY-NC 4.0
 
@@ -19,9 +25,9 @@ https://creativecommons.org/licenses/by-nc/4.0/
 
 ## Upstream terms
 
-Both grants are subject to the licenses of the upstream datasets and of the models whose outputs are included, listed in `NOTICE.md`.
+These grants are subject to the licenses of the upstream datasets and of the models whose outputs are included, listed in `NOTICE.md`.
 
 ## Attribution
 
-Please cite the paper: Liang Yue, Lekai Chen, Eric A. Vance, Alvaro Velasquez and Ashutosh Trivedi, "Imitation Imports a Teacher's
-Mistakes; Selection Entrenches the Student's Own", 2026.
+Please cite the paper: Liang Yue, Lekai Chen, Eric A. Vance, Alvaro Velasquez and Ashutosh Trivedi, "What Verified RL Cannot See",
+arXiv:2612.11691, 2026.

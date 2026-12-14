@@ -1,4 +1,4 @@
-# run q3_gold_grpo2_lr1e-4b0steps450: 450 strong RL steps from step 1 of q3 on the all-true label file (reference for the training-row excess of the RL-450 audit row; Claude for Liang, 6 Dec 2026; forecasts/audit_curve_forecast_2026-12-06.md)
+# run q3_gold_grpo2_lr1e-4b0steps450: 450 strong RL steps from step 1 of q3 on the all-true label file (reference for the training-row excess of the RL-450 audit row; Claude for Liang, 6 Dec 2026)
 cd $D/code; M=Qwen/Qwen2.5-3B-Instruct; R=q3_gold_grpo2_lr1e-4b0steps450; W=$D/out/runs/$R; mkdir -p $W
 gcloud storage ls $C/out/runs/$R/RUN.done > /dev/null 2>&1 && { echo "$R already done"; exit 0; }
 for x in lab_gold.jsonl sft_gold.jsonl; do gcloud storage cp -q $C/labels/$x $D/data/ > /dev/null 2>&1; done

@@ -1,0 +1,23 @@
+\begin{table}[t]
+  \caption{\textbf{Transfer by learner and dose, and the cost in true answers.} Transfer of the teacher's wrong answers to held-out variants, for in-support and out-of-support wrong answers, and the change in the share of held-out variants answered with the true answer, exposed minus unexposed (points; 95\% intervals over training prompts). GSM8K, pooled over student--teacher pairs. Distillation imitates the teacher's reasoning, SFT an external model's. RS: rejection sampling. Pairs: those with in-support transfer above zero, of those run. Rejection sampling and RL at the high rate cost true answers in support (\GRsOneShAccD{} to \GRlStrLongShAccD{} points) more than out of it (\GRsOneAlAccD{} to \GRlStrLongAlAccD); distillation costs more out of support (\GDsftAlAccD) than in it (\GDsftShAccD).}
+  \label{tab:body}
+  \centering\footnotesize\setlength{\tabcolsep}{2.6pt}
+  \begin{tabular}{@{}lccccc@{}}
+    \toprule
+     & \multicolumn{2}{c}{Transfer} & \multicolumn{2}{c}{True answers} & \\
+    \cmidrule(lr){2-3}\cmidrule(lr){4-5}
+    Learner and dose & In-support & Out-of-support & In-support & Out-of-support & Pairs \\
+    \midrule
+    \multicolumn{6}{@{}l}{\emph{Imitation}} \\
+    \hspace{0.8em}Distillation & +4.0 [1.3, 6.8] & +3.7 [1.6, 5.5] & \GDsftShAccD{} [\GDsftShAccDLo, \GDsftShAccDHi] & \GDsftAlAccD{} [\GDsftAlAccDLo, \GDsftAlAccDHi] & 7/8 \\
+    \hspace{0.8em}SFT & +0.8 [\textminus1.6, 3.5] & +0.4 [\textminus0.3, 1.2] & \GSftShAccD{} [\GSftShAccDLo, \GSftShAccDHi] & \GSftAlAccD{} [\GSftAlAccDLo, \GSftAlAccDHi] & 5/8 \\
+    \multicolumn{6}{@{}l}{\emph{Selection: RS}} \\
+    \hspace{0.8em}1 round & +7.6 [4.9, 10.4] & \textminus0.5 [\textminus1.2, 0.1] & \GRsOneShAccD{} [\GRsOneShAccDLo, \GRsOneShAccDHi] & \GRsOneAlAccD{} [\GRsOneAlAccDLo, \GRsOneAlAccDHi] & 8/8 \\
+    \hspace{0.8em}3 rounds & +11.2 [8.2, 14.3] & +0.9 [0.0, 1.6] & \GRsThreeShAccD{} [\GRsThreeShAccDLo, \GRsThreeShAccDHi] & \GRsThreeAlAccD{} [\GRsThreeAlAccDLo, \GRsThreeAlAccDHi] & 8/8 \\
+    \multicolumn{6}{@{}l}{\emph{Selection: RL}} \\
+    \hspace{0.8em}low rate, 150 steps & +1.2 [\textminus1.1, 3.5] & +0.3 [\textminus0.5, 1.1] & \GRlDefShAccD{} [\GRlDefShAccDLo, \GRlDefShAccDHi] & \GRlDefAlAccD{} [\GRlDefAlAccDLo, \GRlDefAlAccDHi] & 3/6 \\
+    \hspace{0.8em}high rate, 150 steps & +6.2 [3.4, 9.4] & +0.6 [\textminus0.6, 1.8] & \GRlStrShAccD{} [\GRlStrShAccDLo, \GRlStrShAccDHi] & \GRlStrAlAccD{} [\GRlStrAlAccDLo, \GRlStrAlAccDHi] & 6/6 \\
+    \hspace{0.8em}high rate, 450 steps & +17.3 [13.0, 21.7] & +1.8 [0.4, 3.4] & \GRlStrLongShAccD{} [\GRlStrLongShAccDLo, \GRlStrLongShAccDHi] & \GRlStrLongAlAccD{} [\GRlStrLongAlAccDLo, \GRlStrLongAlAccDHi] & 4/4 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
